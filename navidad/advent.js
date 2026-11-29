@@ -39,7 +39,7 @@
       shareTitle: '24 Días de Belleza y Navidad · IL Beauty Academy',
       imgTitle: '24 DÍAS DE BELLEZA Y NAVIDAD', presentCard: 'Presenta esta tarjeta al reservar tu cita.',
       preview: 'Vista previa privada · fecha simulada: {d}',
-      shareCal: 'Compartir el calendario por WhatsApp',
+      shareCal: 'Compartir el calendario por WhatsApp', shareShort: 'Compartir calendario', launchIn: 'Falta para el lanzamiento', bookBooksy: 'Reserva tu cita en Booksy', merry: '¡Feliz Navidad!', prevCard: 'Día anterior', nextCard: 'Día siguiente',
       shareCalText: '🎄✨ IL Beauty Academy tiene un calendario de Navidad con 24 sorpresas de belleza. ¡Descubre la de hoy!',
       launchNote: '1 de diciembre · 12:00 a. m. (hora de California)',
       testTitle: 'Modo de prueba privado', testIntro: 'Escribe la contraseña de tu panel para abrir los sobres y probar la animación.',
@@ -76,7 +76,7 @@
       shareTitle: '24 Days of Beauty & Christmas Magic · IL Beauty Academy',
       imgTitle: '24 DAYS OF BEAUTY & CHRISTMAS MAGIC', presentCard: 'Show this card when you book your appointment.',
       preview: 'Private preview · simulated date: {d}',
-      shareCal: 'Share the calendar on WhatsApp',
+      shareCal: 'Share the calendar on WhatsApp', shareShort: 'Share calendar', launchIn: 'Time until launch', bookBooksy: 'Book your appointment on Booksy', merry: 'Merry Christmas!', prevCard: 'Previous day', nextCard: 'Next day',
       shareCalText: '🎄✨ IL Beauty Academy has a Christmas calendar with 24 beauty surprises. Discover today\'s!',
       launchNote: 'December 1 · 12:00 a.m. (California time)',
       testTitle: 'Private test mode', testIntro: 'Enter your panel password to open the envelopes and test the animation.',
@@ -153,8 +153,8 @@
     { c1: '#0e0c0a', c2: '#2a2520' }, { c1: '#a9832f', c2: '#f0d88f' },
     { c1: '#cdb68c', c2: '#f3e6cb' }, { c1: '#e7dcc6', c2: '#fffcf4' }
   ];
-  var ROWS = [[150, 0, [7]], [230, 80, [14, 2]], [310, 80, [19, 11, 5]], [390, 95, [9, 21, 16]], [470, 90, [3, 23, 12, 18]], [550, 84, [10, 1, 20, 6, 15]], [630, 98, [17, 8, 22, 13, 4]]];
-  var LIGHTS = [[301.8,119.6],[303.1,118.4],[304.3,117.2],[305.6,115.9],[306.8,114.5],[308.1,113.1],[309.3,111.7],[224.9,186],[227.2,187.8],[229.5,189.6],[231.8,191.3],[246.1,200.1],[342.6,279.9],[346.1,278.1],[349.5,276.2],[352.9,274.2],[153.6,353],[158.9,355.4],[164.2,357.7],[169.6,359.9],[231.2,379],[237.1,380.3],[321.2,390.1],[326.6,390.1],[332.1,390.1],[186,476.1],[194,476.3],[278.4,472.6],[371.1,455.3],[424.6,437.7],[431,435.2],[100,516],[153.9,533.8],[322.1,560.9],[125.2,640.5],[135.8,640.8],[228.5,639.6],[238.5,639],[325.6,629.9],[334.9,628.4],[424.9,609.1],[433.6,606.7],[459.1,598.9],[467.5,596.1],[156.6,505],[126,519],[419.9,510],[266,197.5],[266.4,108],[238,578.1],[232,355.3],[256.5,347.4],[259.4,507],[234.3,371.2],[284.7,98.3],[302.3,344.4],[303,99.9],[325.5,171.1],[237.7,570.5],[371,585.8],[285.4,190.1],[301.4,267.4],[287.8,108.9],[299.4,112.1],[211.9,516.9],[276,100],[303.8,512.7],[267,194.8],[331.4,366.9],[256.7,111.3],[258.9,516.2],[342.6,509.1],[387.1,358.4]];
+  var ROWS = [[150, 0, [1]], [230, 80, [2, 3]], [310, 80, [4, 5, 6]], [390, 95, [7, 8, 9]], [470, 90, [10, 11, 12, 13]], [550, 84, [14, 15, 16, 17, 18]], [630, 98, [19, 20, 21, 22, 23]]];
+  var LIGHTS = [[303.5,119.8],[304.6,119],[305.6,118],[306.7,117.1],[307.7,116.1],[308.7,115.1],[309.8,114.1],[310.8,113],[311.8,111.9],[220.4,186],[222.3,187.4],[224.2,188.7],[226.1,190],[228,191.3],[229.9,192.6],[231.8,193.8],[233.8,194.9],[348.6,279.4],[351.5,278],[146.4,353],[150.7,354.8],[155,356.5],[159.3,358.2],[163.6,359.9],[226.1,378.5],[230.8,379.5],[235.4,380.4],[321.1,390],[325.5,390.1],[330,390.1],[192.2,476.3],[277.6,472.6],[283.5,472],[369,457.1],[428.2,439.5],[433.4,437.6],[438.6,435.6],[89,516],[95.1,518.1],[101.2,520.2],[406.7,561.8],[490.7,556.6],[36.2,636],[131,640.9],[139.4,641.1],[229.5,639.4],[237.5,638.9],[322.8,630.6],[330.4,629.6],[425.2,611.4],[432.2,609.6],[466.8,600.1],[487.2,593.8],[331.1,622],[348.4,276.8],[319.9,277],[201.8,589.5],[291.1,105.3],[234.8,269.1],[193,257.3],[222.5,349.8],[225,280.1],[203.9,516.4],[301.4,94.8],[349.2,581.8],[334.2,430.1],[279,102],[136.2,624.6],[275.5,95.1],[404.3,597.8],[411.4,423.2],[282,102.6],[362.1,431.3],[310.4,199.7],[218,512.3],[261.6,109.7],[415.7,519.8],[255.6,261.8],[325.3,356.1],[289.9,269.9],[426.3,501.6],[216.6,503.4],[326.2,178.9],[341.9,359.1],[311.2,185.6],[353.1,425.8],[326.9,509.7],[364.9,438.5],[333.3,517.4],[290.6,106.2],[210.2,340.2],[330.4,387.2],[407.1,508.3],[265,279.4],[381.5,580.4]];
   var W = 560, H = 820;
   function positions() {
     var pos = {};
@@ -204,7 +204,7 @@
     var wrap = $('#tree');
     var html = '<img class="t-img" src="/img/navidad/arbol.webp" alt="" decoding="async" fetchpriority="high"/>' + fxSVG();
     for (var d = 1; d <= 24; d++) {
-      var pi = d === 24 ? 0 : (d * 7) % 4, p = POS[d], big = d === 24;
+      var pi = d === 24 ? 0 : [1, 3, 0, 2][(d + Math.floor((d - 1) / 4)) % 4], p = POS[d], big = d === 24;
       html += '<button type="button" class="env pal-' + pi + (big ? ' big' : '') + '" data-day="' + d + '" data-color="' + pi + '" style="left:' + (p.x / W * 100).toFixed(2) + '%;top:' + (p.y / H * 100).toFixed(2) + '%;--d:-' + ((d * 0.73) % 6).toFixed(2) + 's">' +
         '<span class="hang"><span class="cord"></span><span class="eb"><span class="fold"></span>' + (big ? '<span class="ribbon"></span>' : '') +
         '<span class="flapw"><span class="flap"></span></span><svg class="seal" viewBox="0 0 100 100" aria-hidden="true"><use href="#wax"/></svg><span class="n">' + d + '</span></span>' + (big ? BOW : '') + '</span>' +
@@ -266,21 +266,22 @@
       u('h', t('hours')) + '<i>:</i>' + u('m', t('mins')) + '<i>:</i>' + u('s', t('secs')) + '</div>';
   }
   function renderStatus() {
-    var st = $('#status'), s = state, h = '';
+    var st = $('#status'), s = state, h = '', c = '';
     if (s.phase === 'off') h = '<p class="msg">' + esc(t('off')) + '</p>';
-    else if (s.phase === 'before') h = '<div class="launch"><div class="progress"><span class="lbl">' + esc(t('startsIn')) + '</span></div>' + countHTML(true) + '<p class="small">' + esc(t('launchNote')) + '</p><p class="small">' + esc(t('beforeSmall')) + '</p></div>';
-    else if (s.phase === 'after') h = '<p class="msg">' + t('after') + '</p><p class="small">' + esc(t('afterSmall')) + '</p><a class="cta" data-track="booking_click" href="' + BOOKSY + '" target="_blank" rel="noopener">' + esc(t('book')) + '</a>';
+    else if (s.phase === 'before') c = '<span class="lbl">' + esc(t('launchIn')) + '</span>' + countHTML(true);
+    else if (s.phase === 'after') h = '<p class="msg">' + t('after') + '</p><p class="small">' + esc(t('afterSmall')) + '</p>';
     else {
       var opened = wasOpened(s.today), avail = !!s.surprise;
-      h = '<div class="progress"><span class="lbl">' + esc(t('dayOf', { d: s.day, t: s.total })) + '</span><div class="bar"><i style="width:' + (s.day / s.total * 100) + '%"></i></div></div>';
-      if (!opened && avail) h += '<p class="msg"><strong>' + esc(t('ready')) + '</strong></p><button class="cta" type="button" id="open-today">' + esc(t('openToday')) + '</button>';
-      else if (opened && s.day >= s.endDay) h += '<p class="msg">' + esc(t('lastDay')) + '</p><button class="cta ghost" type="button" id="open-today">' + esc(t('seeAgain')) + '</button>';
-      else h += (opened ? '<p class="msg">' + esc(t('tomorrow')) + '</p>' : '') + (avail && opened ? '<button class="cta ghost" type="button" id="open-today">' + esc(t('seeAgain')) + '</button>' : '');
-      if (s.day < s.endDay) h += '<div class="progress" style="margin-top:14px"><span class="lbl">' + esc(t('nextIn')) + '</span></div>' + countHTML(false);
+      c = '<span class="lbl">' + esc(t('dayOf', { d: s.day, t: s.total })) + '</span><div class="bar"><i style="width:' + (s.day / s.total * 100) + '%"></i></div>' +
+        (s.day < s.endDay ? '<span class="lbl sm">' + esc(t('nextIn')) + '</span>' + countHTML(false) : '<span class="merry">' + esc(t('merry')) + '</span>');
+      if (!opened && avail) h = '<p class="msg"><strong>' + esc(t('ready')) + '</strong></p><button class="cta" type="button" id="open-today">' + esc(t('openToday')) + '</button>';
+      else if (opened && s.day >= s.endDay) h = '<p class="msg">' + esc(t('lastDay')) + '</p><button class="cta ghost" type="button" id="open-today">' + esc(t('seeAgain')) + '</button>';
+      else if (opened) h = '<p class="msg">' + esc(t('tomorrow')) + '</p>' + (avail ? '<button class="cta ghost" type="button" id="open-today">' + esc(t('seeAgain')) + '</button>' : '');
     }
+    var corner = $('#corner'); corner.innerHTML = c; corner.hidden = !c;
     if (testMode && !adminToken) h = '<p class="msg"><strong>' + esc(t('testTitle')) + '</strong></p><p class="small">' + esc(t('testIntro')) + '</p><form class="test-box" id="test-form"><input type="password" id="test-pw" autocomplete="current-password" placeholder="' + esc(t('testPw')) + '" aria-label="' + esc(t('testPw')) + '"/><button class="cta" type="submit">' + esc(t('testEnter')) + '</button><p class="err" id="test-err" role="alert"></p></form>';
     else if (testOn) h = '<p class="msg"><strong>' + esc(t('testTitle')) + '</strong></p><p class="small">' + esc(t('testOn')) + '</p>' + h;
-    st.innerHTML = h;
+    st.innerHTML = h; st.hidden = !h;
     var tf = $('#test-form');
     if (tf) tf.onsubmit = function (e) {
       e.preventDefault(); var pw = $('#test-pw').value;
@@ -303,6 +304,12 @@
     set('d', d); set('h', hh); set('m', Math.floor(sec % 3600 / 60)); set('s', sec % 60);
   }
 
+  function testFetch(day) {
+    var dk = state.year + '-' + pad(state.month) + '-' + pad(day) + 'T09:00';
+    return fetch('/api/advent?lang=' + lang + '&simulate=' + encodeURIComponent(dk), { cache: 'no-store', headers: { 'x-advent-admin': adminToken } })
+      .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
+      .catch(function () { toast(t('error')); return null; });
+  }
   /* ---------- Toque en un sobre ---------- */
   var lastEnv = null;
   function onEnvelope(el) {
@@ -311,11 +318,7 @@
     if (!x) return;
     if (testOn) {
       lastEnv = el;
-      var dk = state.year + '-' + pad(state.month) + '-' + pad(day) + 'T09:00';
-      fetch('/api/advent?lang=' + lang + '&simulate=' + encodeURIComponent(dk), { cache: 'no-store', headers: { 'x-advent-admin': adminToken } })
-        .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
-        .then(function (d) { if (!d.surprise) return toast(t('inactive')); d.surprise._ctx = d; openSequence(el, d.surprise, false); })
-        .catch(function () { toast(t('error')); });
+      testFetch(day).then(function (d) { if (!d) return; if (!d.surprise) return toast(t('inactive')); d.surprise._ctx = d; openSequence(el, d.surprise, false); });
       return;
     }
     if (x.state === 'future') return toast(t('future'));
@@ -370,12 +373,25 @@
     '<circle cx="130" cy="20" r="4" fill="currentColor"/><circle cx="96" cy="26" r="2.6" fill="currentColor" opacity=".7"/><circle cx="164" cy="26" r="2.6" fill="currentColor" opacity=".7"/>' +
     '<path d="M60 6 l1.6 3.4 3.6.5-2.6 2.5.6 3.6-3.2-1.7-3.2 1.7.6-3.6-2.6-2.5 3.6-.5z" fill="currentColor" stroke="none" opacity=".8"/>' +
     '<path d="M200 6 l1.6 3.4 3.6.5-2.6 2.5.6 3.6-3.2-1.7-3.2 1.7.6-3.6-2.6-2.5 3.6-.5z" fill="currentColor" stroke="none" opacity=".8"/></svg>';
+  var DECOR = [
+    BRANCH,
+    '<svg class="branch" viewBox="0 0 260 46" fill="none" stroke="currentColor" aria-hidden="true"><path d="M30 4 Q130 20 230 4" stroke-width="1.2"/>' +
+      '<path d="M80 9v12M130 12v18M180 9v12" stroke-width=".9"/><circle cx="80" cy="26" r="5" fill="currentColor"/><circle cx="130" cy="36" r="7.5" fill="currentColor"/><circle cx="180" cy="26" r="5" fill="currentColor"/>' +
+      '<circle cx="128" cy="33" r="1.8" fill="#fff" opacity=".7" stroke="none"/><path d="M52 12 l1.4 3 3 .4-2.2 2.1.5 3-2.7-1.4-2.7 1.4.5-3-2.2-2.1 3-.4z M208 12 l1.4 3 3 .4-2.2 2.1.5 3-2.7-1.4-2.7 1.4.5-3-2.2-2.1 3-.4z" fill="currentColor" stroke="none"/></svg>',
+    '<svg class="branch" viewBox="0 0 260 46" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true"><g stroke-width="1.3">' +
+      (function () { var o = ''; [[130, 23, 15], [82, 23, 9], [178, 23, 9], [44, 23, 5], [216, 23, 5]].forEach(function (f) { for (var k = 0; k < 6; k++) { var a = k * Math.PI / 3; o += '<path d="M' + f[0] + ' ' + f[1] + ' l' + (Math.cos(a) * f[2]).toFixed(1) + ' ' + (Math.sin(a) * f[2]).toFixed(1) + '"/>'; } }); return o; })() +
+      '</g><path d="M96 23h20M144 23h20" stroke-width=".8"/></svg>',
+    '<svg class="branch" viewBox="0 0 260 46" aria-hidden="true"><path d="M130 24 C108 2 76 6 82 22 C86 34 112 32 130 24Z M130 24 C152 2 184 6 178 22 C174 34 148 32 130 24Z M126 26 L112 44 L119 44 L129 30Z M134 26 L148 44 L141 44 L131 30Z" fill="currentColor"/><ellipse cx="130" cy="24" rx="7" ry="6" fill="currentColor"/>' +
+      '<path d="M20 24 H70 M190 24 H240" stroke="currentColor" stroke-width=".9"/></svg>',
+    '<svg class="branch" viewBox="0 0 260 46" fill="currentColor" aria-hidden="true">' +
+      (function () { var o = ''; [[130, 22, 11], [100, 26, 6], [160, 26, 6], [72, 30, 4], [188, 30, 4], [48, 32, 2.6], [212, 32, 2.6]].forEach(function (f) { var pts = []; for (var k = 0; k < 10; k++) { var a = -Math.PI / 2 + k * Math.PI / 5, rr = k % 2 ? f[2] * 0.42 : f[2]; pts.push((f[0] + Math.cos(a) * rr).toFixed(1) + ',' + (f[1] + Math.sin(a) * rr).toFixed(1)); } o += '<polygon points="' + pts.join(' ') + '"/>'; }); return o; })() + '</svg>'
+  ];
   function kindLabel(type) { return type === 'grand' ? t('kindGrand') : type === 'message' ? t('kindMessage') : t('kindGift'); }
   var current = null, cardCtx = null;
   function showCard(sur) {
     current = sur; cardCtx = sur._ctx || state;
     var dateStr = fmtDate(cardCtx.today);
-    var h = '<article class="xcard ' + esc(sur.type) + '" aria-live="polite">' + BRANCH +
+    var h = '<article class="xcard ' + esc(sur.type) + '" aria-live="polite">' + DECOR[(sur.day - 1) % DECOR.length] + '<span class="cx tl"></span><span class="cx tr"></span><span class="cx bl"></span><span class="cx br"></span>' +
       '<img class="logo" src="/img/logo-il.png?v=2" alt="IL Beauty Academy" width="44" height="44"/>' +
       '<div class="bname">IL BEAUTY ACADEMY</div><div class="date">' + esc(t('dayDate', { d: sur.day, date: dateStr })) + '</div>' +
       '<div class="kind">' + esc(kindLabel(sur.type)) + '</div>' +
@@ -392,6 +408,7 @@
       '<a class="cta" id="a-book" href="' + BOOKSY + '" target="_blank" rel="noopener">' + esc(t('book')) + '</a>' +
       '<div class="row"><button class="cta ghost sm" type="button" id="a-save">' + esc(t('save')) + '</button><button class="cta ghost sm" type="button" id="a-share">' + esc(t('share')) + '</button></div>' +
       '<a class="cta wa" id="a-wa" href="' + waLink(sur.day) + '" target="_blank" rel="noopener">' + esc(t('wa')) + '</a>' +
+      (testOn ? '<div class="row"><button class="cta ghost sm" type="button" id="a-prev"' + (sur.day <= 1 ? ' disabled' : '') + '>← ' + esc(t('prevCard')) + '</button><button class="cta ghost sm" type="button" id="a-next"' + (sur.day >= 24 ? ' disabled' : '') + '>' + esc(t('nextCard')) + ' →</button></div>' : '') +
       '<button class="cta ghost" type="button" id="a-back">' + esc(t('back')) + '</button>' +
       '<p class="after-msg">' + esc(cardCtx.day >= cardCtx.endDay ? t('lastDay') : t('tomorrow')) + '</p></div>';
     cardView.innerHTML = h; cardView.hidden = false;
@@ -402,6 +419,11 @@
     $('#a-share').onclick = function () { shareLink(sur.day); };
     $('#a-save').onclick = function () { saveCard(sur); };
     $('#a-back').onclick = closeOverlay;
+    if (testOn) {
+      var go = function (d) { testFetch(d).then(function (x) { if (x && x.surprise) { x.surprise._ctx = x; cardView.classList.remove('on'); setTimeout(function () { showCard(x.surprise); cardView.scrollTop = 0; }, 150); } }); };
+      $('#a-prev').onclick = function () { go(sur.day - 1); };
+      $('#a-next').onclick = function () { go(sur.day + 1); };
+    }
     setTimeout(function () { var b = $('#a-book'); if (b) b.focus({ preventScroll: true }); }, 50);
   }
   function shareUrl(src) { return SITE + '?utm_source=' + src + '&utm_medium=share'; }
