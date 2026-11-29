@@ -23,6 +23,7 @@
       ready: '¡Tu sorpresa de hoy está lista!', openToday: 'Abrir mi sorpresa de hoy',
       tomorrow: 'Mañana tenemos otra sorpresa para ti. ¡No olvides regresar!', seeAgain: 'Ver mi sorpresa de hoy',
       lastDay: '¡Feliz Navidad! Gracias por acompañarnos estos 24 días.',
+      xmasTitle: '¡Feliz Navidad!', xmasMsg: 'Gracias por acompañarnos en estos 24 días de belleza. Que esta Navidad te llene de amor, luz y momentos para consentirte. Con cariño, IL Beauty Academy.',
       after: '<strong>¡Gracias por vivir esta Navidad con nosotras!</strong>', afterSmall: 'Esperamos que hayas disfrutado cada sorpresa. Te esperamos en el salón para consentirte.',
       off: 'El calendario no está disponible por ahora.', soon: 'El calendario estará disponible muy pronto.',
       error: 'No pudimos cargar el calendario. Revisa tu conexión e inténtalo de nuevo.', retry: 'Reintentar',
@@ -32,7 +33,7 @@
       inactive: 'Esta sorpresa no está disponible.',
       envAria: 'Sobre del día {d}: {s}', sAvailable: 'disponible hoy', sFuture: 'bloqueado', sExpired: 'expirado', sOpened: 'abierto hoy', sInactive: 'no disponible',
       kindGift: 'Tu regalo de hoy', kindMessage: 'Mensaje del día', kindGrand: 'Gran regalo de Navidad',
-      dayDate: 'Día {d} · {date}', discovered: 'Descubierta el {date}', validUntil: 'Válida hasta el {date}',
+      dayDate: 'Día {d} · {date}', discovered: 'Descubierta el {date}', validUntil: 'Canjeable hasta el {date}, previa reserva y sujeto a disponibilidad.',
       book: 'Reservar mi cita', save: 'Guardar mi tarjeta', share: 'Compartir mi sorpresa', wa: 'Compartir por WhatsApp', back: 'Volver al árbol',
       saved: 'Tu tarjeta se guardó como imagen.', copied: 'Enlace copiado. ¡Compártelo!',
       shareText: 'Abrí mi sorpresa del día {d} en el calendario de Navidad de IL Beauty Academy 🎄✨ Descubre la tuya:',
@@ -60,6 +61,7 @@
       ready: 'Your surprise of the day is ready!', openToday: 'Open today\'s surprise',
       tomorrow: 'We have another surprise for you tomorrow. Don\'t forget to come back!', seeAgain: 'See today\'s surprise',
       lastDay: 'Merry Christmas! Thank you for joining us these 24 days.',
+      xmasTitle: 'Merry Christmas!', xmasMsg: 'Thank you for joining us for these 24 days of beauty. May this Christmas fill you with love, light and moments to pamper yourself. With love, IL Beauty Academy.',
       after: '<strong>Thank you for spending this Christmas with us!</strong>', afterSmall: 'We hope you enjoyed every surprise. We look forward to pampering you at the salon.',
       off: 'The calendar is not available right now.', soon: 'The calendar will be available very soon.',
       error: 'We couldn\'t load the calendar. Check your connection and try again.', retry: 'Try again',
@@ -69,7 +71,7 @@
       inactive: 'This surprise is not available.',
       envAria: 'Envelope for day {d}: {s}', sAvailable: 'available today', sFuture: 'locked', sExpired: 'expired', sOpened: 'opened today', sInactive: 'not available',
       kindGift: 'Your gift of the day', kindMessage: 'Message of the day', kindGrand: 'Grand Christmas gift',
-      dayDate: 'Day {d} · {date}', discovered: 'Discovered on {date}', validUntil: 'Valid until {date}',
+      dayDate: 'Day {d} · {date}', discovered: 'Discovered on {date}', validUntil: 'Redeemable until {date} with a prior booking and subject to availability.',
       book: 'Book my appointment', save: 'Save my card', share: 'Share my surprise', wa: 'Share on WhatsApp', back: 'Back to the tree',
       saved: 'Your card was saved as an image.', copied: 'Link copied. Share it!',
       shareText: 'I opened my day {d} surprise on the IL Beauty Academy Christmas calendar 🎄✨ Discover yours:',
@@ -410,7 +412,7 @@
       '<a class="cta wa" id="a-wa" href="' + waLink(sur.day) + '" target="_blank" rel="noopener">' + esc(t('wa')) + '</a>' +
       (testOn ? '<div class="row"><button class="cta ghost sm" type="button" id="a-prev"' + (sur.day <= 1 ? ' disabled' : '') + '>← ' + esc(t('prevCard')) + '</button><button class="cta ghost sm" type="button" id="a-next"' + (sur.day >= 24 ? ' disabled' : '') + '>' + esc(t('nextCard')) + ' →</button></div>' : '') +
       '<button class="cta ghost" type="button" id="a-back">' + esc(t('back')) + '</button>' +
-      '<p class="after-msg">' + esc(cardCtx.day >= cardCtx.endDay ? t('lastDay') : t('tomorrow')) + '</p></div>';
+      (cardCtx.day >= cardCtx.endDay ? '<div class="xmas"><span class="xs">✦</span><p class="xt">' + esc(t('xmasTitle')) + '</p><p class="xm">' + esc(t('xmasMsg')) + '</p></div>' : '<p class="after-msg">' + esc(t('tomorrow')) + '</p>') + '</div>';
     cardView.innerHTML = h; cardView.hidden = false;
     requestAnimationFrame(function () { cardView.classList.add('on'); });
     track('view', sur.day);
@@ -430,7 +432,7 @@
   function waLink(day) { return 'https://wa.me/?text=' + encodeURIComponent(t('shareText', { d: day }) + ' ' + shareUrl('whatsapp')); }
   function shareLink(day) {
     track('share', day);
-    var data = { title: t('shareTitle'), text: t('shareText', { d: day }), url: shareUrl('share') };
+    var data = { title: t('shareTitle'), text: t('shareText', { d: day }) + ' ' + shareUrl('share') };
     if (navigator.share) { navigator.share(data).catch(function () {}); return; }
     var txt = data.text + ' ' + data.url;
     if (navigator.clipboard) navigator.clipboard.writeText(txt).then(function () { toast(t('copied')); }, function () { prompt('', txt); });
@@ -473,14 +475,14 @@
       y = Math.max(y + 90, 1080);
       x.font = '500 26px Montserrat, Arial'; x.fillStyle = muted;
       if (sur.type !== 'message') { wrap(x, t('presentCard'), W2 - 240).forEach(function (l) { x.fillText(l, W2 / 2, y); y += 36; }); }
-      if (sur.validUntil) { x.fillStyle = gold; x.font = '600 26px Montserrat, Arial'; x.fillText(t('validUntil', { date: fmtDate(sur.validUntil) }), W2 / 2, y); y += 40; }
+      if (sur.validUntil) { x.fillStyle = gold; x.font = '600 25px Montserrat, Arial'; wrap(x, t('validUntil', { date: fmtDate(sur.validUntil) }), W2 - 240).forEach(function (l) { x.fillText(l, W2 / 2, y); y += 34; }); y += 6; }
       if (sur.type !== 'message') { x.font = '400 21px Montserrat, Arial'; x.fillStyle = muted; wrap(x, cardCtx.conditions || t('legal'), W2 - 260).forEach(function (l) { x.fillText(l, W2 / 2, y); y += 30; }); }
       x.fillStyle = gold; x.font = '600 26px Montserrat, Arial'; x.fillText('ilbeautyacademy.com/navidad', W2 / 2, H2 - 100);
       cv.toBlob(function (blob) {
         var name = 'IL-Beauty-Navidad-dia-' + sur.day + '.png';
         var file = typeof File === 'function' ? new File([blob], name, { type: 'image/png' }) : null;
         if (file && navigator.canShare && navigator.canShare({ files: [file] }) && /iphone|ipad|android/i.test(navigator.userAgent)) {
-          navigator.share({ files: [file], title: t('shareTitle') }).catch(function () {});
+          navigator.share({ files: [file], title: t('shareTitle'), text: t('shareText', { d: sur.day }) + ' ' + shareUrl('share') }).catch(function () {});
         } else {
           var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click();
           setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500); toast(t('saved'));

@@ -37,7 +37,7 @@ button{font:inherit;color:inherit;}
 
 /* Encabezado compacto */
 .hero{text-align:center;margin:6px auto 2px;max-width:720px;}
-.hero h1{font-family:var(--serif);font-weight:600;font-size:clamp(1.2rem,5.6vw,2.7rem);line-height:1.1;margin:0 0 2px;white-space:nowrap;letter-spacing:.03em;
+.hero h1{font-family:var(--serif);font-weight:600;font-size:clamp(1.15rem,5.2vw,2.7rem);line-height:1.12;margin:0 auto 2px;max-width:100%;white-space:normal;text-wrap:balance;overflow-wrap:break-word;letter-spacing:.02em;padding:0 2px;
   background:linear-gradient(180deg,#fff6dd 0%,#E9CF7A 45%,#B8902F 100%);-webkit-background-clip:text;background-clip:text;color:transparent;}
 .hero .sub{font-family:var(--serif);font-style:italic;font-size:clamp(.95rem,3.6vw,1.25rem);color:var(--champagne);}
 .hero .intro{font-size:.72rem;line-height:1.5;color:var(--muted);max-width:420px;margin:3px auto 0;}
@@ -277,3 +277,35 @@ button{font:inherit;color:inherit;}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;}
 }
+
+/* Modo de prueba privado: sin candados */
+.test-mode .env .badge.lock{display:none!important;}
+.test-mode .env.is-expired .cord,.test-mode .env.is-inactive .cord{opacity:1;}
+
+/* Felicitación del día 24 */
+.xmas{text-align:center;margin:6px auto 0;padding:14px 16px 12px;border:1px solid rgba(201,168,76,.55);border-radius:16px;
+  background:var(--paper) 0 0/160px,linear-gradient(180deg,#1b1610,#0d0b08);background-blend-mode:overlay,normal;box-shadow:0 10px 26px rgba(0,0,0,.45);}
+.xmas .xs{display:block;color:var(--gold-2);font-size:1rem;letter-spacing:.4em;}
+.xmas .xt{font-family:var(--serif);font-weight:600;font-size:1.7rem;line-height:1.1;margin-top:2px;
+  background:linear-gradient(180deg,#fff6dd,#E9CF7A 50%,#B8902F);-webkit-background-clip:text;background-clip:text;color:transparent;}
+.xmas .xm{font-family:var(--serif);font-style:italic;font-size:1.08rem;line-height:1.45;color:var(--champagne);margin-top:6px;}
+
+/* Tarjeta y botones más cómodos en teléfonos */
+@media (max-width:480px){
+  .card-view{padding:max(14px,env(safe-area-inset-top)) 12px calc(20px + env(safe-area-inset-bottom));}
+  .xcard{padding:20px 18px 16px;border-radius:16px;}
+  .xcard .branch{width:70%;}
+  .xcard .logo{width:36px;height:36px;}
+  .xcard .kind{margin:12px 0 8px;font-size:.62rem;letter-spacing:.22em;}
+  .xcard .main{font-size:clamp(1.4rem,6.6vw,1.9rem);}
+  .xcard.grand .main{font-size:clamp(1.6rem,7.4vw,2.2rem);}
+  .xcard .note{font-size:1.08rem;}
+  .xcard .cond,.xcard .valid{font-size:.76rem;margin-top:10px;}
+  .actions{gap:8px;margin-top:14px;}
+  .actions .cta{min-height:46px;font-size:.74rem;letter-spacing:.11em;padding:.7rem 1rem;}
+  .actions .row{gap:8px;}
+  .actions .sm{min-height:44px;font-size:.66rem;letter-spacing:.08em;padding:.6rem .4rem;}
+  .after-msg{font-size:1.05rem;}
+  .xmas .xt{font-size:1.5rem;} .xmas .xm{font-size:1rem;}
+}
+@media (max-width:340px){ .actions .sm{font-size:.6rem;} .xcard{padding:18px 14px 14px;} }
