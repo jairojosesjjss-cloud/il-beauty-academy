@@ -309,3 +309,12 @@ button{font:inherit;color:inherit;}
   .xmas .xt{font-size:1.5rem;} .xmas .xm{font-size:1rem;}
 }
 @media (max-width:340px){ .actions .sm{font-size:.6rem;} .xcard{padding:18px 14px 14px;} }
+
+/* Código único de canje */
+.xcard .rcode{margin:14px auto 0;max-width:290px;padding:9px 12px 8px;border:1.5px dashed var(--gold);border-radius:12px;background:rgba(201,168,76,.08);cursor:default;}
+.xcard .rcode .rl{display:block;font-size:.6rem;letter-spacing:.24em;text-transform:uppercase;font-weight:700;color:var(--gold-deep);}
+.xcard .rcode b{display:block;font-family:var(--sans);font-size:1.25rem;letter-spacing:.12em;font-weight:700;color:var(--ink);margin-top:3px;font-variant-numeric:tabular-nums;}
+.xcard .rcode small{display:block;font-size:.66rem;color:#6f695f;margin-top:3px;line-height:1.4;}
+.xcard.grand .rcode{background:rgba(233,207,122,.08);border-color:var(--gold-2);}
+.xcard.grand .rcode .rl{color:var(--gold-2);} .xcard.grand .rcode b{color:var(--ivory);} .xcard.grand .rcode small{color:var(--muted);}
+@media (max-width:480px){ .xcard .rcode b{font-size:1.1rem;letter-spacing:.08em;} }

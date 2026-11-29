@@ -82,6 +82,7 @@ code{background:#0c0a08;padding:1px 6px;border-radius:6px;color:var(--gold2)}
 
     <div class="tabs" role="tablist">
       <button role="tab" data-tab="stats" aria-selected="true">Estadísticas</button>
+      <button role="tab" data-tab="redeem" aria-selected="false">Canjes</button>
       <button role="tab" data-tab="edit" aria-selected="false">Sorpresas</button>
       <button role="tab" data-tab="campaign" aria-selected="false">Campaña</button>
       <button role="tab" data-tab="preview" aria-selected="false">Vista previa</button>
@@ -137,6 +138,17 @@ code{background:#0c0a08;padding:1px 6px;border-radius:6px;color:var(--gold2)}
       </div>
     </section>
 
+    <!-- Canjes -->
+    <section data-panel="redeem" class="hide">
+      <div class="box" style="max-width:560px">
+        <p class="muted" style="margin-top:0">Escribe el código que aparece en la tarjeta de la clienta (por ejemplo <code>IL07-K3F9-QX2M</code>). Solo los códigos emitidos por el calendario son válidos y cada uno se puede canjear una sola vez. Aplica siempre la promoción que muestra este panel, no la que diga la imagen.</p>
+        <label for="rc-code">Código de canje</label>
+        <input id="rc-code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" placeholder="IL07-XXXX-XXXX" style="font-size:18px;letter-spacing:.08em;text-transform:uppercase"/>
+        <div class="row" style="margin-top:12px"><button id="btn-verify">Verificar código</button><button class="ghost" id="btn-redeem" disabled>Marcar como canjeado</button></div>
+        <div id="rc-out" class="msg"></div>
+      </div>
+    </section>
+
     <!-- Vista previa -->
     <section data-panel="preview" class="hide">
       <div class="box">
@@ -165,22 +177,30 @@ code{background:#0c0a08;padding:1px 6px;border-radius:6px;color:var(--gold2)}
 <script>
 (function(){
   var KEY='il-advent-admin', token=null, data=null, content=null, sel=1;
-  try{token=localStorage.getItem(KEY);}catch(e){}
+  try{var so=JSON.parse(localStorage.getItem(KEY)||'null'); if(so&&so.token&&so.exp>Date.now()) token=so.token; else localStorage.removeItem(KEY);}catch(e){try{localStorage.removeItem(KEY);}catch(x){}}
   function $(s){return document.querySelector(s);}
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
-  function api(method,body){
-    return fetch('/api/advent-admin',{method:method,cache:'no-store',headers:{'Authorization':'Bearer '+token,'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined})
+  function api(method,body,qs){
+    return fetch('/api/advent-admin'+(qs||''),{method:method,cache:'no-store',headers:{'Authorization':'Bearer '+token,'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined})
       .then(function(r){return r.json().catch(function(){return{};}).then(function(j){j._status=r.status;return j;});});
   }
   function msg(el,text,ok){el.textContent=text;el.className='msg on '+(ok?'ok':'bad');}
 
   function login(){
-    token=$('#pw').value; if(!token) return;
-    load().then(function(ok){ if(ok){ try{localStorage.setItem(KEY,token);}catch(e){} } });
+    var pw=$('#pw').value; if(!pw) return;
+    $('#btn-login').disabled=true;
+    fetch('/api/advent-admin',{method:'POST',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'login',password:pw})})
+      .then(function(r){return r.json().catch(function(){return{};}).then(function(j){return [r.status,j];});})
+      .then(function(x){
+        $('#btn-login').disabled=false; $('#pw').value='';
+        if(x[0]===200&&x[1].token){ token=x[1].token; try{localStorage.setItem(KEY,JSON.stringify({token:x[1].token,exp:x[1].exp}));}catch(e){} load(); }
+        else msg($('#login-msg'),x[0]===429?'Demasiados intentos. Espera 15 minutos.':x[0]===503?'Falta configurar ADVENT_ADMIN_PASSWORD en Vercel.':'Contraseña incorrecta.',false);
+      }).catch(function(){ $('#btn-login').disabled=false; msg($('#login-msg'),'Error de conexión.',false); });
   }
   function load(){
     return api('GET').then(function(j){
-      if(j._status===401){ msg($('#login-msg'),'Contraseña incorrecta.',false); show(false); return false; }
+      if(j._status===401){ token=null; try{localStorage.removeItem(KEY);}catch(e){} msg($('#login-msg'),'Tu sesión terminó. Vuelve a entrar.',false); show(false); return false; }
+      if(j._status===429){ msg($('#login-msg'),'Demasiadas solicitudes. Espera un minuto.',false); return false; }
       if(j._status===503){ msg($('#login-msg'),'Falta configurar ADVENT_CONTENT_KEY en Vercel.',false); show(false); return false; }
       if(j._status!==200){ msg($('#login-msg'),'No se pudo conectar ('+j._status+').',false); show(false); return false; }
       data=j; content=JSON.parse(JSON.stringify(j.content)); show(true); renderAll(); return true;
@@ -198,7 +218,36 @@ code{background:#0c0a08;padding:1px 6px;border-radius:6px;color:var(--gold2)}
   }
 
   /* Estadísticas */
-  var EV=[['visit','Visitas'],['open','Sobres abiertos'],['view','Sorpresas vistas'],['save','Tarjetas guardadas'],['share','Compartidos'],['whatsapp','WhatsApp'],['booking_click','Clics a Booksy']];
+  var EV=[['visit','Visitas'],['open','Sobres abiertos'],['view','Sorpresas vistas'],['save','Tarjetas guardadas'],['share','Compartidos'],['whatsapp','WhatsApp'],['booking_click','Clics a Booksy'],['code_issued','Códigos emitidos'],['code_redeemed','Códigos canjeados']];
+
+  /* Canjes */
+  var rcLast=null;
+  function fmtTs(ms){ return new Intl.DateTimeFormat('es-US',{timeZone:'America/Los_Angeles',dateStyle:'medium',timeStyle:'short'}).format(new Date(ms)); }
+  function verify(){
+    var c=$('#rc-code').value.trim(); if(!c) return; $('#btn-redeem').disabled=true; rcLast=null;
+    api('GET',null,'?code='+encodeURIComponent(c)).then(function(j){
+      var out=$('#rc-out');
+      if(j._status===401){ load(); return; }
+      if(j._status===409){ msg(out,'Conecta Upstash Redis para usar los códigos de canje.',false); return; }
+      if(j._status!==200){ msg(out,'No se pudo verificar ('+j._status+').',false); return; }
+      if(!j.valid){ msg(out,j.reason==='format'?'Formato no válido. Debe verse así: IL07-XXXX-XXXX.':'NO VÁLIDO: este código no fue emitido por el calendario. No apliques ningún descuento.',false); return; }
+      var info='Día '+j.day+' · '+j.text+(j.conditions?' · '+j.conditions:'')+' · Emitido el '+fmtTs(j.issuedAt)+(j.validUntil?' · Canjeable hasta el '+j.validUntil:'');
+      if(j.redeemed){ msg(out,'YA CANJEADO el '+fmtTs(j.redeemed.at)+'. No se puede usar otra vez. ('+info+')',false); return; }
+      if(j.expired){ msg(out,'VENCIDO. ('+info+')',false); return; }
+      rcLast=j.code; out.textContent='VÁLIDO · '+info; out.className='msg on ok'; $('#btn-redeem').disabled=false;
+    });
+  }
+  function redeem(){
+    if(!rcLast||!confirm('¿Marcar '+rcLast+' como canjeado? No se podrá volver a usar.')) return;
+    $('#btn-redeem').disabled=true;
+    api('POST',{action:'redeem',code:rcLast}).then(function(j){
+      var out=$('#rc-out');
+      if(j._status===200){ msg(out,'Canjeado correctamente: '+j.code+' (día '+j.day+').',true); rcLast=null; $('#rc-code').value=''; }
+      else if(j._status===409){ msg(out,'Este código ya había sido canjeado'+(j.redeemed?' el '+fmtTs(j.redeemed.at):'')+'.',false); }
+      else if(j._status===410){ msg(out,'Código vencido.',false); }
+      else msg(out,'No se pudo canjear ('+j._status+').',false);
+    });
+  }
   function renderStats(){
     var st=data.stats;
     $('#stats-empty').classList.toggle('hide',!!st&&!st.error);
@@ -281,6 +330,7 @@ code{background:#0c0a08;padding:1px 6px;border-radius:6px;color:var(--gold2)}
   }
   document.querySelectorAll('[role=tab]').forEach(function(b){b.onclick=function(){tab(b.getAttribute('data-tab'));};});
   $('#btn-login').onclick=login; $('#pw').addEventListener('keydown',function(e){if(e.key==='Enter')login();});
+  $('#btn-verify').onclick=verify; $('#btn-redeem').onclick=redeem; $('#rc-code').addEventListener('keydown',function(e){if(e.key==='Enter')verify();});
   $('#btn-logout').onclick=function(){try{localStorage.removeItem(KEY);}catch(e){} token=null; show(false); $('#pw').value='';};
   $('#p-date').value='2026-12-01T09:00';
   if(token) load();

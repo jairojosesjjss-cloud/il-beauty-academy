@@ -45,7 +45,8 @@
       launchNote: '1 de diciembre · 12:00 a. m. (hora de California)',
       testTitle: 'Modo de prueba privado', testIntro: 'Escribe la contraseña de tu panel para abrir los sobres y probar la animación.',
       testPw: 'Contraseña del panel', testEnter: 'Entrar al modo de prueba', testBad: 'Contraseña incorrecta.', testNoCfg: 'Primero configura las claves del calendario en Vercel.',
-      testOn: 'Toca cualquier sobre para ver la animación y su tarjeta.',
+      testOn: 'Toca cualquier sobre para ver la animación y su tarjeta.', testLocked: 'Demasiados intentos. Espera 15 minutos e inténtalo de nuevo.',
+      codeLbl: 'Código de canje', codeHint: 'Muéstralo en el salón al canjear tu regalo.', codeSample: 'Ejemplo de prueba: no válido para canjear.', codeWait: 'Generando tu código…', codeErr: 'No pudimos generar tu código. Toca para reintentar.',
       testBanner: 'Modo de prueba privado · solo tú lo ves · no cambia el calendario público', testExit: 'Salir'
     },
     en: {
@@ -83,7 +84,8 @@
       launchNote: 'December 1 · 12:00 a.m. (California time)',
       testTitle: 'Private test mode', testIntro: 'Enter your panel password to open the envelopes and test the animation.',
       testPw: 'Panel password', testEnter: 'Enter test mode', testBad: 'Wrong password.', testNoCfg: 'Set up the calendar keys in Vercel first.',
-      testOn: 'Tap any envelope to see the animation and its card.',
+      testOn: 'Tap any envelope to see the animation and its card.', testLocked: 'Too many attempts. Wait 15 minutes and try again.',
+      codeLbl: 'Redemption code', codeHint: 'Show it at the salon to redeem your gift.', codeSample: 'Test sample: not valid for redemption.', codeWait: 'Generating your code…', codeErr: 'We couldn\'t generate your code. Tap to retry.',
       testBanner: 'Private test mode · only you can see it · the public calendar is unchanged', testExit: 'Exit'
     }
   };
@@ -106,12 +108,19 @@
   /* ---------- Vista previa del administrador ---------- */
   var params = new URLSearchParams(location.search);
   var simulate = params.get('simulate');
-  var adminToken = null;
-  try { adminToken = localStorage.getItem('il-advent-admin'); } catch (e) {}
-  var previewMode = !!(simulate && adminToken);
+  var SKEY = 'il-advent-admin';
+  function readSession() { try { var o = JSON.parse(localStorage.getItem(SKEY) || 'null'); if (o && o.token && o.exp > Date.now()) return o.token; localStorage.removeItem(SKEY); } catch (e) { try { localStorage.removeItem(SKEY); } catch (x) {} } return null; }
+  function clearSession() { adminToken = null; try { localStorage.removeItem(SKEY); } catch (e) {} }
+  var adminToken = readSession();
   var testMode = params.has('prueba') || params.has('test');
-  var testOn = testMode && !!adminToken;
-  var privateMode = previewMode || testOn;
+  // Se activan solo después de que el servidor confirme la sesión.
+  var previewMode = false, testOn = false, privateMode = false;
+  function verifySession() {
+    if (!adminToken || !(simulate || testMode)) return Promise.resolve();
+    return fetch('/api/advent-admin?check=1', { cache: 'no-store', headers: { Authorization: 'Bearer ' + adminToken } })
+      .then(function (r) { if (r.ok) { previewMode = !!simulate; testOn = testMode; privateMode = previewMode || testOn; } else clearSession(); })
+      .catch(function () {});
+  }
 
   /* ---------- Procedencia y estadísticas ---------- */
   var source = (function () {
@@ -221,7 +230,7 @@
   var state = null, offset = 0, tick = null;
   function load() {
     var url = '/api/advent?lang=' + lang + (previewMode ? '&simulate=' + encodeURIComponent(simulate) : '');
-    var headers = previewMode ? { 'x-advent-admin': adminToken } : {};
+    var headers = previewMode ? { Authorization: 'Bearer ' + adminToken } : {};
     return fetch(url, { cache: 'no-store', headers: headers }).then(function (r) {
       if (r.status === 503) { renderMessage(t('soon')); throw 'soon'; }
       if (!r.ok) throw r.status;
@@ -287,10 +296,12 @@
     var tf = $('#test-form');
     if (tf) tf.onsubmit = function (e) {
       e.preventDefault(); var pw = $('#test-pw').value;
-      fetch('/api/advent-admin', { cache: 'no-store', headers: { Authorization: 'Bearer ' + pw } }).then(function (r) {
-        if (r.ok) { try { localStorage.setItem('il-advent-admin', pw); } catch (x) {} location.reload(); }
-        else $('#test-err').textContent = r.status === 503 ? t('testNoCfg') : t('testBad');
-      }).catch(function () { $('#test-err').textContent = t('error'); });
+      fetch('/api/advent-admin', { method: 'POST', cache: 'no-store', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'login', password: pw }) })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return [r.status, j]; }); })
+        .then(function (x) {
+          if (x[0] === 200 && x[1].token) { try { localStorage.setItem(SKEY, JSON.stringify({ token: x[1].token, exp: x[1].exp })); } catch (y) {} location.reload(); }
+          else $('#test-err').textContent = x[0] === 503 ? t('testNoCfg') : x[0] === 429 ? t('testLocked') : t('testBad');
+        }).catch(function () { $('#test-err').textContent = t('error'); });
     };
     var ot = $('#open-today');
     if (ot) ot.onclick = function () { var el = document.querySelector('.env[data-day="' + s.day + '"]'); if (el) { el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' }); setTimeout(function () { onEnvelope(el); }, reduced ? 0 : 450); } };
@@ -308,7 +319,7 @@
 
   function testFetch(day) {
     var dk = state.year + '-' + pad(state.month) + '-' + pad(day) + 'T09:00';
-    return fetch('/api/advent?lang=' + lang + '&simulate=' + encodeURIComponent(dk), { cache: 'no-store', headers: { 'x-advent-admin': adminToken } })
+    return fetch('/api/advent?lang=' + lang + '&simulate=' + encodeURIComponent(dk), { cache: 'no-store', headers: { Authorization: 'Bearer ' + adminToken } })
       .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
       .catch(function () { toast(t('error')); return null; });
   }
@@ -403,6 +414,7 @@
       (sur.image ? '<img class="img" src="' + esc(sur.image) + '" alt=""/>' : '') +
       (sur.conditions ? '<p class="cond">' + esc(sur.conditions) + '</p>' : '') +
       (sur.type !== 'message' ? '<p class="cond">' + esc(t('presentCard')) + '</p>' : '') +
+      (sur.type !== 'message' && (testOn || (state.codes && !sur._ctx)) ? '<div class="rcode" id="rcode"><span class="rl">' + esc(t('codeLbl')) + '</span><b id="rcode-v">' + (testOn ? 'IL' + pad(sur.day) + '-PRUE-BA00' : '······') + '</b><small id="rcode-h">' + esc(testOn ? t('codeSample') : t('codeWait')) + '</small></div>' : '') +
       (sur.validUntil ? '<p class="valid">' + esc(t('validUntil', { date: fmtDate(sur.validUntil) })) + '</p>' : '') +
       (sur.type !== 'message' ? '<p class="legal">' + esc(cardCtx.conditions || t('legal')) + '</p>' : '') +
       '<div class="stars">★ ★ ★</div></article>' +
@@ -421,6 +433,8 @@
     $('#a-share').onclick = function () { shareLink(sur.day); };
     $('#a-save').onclick = function () { saveCard(sur); };
     $('#a-back').onclick = closeOverlay;
+    current.code = null;
+    if (!testOn && $('#rcode')) getCode(sur);
     if (testOn) {
       var go = function (d) { testFetch(d).then(function (x) { if (x && x.surprise) { x.surprise._ctx = x; cardView.classList.remove('on'); setTimeout(function () { showCard(x.surprise); cardView.scrollTop = 0; }, 150); } }); };
       $('#a-prev').onclick = function () { go(sur.day - 1); };
@@ -428,13 +442,27 @@
     }
     setTimeout(function () { var b = $('#a-book'); if (b) b.focus({ preventScroll: true }); }, 50);
   }
+  /* ---------- Código único de canje (lo emite el servidor) ---------- */
+  function codeKey(day) { return 'il-advent-code-' + state.year + '-' + day; }
+  function getCode(sur) {
+    var box = $('#rcode'), v = $('#rcode-v'), hint = $('#rcode-h');
+    var show = function (c) { current.code = c; v.textContent = c; hint.textContent = t('codeHint'); box.classList.add('ok'); };
+    try { var saved = JSON.parse(localStorage.getItem(codeKey(sur.day)) || 'null'); if (saved && saved.today === state.today && /^IL\d{2}-[2-9A-HJ-NP-Z]{4}-[2-9A-HJ-NP-Z]{4}$/.test(saved.code)) return show(saved.code); } catch (e) {}
+    fetch('/api/advent-code', { method: 'POST', cache: 'no-store', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ day: sur.day }) })
+      .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
+      .then(function (j) { try { localStorage.setItem(codeKey(sur.day), JSON.stringify({ code: j.code, today: state.today })); } catch (e) {} show(j.code); })
+      .catch(function (st) {
+        if (st === 503) { box.remove(); return; }
+        hint.textContent = t('codeErr'); box.onclick = function () { box.onclick = null; hint.textContent = t('codeWait'); getCode(sur); };
+      });
+  }
   function shareUrl(src) { return SITE + '?utm_source=' + src + '&utm_medium=share'; }
   function waLink(day) { return 'https://wa.me/?text=' + encodeURIComponent(t('shareText', { d: day }) + ' ' + shareUrl('whatsapp')); }
   function shareLink(day) {
     track('share', day);
     var data = { title: t('shareTitle'), text: t('shareText', { d: day }) + ' ' + shareUrl('share') };
     if (navigator.share) { navigator.share(data).catch(function () {}); return; }
-    var txt = data.text + ' ' + data.url;
+    var txt = data.text;
     if (navigator.clipboard) navigator.clipboard.writeText(txt).then(function () { toast(t('copied')); }, function () { prompt('', txt); });
     else prompt('', txt);
   }
@@ -447,12 +475,8 @@
     track('save', sur.day);
     var grand = sur.type === 'grand';
     Promise.all([loadImg('/img/logo-il.png?v=2'), document.fonts ? document.fonts.load('600 64px "Cormorant Garamond"').then(function () { return document.fonts.load('700 30px "Montserrat"'); }).catch(function () {}) : null]).then(function (res) {
-      var logo = res[0], W2 = 1080, H2 = 1350, cv = document.createElement('canvas'); cv.width = W2; cv.height = H2;
-      var x = cv.getContext('2d'), g = x.createRadialGradient(W2 / 2, 0, 50, W2 / 2, H2 * 0.6, H2);
-      if (grand) { g.addColorStop(0, '#2a2219'); g.addColorStop(1, '#0f0c09'); } else { g.addColorStop(0, '#fffdf6'); g.addColorStop(.7, '#f4e8cf'); g.addColorStop(1, '#e8d6b0'); }
-      x.fillStyle = g; x.fillRect(0, 0, W2, H2);
-      x.strokeStyle = grand ? '#E9CF7A' : '#8C6A2A'; x.lineWidth = 4; x.strokeRect(36, 36, W2 - 72, H2 - 72);
-      x.strokeStyle = grand ? 'rgba(233,207,122,.5)' : 'rgba(201,168,76,.6)'; x.lineWidth = 2; x.strokeRect(54, 54, W2 - 108, H2 - 108);
+      var logo = res[0], W2 = 1080, H2 = 1350, LAYER = document.createElement('canvas'); LAYER.width = W2; LAYER.height = 2000;
+      var x = LAYER.getContext('2d');
       x.textAlign = 'left'; x.textBaseline = 'alphabetic';
       var ink = grand ? '#FAF5EA' : '#14110d', gold = grand ? '#E9CF7A' : '#8C6A2A', muted = grand ? '#b9ad97' : '#6f695f';
       if (logo) x.drawImage(logo, W2 / 2 - 70, 110, 140, 140);
@@ -472,12 +496,25 @@
       lines.forEach(function (l) { x.fillText(l, W2 / 2, y); y += size * 1.18; });
       if (noteLines.length) { x.font = 'italic 500 40px "Cormorant Garamond", Georgia, serif'; x.fillStyle = grand ? '#E8D7B4' : '#3b352c'; y += 10; noteLines.forEach(function (l) { x.fillText(l, W2 / 2, y); y += 54; }); }
       x.fillStyle = gold; x.font = '400 34px Georgia, serif'; x.fillText('\u2605   \u2605   \u2605', W2 / 2, Math.max(y + 20, 1010));
-      y = Math.max(y + 90, 1080);
+      y = Math.max(y + 105, 1075);
       x.font = '500 26px Montserrat, Arial'; x.fillStyle = muted;
       if (sur.type !== 'message') { wrap(x, t('presentCard'), W2 - 240).forEach(function (l) { x.fillText(l, W2 / 2, y); y += 36; }); }
+      if (sur.type !== 'message' && current && current.code) {
+        y += 6; x.strokeStyle = gold; x.lineWidth = 2; x.setLineDash([8, 6]); roundRect(x, W2 / 2 - 260, y - 4, 520, 108, 16); x.stroke(); x.setLineDash([]);
+        x.fillStyle = muted; x.font = '600 20px Montserrat, Arial'; x.fillText(t('codeLbl').toUpperCase(), W2 / 2, y + 30);
+        x.fillStyle = grand ? '#E9CF7A' : ink; x.font = '700 40px Montserrat, Arial'; x.fillText(current.code, W2 / 2, y + 80); y += 134;
+      }
       if (sur.validUntil) { x.fillStyle = gold; x.font = '600 25px Montserrat, Arial'; wrap(x, t('validUntil', { date: fmtDate(sur.validUntil) }), W2 - 240).forEach(function (l) { x.fillText(l, W2 / 2, y); y += 34; }); y += 6; }
       if (sur.type !== 'message') { x.font = '400 21px Montserrat, Arial'; x.fillStyle = muted; wrap(x, cardCtx.conditions || t('legal'), W2 - 260).forEach(function (l) { x.fillText(l, W2 / 2, y); y += 30; }); }
-      x.fillStyle = gold; x.font = '600 26px Montserrat, Arial'; x.fillText('ilbeautyacademy.com/navidad', W2 / 2, H2 - 100);
+      H2 = Math.max(1350, Math.ceil(y + 150));
+      var cv = document.createElement('canvas'); cv.width = W2; cv.height = H2;
+      var z = cv.getContext('2d'), g = z.createRadialGradient(W2 / 2, 0, 50, W2 / 2, H2 * 0.6, H2);
+      if (grand) { g.addColorStop(0, '#2a2219'); g.addColorStop(1, '#0f0c09'); } else { g.addColorStop(0, '#fffdf6'); g.addColorStop(.7, '#f4e8cf'); g.addColorStop(1, '#e8d6b0'); }
+      z.fillStyle = g; z.fillRect(0, 0, W2, H2);
+      z.strokeStyle = grand ? '#E9CF7A' : '#8C6A2A'; z.lineWidth = 4; z.strokeRect(36, 36, W2 - 72, H2 - 72);
+      z.strokeStyle = grand ? 'rgba(233,207,122,.5)' : 'rgba(201,168,76,.6)'; z.lineWidth = 2; z.strokeRect(54, 54, W2 - 108, H2 - 108);
+      z.drawImage(LAYER, 0, 0);
+      z.textAlign = 'center'; z.fillStyle = gold; z.font = '600 26px Montserrat, Arial'; z.fillText('ilbeautyacademy.com/navidad', W2 / 2, H2 - 92);
       cv.toBlob(function (blob) {
         var name = 'IL-Beauty-Navidad-dia-' + sur.day + '.png';
         var file = typeof File === 'function' ? new File([blob], name, { type: 'image/png' }) : null;
@@ -550,5 +587,5 @@
   document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[data-track]'); if (a) track(a.getAttribute('data-track'), state && state.day); });
   function updateShareCal() { var a = $('#share-cal'); if (a) a.href = 'https://wa.me/?text=' + encodeURIComponent(t('shareCalText') + ' ' + shareUrl('whatsapp')); }
   $('#share-cal').addEventListener('click', function () { track('whatsapp', null); });
-  applyLang(); updateShareCal(); buildTree(); load().then(function () { track('visit', state && state.day); });
+  applyLang(); updateShareCal(); buildTree(); verifySession().then(load).then(function () { track('visit', state && state.day); });
 })();

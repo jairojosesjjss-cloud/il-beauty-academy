@@ -1,6 +1,7 @@
 // POST /api/advent-track  { event, day, source, lang }
 // Cuenta visitas, aperturas, tarjetas guardadas, compartidos y clics a Booksy (no son reservas confirmadas).
 // Sin base de datos configurada, responde 204 y no guarda nada. No guarda datos personales.
+// Límite: 40 eventos por minuto por visitante (evita inflar las estadísticas).
 'use strict';
 const L = require('./_advent/lib');
 
@@ -13,9 +14,10 @@ module.exports = async (req, res) => {
   try { b = await L.readBody(req); } catch (e) { return L.send(res, 400, { error: 'body' }); }
   const event = EVENTS.includes(b.event) ? b.event : null;
   if (!event) return L.send(res, 400, { error: 'event' });
+  if (!L.redisConfigured()) { res.statusCode = 204; return res.end(); }
+  if (!(await L.rateLimit(req, 'track', 40, 60))) { res.statusCode = 204; return res.end(); } // se descarta en silencio
   const source = SOURCES.includes(b.source) ? b.source : 'other';
   const day = Number.isInteger(b.day) && b.day >= 1 && b.day <= 31 ? b.day : null;
-  if (!L.redisConfigured()) { res.statusCode = 204; return res.end(); }
   try {
     const p = L.partsAt(Date.now());
     const y = p.y, today = L.dateKey(p);
