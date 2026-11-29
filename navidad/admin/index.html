@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="robots" content="noindex, nofollow"/>
+<title>Panel · Calendario de Navidad · IL Beauty Academy</title>
+<link rel="icon" type="image/png" sizes="32x32" href="/img/icon-32.png?v=3"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root{--bg:#0f0d0a;--card:#1a1611;--line:#3a3022;--gold:#C9A84C;--gold2:#E9CF7A;--ink:#FAF5EA;--muted:#b3a890;--ok:#5fbf7f;--bad:#e07a6a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Montserrat,Arial,sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:20px 16px 80px}
+h1{font:700 28px "Cormorant Garamond",Georgia,serif;color:var(--gold2);margin:0 0 4px}
+h2{font:700 22px "Cormorant Garamond",Georgia,serif;color:var(--gold2);margin:28px 0 10px}
+.muted{color:var(--muted)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+input,select,textarea{width:100%;background:#0c0a08;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:9px 10px;font:inherit}
+textarea{min-height:58px;resize:vertical}
+label{display:block;font-size:12px;color:var(--muted);margin:8px 0 4px;font-weight:600;letter-spacing:.03em}
+button,.btn{display:inline-block;background:linear-gradient(135deg,#b38a2e,#E9CF7A);color:#14110d;border:0;border-radius:999px;padding:10px 18px;font:700 13px Montserrat,Arial;cursor:pointer;text-decoration:none}
+button.ghost,.btn.ghost{background:transparent;color:var(--gold2);border:1px solid var(--gold)}
+button.danger{background:transparent;color:var(--bad);border:1px solid var(--bad)}
+button:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media(max-width:700px){.grid2,.grid4{grid-template-columns:1fr 1fr}}
+@media(max-width:460px){.grid2{grid-template-columns:1fr}}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0}
+.tabs button{background:transparent;color:var(--muted);border:1px solid var(--line)}
+.tabs button[aria-selected=true]{background:var(--gold);color:#14110d;border-color:var(--gold)}
+.kpi{background:#0c0a08;border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}
+.kpi b{display:block;font:700 26px "Cormorant Garamond",Georgia,serif;color:var(--gold2)}
+.kpi span{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left}
+th{color:var(--muted);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.05em}
+td.n,th.n{text-align:right}
+.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:6px}
+.days button{background:#0c0a08;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 0;font-weight:700}
+.days button.sel{background:var(--gold);color:#14110d}
+.days button.off{opacity:.45;text-decoration:line-through}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:11px;font-weight:700}
+.pill.ok{background:rgba(95,191,127,.15);color:var(--ok)}.pill.bad{background:rgba(224,122,106,.15);color:var(--bad)}
+.msg{padding:10px 12px;border-radius:10px;margin:10px 0;display:none}
+.msg.on{display:block}.msg.ok{background:rgba(95,191,127,.12);color:var(--ok)}.msg.bad{background:rgba(224,122,106,.12);color:var(--bad)}
+.check{display:flex;gap:8px;align-items:center;margin-top:10px}.check input{width:auto}
+iframe{width:100%;height:760px;border:1px solid var(--line);border-radius:14px;background:#000}
+.hide{display:none!important}
+code{background:#0c0a08;padding:1px 6px;border-radius:6px;color:var(--gold2)}
+.bars{display:flex;align-items:flex-end;gap:3px;height:120px;margin-top:10px}
+.bars i{flex:1;background:linear-gradient(#E9CF7A,#8C6A2A);border-radius:3px 3px 0 0;min-height:2px;position:relative}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Calendario de Navidad · Panel privado</h1>
+  <p class="muted">IL Beauty Academy · <a href="/navidad" style="color:var(--gold2)">ver /navidad</a></p>
+
+  <!-- Inicio de sesión -->
+  <div id="login" class="box" style="max-width:420px">
+    <label for="pw">Contraseña del panel</label>
+    <input id="pw" type="password" autocomplete="current-password"/>
+    <div class="row" style="margin-top:12px"><button id="btn-login">Entrar</button></div>
+    <div id="login-msg" class="msg bad"></div>
+  </div>
+
+  <div id="app" class="hide">
+    <div class="row">
+      <span id="srv" class="muted"></span>
+      <span id="storage"></span>
+      <span style="flex:1"></span>
+      <button class="ghost" id="btn-logout">Cerrar sesión</button>
+    </div>
+    <div id="storage-help" class="box hide">
+      <b>Para guardar cambios y ver estadísticas</b> conecta una base de datos gratuita de Upstash Redis a tu proyecto de Vercel
+      (Vercel → tu proyecto → Storage → Upstash → Redis → Connect). Vercel agrega solas las variables <code>KV_REST_API_URL</code> y <code>KV_REST_API_TOKEN</code>.
+      Mientras tanto, el calendario funciona con las 24 sorpresas originales, puedes usar la vista previa, y las visitas se miden con tu Meta Pixel (eventos <code>AdventVisit</code>, <code>AdventOpen</code>, etc.).
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button role="tab" data-tab="stats" aria-selected="true">Estadísticas</button>
+      <button role="tab" data-tab="edit" aria-selected="false">Sorpresas</button>
+      <button role="tab" data-tab="campaign" aria-selected="false">Campaña</button>
+      <button role="tab" data-tab="preview" aria-selected="false">Vista previa</button>
+    </div>
+
+    <!-- Estadísticas -->
+    <section data-panel="stats">
+      <div id="stats-empty" class="box muted hide">Las estadísticas se activan al conectar Upstash Redis (ver arriba).</div>
+      <div id="stats-body">
+        <div class="grid4" id="kpis"></div>
+        <h2>Visitas por día</h2>
+        <div class="box"><div class="bars" id="bars"></div><div class="muted" id="bars-lbl" style="font-size:11px;margin-top:6px"></div></div>
+        <h2>Procedencia</h2>
+        <div class="box"><table id="t-src"></table></div>
+        <h2>Por sorpresa</h2>
+        <div class="box" style="overflow:auto"><table id="t-day"></table></div>
+        <p class="muted" style="font-size:12px">Los clics en «Reservar mi cita» cuentan clics hacia Booksy, no reservas confirmadas. No se guardan datos personales.</p>
+      </div>
+    </section>
+
+    <!-- Editor de sorpresas -->
+    <section data-panel="edit" class="hide">
+      <p class="muted">Elige un día. Los textos aparecen tal cual en la tarjeta. Las sorpresas desactivadas se muestran como «no disponible».</p>
+      <div class="days" id="days"></div>
+      <div class="box" id="editor"></div>
+      <div class="row">
+        <button id="btn-save">Guardar todos los cambios</button>
+        <button class="ghost" id="btn-preview-day">Ver este día en vista previa</button>
+        <span style="flex:1"></span>
+        <button class="danger" id="btn-reset">Restaurar las 24 sorpresas originales</button>
+      </div>
+      <div id="save-msg" class="msg"></div>
+    </section>
+
+    <!-- Campaña -->
+    <section data-panel="campaign" class="hide">
+      <div class="box">
+        <div class="grid4">
+          <div><label>Año</label><input id="c-year" type="number" min="2025" max="2100"/></div>
+          <div><label>Mes</label><input id="c-month" type="number" min="1" max="12"/></div>
+          <div><label>Día inicial</label><input id="c-start" type="number" min="1" max="31"/></div>
+          <div><label>Día final</label><input id="c-end" type="number" min="1" max="31"/></div>
+        </div>
+        <label>Zona horaria</label><input id="c-tz" disabled/>
+        <div class="check"><input type="checkbox" id="c-enabled"/><label for="c-enabled" style="margin:0">Calendario activo</label></div>
+        <div class="grid2">
+          <div><label>Condiciones generales (ES)</label><textarea id="c-cond-es"></textarea></div>
+          <div><label>General conditions (EN)</label><textarea id="c-cond-en"></textarea></div>
+        </div>
+        <p class="muted" style="font-size:12px">Para una campaña futura (por ejemplo 2027) cambia el año y las sorpresas, guarda y listo. Las estadísticas se separan por año.</p>
+        <div class="row"><button id="btn-save2">Guardar campaña</button></div>
+        <div id="save-msg2" class="msg"></div>
+      </div>
+    </section>
+
+    <!-- Vista previa -->
+    <section data-panel="preview" class="hide">
+      <div class="box">
+        <div class="grid2">
+          <div><label>Fecha y hora simuladas (hora de California)</label><input id="p-date" type="datetime-local"/></div>
+          <div><label>Idioma</label><select id="p-lang"><option value="es">Español</option><option value="en">English</option></select></div>
+        </div>
+        <div class="row" style="margin-top:10px">
+          <button id="btn-p">Ver vista previa</button>
+          <button class="ghost" data-sim="2026-11-30T12:00">Antes del 1</button>
+          <button class="ghost" data-sim="2026-12-01T09:00">Día 1</button>
+          <button class="ghost" data-sim="2026-12-12T09:00">Día 12</button>
+          <button class="ghost" data-sim="2026-12-24T09:00">Día 24</button>
+          <button class="ghost" data-sim="2026-12-23T23:59">23:59 del día 23</button>
+          <button class="ghost" data-sim="2026-12-26T10:00">Después del 24</button>
+          <a class="btn ghost" id="p-open" target="_blank" rel="noopener">Abrir en otra pestaña</a>
+        </div>
+        <p class="muted" style="font-size:12px">La vista previa es privada: solo funciona en este dispositivo con tu sesión iniciada, no suma estadísticas y no cambia la fecha real del calendario.</p>
+      </div>
+      <iframe id="p-frame" title="Vista previa"></iframe>
+    </section>
+  </div>
+</div>
+
+<script>
+(function(){
+  var KEY='il-advent-admin', token=null, data=null, content=null, sel=1;
+  try{token=localStorage.getItem(KEY);}catch(e){}
+  function $(s){return document.querySelector(s);}
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function api(method,body){
+    return fetch('/api/advent-admin',{method:method,cache:'no-store',headers:{'Authorization':'Bearer '+token,'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined})
+      .then(function(r){return r.json().catch(function(){return{};}).then(function(j){j._status=r.status;return j;});});
+  }
+  function msg(el,text,ok){el.textContent=text;el.className='msg on '+(ok?'ok':'bad');}
+
+  function login(){
+    token=$('#pw').value; if(!token) return;
+    load().then(function(ok){ if(ok){ try{localStorage.setItem(KEY,token);}catch(e){} } });
+  }
+  function load(){
+    return api('GET').then(function(j){
+      if(j._status===401){ msg($('#login-msg'),'Contraseña incorrecta.',false); show(false); return false; }
+      if(j._status===503){ msg($('#login-msg'),'Falta configurar ADVENT_CONTENT_KEY en Vercel.',false); show(false); return false; }
+      if(j._status!==200){ msg($('#login-msg'),'No se pudo conectar ('+j._status+').',false); show(false); return false; }
+      data=j; content=JSON.parse(JSON.stringify(j.content)); show(true); renderAll(); return true;
+    }).catch(function(){ msg($('#login-msg'),'Error de conexión.',false); return false; });
+  }
+  function show(on){ $('#login').classList.toggle('hide',on); $('#app').classList.toggle('hide',!on); }
+
+  function renderAll(){
+    var s=data.server, ph={off:'desactivado',before:'antes de empezar',active:'activo',after:'terminado'}[s.phase];
+    $('#srv').textContent='Hoy (California): '+s.today+' · Calendario '+ph+(s.phase==='active'?' · Día '+s.day:'');
+    $('#storage').innerHTML=data.storage?'<span class="pill ok">Base de datos conectada</span>':'<span class="pill bad">Sin base de datos: solo lectura</span>';
+    $('#storage-help').classList.toggle('hide',!!data.storage);
+    ['#btn-save','#btn-save2','#btn-reset'].forEach(function(b){$(b).disabled=!data.storage;});
+    renderStats(); renderDays(); renderEditor(); renderCampaign();
+  }
+
+  /* Estadísticas */
+  var EV=[['visit','Visitas'],['open','Sobres abiertos'],['view','Sorpresas vistas'],['save','Tarjetas guardadas'],['share','Compartidos'],['whatsapp','WhatsApp'],['booking_click','Clics a Booksy']];
+  function renderStats(){
+    var st=data.stats;
+    $('#stats-empty').classList.toggle('hide',!!st&&!st.error);
+    $('#stats-body').classList.toggle('hide',!st||!!st.error);
+    if(!st||st.error) return;
+    var e=st.events||{};
+    $('#kpis').innerHTML=EV.map(function(x){return '<div class="kpi"><b>'+(e[x[0]]||0)+'</b><span>'+x[1]+'</span></div>';}).join('');
+    var keys=Object.keys(st.daily).sort(), max=1;
+    keys.forEach(function(k){max=Math.max(max,st.daily[k].visit||0);});
+    $('#bars').innerHTML=keys.map(function(k){var v=st.daily[k].visit||0;return '<i title="'+k+': '+v+' visitas" style="height:'+(v/max*100)+'%"></i>';}).join('')||'<span class="muted">Todavía no hay visitas.</span>';
+    $('#bars-lbl').textContent=keys.length?keys[0]+' → '+keys[keys.length-1]+' · máximo '+max+' visitas en un día':'';
+    var src=st.sources||{}, names={instagram:'Instagram',facebook:'Facebook',whatsapp:'WhatsApp',direct:'Directo',other:'Otro'};
+    var h='<tr><th>Origen</th>'+EV.map(function(x){return '<th class="n">'+x[1]+'</th>';}).join('')+'</tr>';
+    Object.keys(names).forEach(function(s){h+='<tr><td>'+names[s]+'</td>'+EV.map(function(x){return '<td class="n">'+(src[s+':'+x[0]]||0)+'</td>';}).join('')+'</tr>';});
+    $('#t-src').innerHTML=h;
+    var d='<tr><th>Día</th><th>Sorpresa</th>'+EV.slice(1).map(function(x){return '<th class="n">'+x[1]+'</th>';}).join('')+'</tr>';
+    content.surprises.forEach(function(s){var b=st.bySurprise[s.day]||{};d+='<tr><td>'+s.day+'</td><td>'+esc(s.es.text)+'</td>'+EV.slice(1).map(function(x){return '<td class="n">'+(b[x[0]]||0)+'</td>';}).join('')+'</tr>';});
+    $('#t-day').innerHTML=d;
+  }
+
+  /* Editor */
+  function cur(){ return content.surprises.find(function(s){return s.day===sel;}); }
+  function renderDays(){
+    $('#days').innerHTML=content.surprises.map(function(s){return '<button type="button" data-d="'+s.day+'" class="'+(s.day===sel?'sel ':'')+(s.active===false?'off':'')+'">'+s.day+'</button>';}).join('');
+  }
+  function field(id,lbl,val,area){return '<label for="'+id+'">'+lbl+'</label>'+(area?'<textarea id="'+id+'">'+esc(val)+'</textarea>':'<input id="'+id+'" value="'+esc(val)+'"/>');}
+  function renderEditor(){
+    var s=cur(); if(!s) return;
+    $('#editor').innerHTML='<h2 style="margin-top:0">Día '+s.day+'</h2>'+
+      '<div class="grid4"><div><label for="e-type">Tipo</label><select id="e-type"><option value="gift">Regalo / descuento</option><option value="message">Mensaje</option><option value="grand">Gran regalo (día especial)</option></select></div>'+
+      '<div><label for="e-valid">Válida hasta (opcional)</label><input id="e-valid" type="date" value="'+esc(s.validUntil||'')+'"/></div>'+
+      '<div><label for="e-decor">Decoración</label><select id="e-decor"><option value="stars">Estrellas</option><option value="branches">Ramas</option><option value="ornaments">Esferas</option></select></div>'+
+      '<div><label>&nbsp;</label><div class="check" style="margin:0"><input type="checkbox" id="e-active"'+(s.active!==false?' checked':'')+'/><label for="e-active" style="margin:0">Activa</label></div></div></div>'+
+      field('e-image','Imagen (opcional, URL https:// o /img/...)',s.image||'')+
+      '<div class="grid2"><div>'+field('e-es-text','Sorpresa (ES)',s.es.text,1)+field('e-es-title','Título (ES, opcional)',s.es.title||'')+field('e-es-note','Mensaje extra (ES, opcional)',s.es.note||'',1)+field('e-es-cond','Condiciones de esta sorpresa (ES, opcional)',s.es.conditions||'',1)+'</div>'+
+      '<div>'+field('e-en-text','Surprise (EN)',s.en.text,1)+field('e-en-title','Title (EN, optional)',s.en.title||'')+field('e-en-note','Extra message (EN, optional)',s.en.note||'',1)+field('e-en-cond','Conditions (EN, optional)',s.en.conditions||'',1)+'</div></div>';
+    $('#e-type').value=s.type; $('#e-decor').value=s.decor||'stars';
+  }
+  function collect(){
+    var s=cur(); if(!s||!$('#e-type')) return;
+    function v(id){var x=$(id).value.trim();return x||null;}
+    s.type=$('#e-type').value; s.validUntil=v('#e-valid'); s.decor=$('#e-decor').value; s.active=$('#e-active').checked; s.image=v('#e-image');
+    ['es','en'].forEach(function(l){ s[l].text=$('#e-'+l+'-text').value.trim(); s[l].title=v('#e-'+l+'-title'); s[l].note=v('#e-'+l+'-note'); s[l].conditions=v('#e-'+l+'-cond'); });
+  }
+  $('#days').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;collect();sel=+b.getAttribute('data-d');renderDays();renderEditor();});
+
+  function renderCampaign(){
+    var c=content.campaign; $('#c-year').value=c.year; $('#c-month').value=c.month; $('#c-start').value=c.startDay; $('#c-end').value=c.endDay; $('#c-tz').value=c.timeZone; $('#c-enabled').checked=c.enabled!==false;
+    var g=content.generalConditions||{}; $('#c-cond-es').value=g.es||''; $('#c-cond-en').value=g.en||'';
+  }
+  function collectCampaign(){
+    var c=content.campaign; c.year=+$('#c-year').value; c.month=+$('#c-month').value; c.startDay=+$('#c-start').value; c.endDay=+$('#c-end').value; c.enabled=$('#c-enabled').checked;
+    content.generalConditions={es:$('#c-cond-es').value.trim(),en:$('#c-cond-en').value.trim()};
+  }
+  function save(el){
+    collect(); collectCampaign();
+    api('POST',{content:content}).then(function(j){
+      if(j.ok){msg(el,'Cambios guardados. Ya se ven en /navidad.',true); return load();}
+      msg(el,j.error==='no_storage'?'Conecta Upstash Redis para poder guardar.':j.error==='invalid'?'Revisa este campo: '+j.detail:'No se pudo guardar.',false);
+    });
+  }
+  $('#btn-save').onclick=function(){save($('#save-msg'));};
+  $('#btn-save2').onclick=function(){save($('#save-msg2'));};
+  $('#btn-reset').onclick=function(){
+    if(!confirm('¿Restaurar las 24 sorpresas originales? Se perderán los cambios guardados.')) return;
+    api('POST',{reset:true}).then(function(j){ if(j.ok){msg($('#save-msg'),'Se restauraron las sorpresas originales.',true); load();} else msg($('#save-msg'),'No se pudo restaurar.',false); });
+  };
+
+  /* Vista previa */
+  function previewUrl(){ var d=$('#p-date').value||'2026-12-01T09:00'; return '/navidad/?simulate='+encodeURIComponent(d.slice(0,16))+'&lang='+$('#p-lang').value; }
+  function preview(){ var u=previewUrl(); $('#p-frame').src=u; $('#p-open').href=u; }
+  $('#btn-p').onclick=preview;
+  document.querySelectorAll('[data-sim]').forEach(function(b){b.onclick=function(){$('#p-date').value=b.getAttribute('data-sim');preview();};});
+  $('#btn-preview-day').onclick=function(){ collect(); var c=content.campaign; $('#p-date').value=c.year+'-'+String(c.month).padStart(2,'0')+'-'+String(sel).padStart(2,'0')+'T09:00'; tab('preview'); preview(); };
+
+  function tab(name){
+    document.querySelectorAll('[role=tab]').forEach(function(b){b.setAttribute('aria-selected',String(b.getAttribute('data-tab')===name));});
+    document.querySelectorAll('[data-panel]').forEach(function(p){p.classList.toggle('hide',p.getAttribute('data-panel')!==name);});
+    if(name!=='edit') collect();
+  }
+  document.querySelectorAll('[role=tab]').forEach(function(b){b.onclick=function(){tab(b.getAttribute('data-tab'));};});
+  $('#btn-login').onclick=login; $('#pw').addEventListener('keydown',function(e){if(e.key==='Enter')login();});
+  $('#btn-logout').onclick=function(){try{localStorage.removeItem(KEY);}catch(e){} token=null; show(false); $('#pw').value='';};
+  $('#p-date').value='2026-12-01T09:00';
+  if(token) load();
+})();
+</script>
+</body>
+</html>
