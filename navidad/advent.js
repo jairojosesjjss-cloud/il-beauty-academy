@@ -38,7 +38,14 @@
       shareText: 'Abrí mi sorpresa del día {d} en el calendario de Navidad de IL Beauty Academy 🎄✨ Descubre la tuya:',
       shareTitle: '24 Días de Belleza y Navidad · IL Beauty Academy',
       imgTitle: '24 DÍAS DE BELLEZA Y NAVIDAD', presentCard: 'Presenta esta tarjeta al reservar tu cita.',
-      preview: 'Vista previa privada · fecha simulada: {d}'
+      preview: 'Vista previa privada · fecha simulada: {d}',
+      shareCal: 'Compartir el calendario por WhatsApp',
+      shareCalText: '🎄✨ IL Beauty Academy tiene un calendario de Navidad con 24 sorpresas de belleza. ¡Descubre la de hoy!',
+      launchNote: '1 de diciembre · 12:00 a. m. (hora de California)',
+      testTitle: 'Modo de prueba privado', testIntro: 'Escribe la contraseña de tu panel para abrir los sobres y probar la animación.',
+      testPw: 'Contraseña del panel', testEnter: 'Entrar al modo de prueba', testBad: 'Contraseña incorrecta.', testNoCfg: 'Primero configura las claves del calendario en Vercel.',
+      testOn: 'Toca cualquier sobre para ver la animación y su tarjeta.',
+      testBanner: 'Modo de prueba privado · solo tú lo ves · no cambia el calendario público', testExit: 'Salir'
     },
     en: {
       home: '← ilbeautyacademy.com', title: '24 DAYS OF BEAUTY & CHRISTMAS MAGIC',
@@ -68,7 +75,14 @@
       shareText: 'I opened my day {d} surprise on the IL Beauty Academy Christmas calendar 🎄✨ Discover yours:',
       shareTitle: '24 Days of Beauty & Christmas Magic · IL Beauty Academy',
       imgTitle: '24 DAYS OF BEAUTY & CHRISTMAS MAGIC', presentCard: 'Show this card when you book your appointment.',
-      preview: 'Private preview · simulated date: {d}'
+      preview: 'Private preview · simulated date: {d}',
+      shareCal: 'Share the calendar on WhatsApp',
+      shareCalText: '🎄✨ IL Beauty Academy has a Christmas calendar with 24 beauty surprises. Discover today\'s!',
+      launchNote: 'December 1 · 12:00 a.m. (California time)',
+      testTitle: 'Private test mode', testIntro: 'Enter your panel password to open the envelopes and test the animation.',
+      testPw: 'Panel password', testEnter: 'Enter test mode', testBad: 'Wrong password.', testNoCfg: 'Set up the calendar keys in Vercel first.',
+      testOn: 'Tap any envelope to see the animation and its card.',
+      testBanner: 'Private test mode · only you can see it · the public calendar is unchanged', testExit: 'Exit'
     }
   };
   function t(k, v) { var s = (T[lang] || T.es)[k] || k; if (v) for (var x in v) s = s.split('{' + x + '}').join(v[x]); return s; }
@@ -93,6 +107,9 @@
   var adminToken = null;
   try { adminToken = localStorage.getItem('il-advent-admin'); } catch (e) {}
   var previewMode = !!(simulate && adminToken);
+  var testMode = params.has('prueba') || params.has('test');
+  var testOn = testMode && !!adminToken;
+  var privateMode = previewMode || testOn;
 
   /* ---------- Procedencia y estadísticas ---------- */
   var source = (function () {
@@ -108,7 +125,7 @@
   })();
   var PIXEL = { visit: 'AdventVisit', open: 'AdventOpen', view: 'AdventView', save: 'AdventSaveCard', share: 'AdventShare', whatsapp: 'AdventShareWhatsApp', booking_click: 'AdventBookingClick' };
   function track(event, day) {
-    if (previewMode) return;
+    if (privateMode) return;
     try { if (typeof fbq === 'function') fbq('trackCustom', PIXEL[event], { day: day || null, source: source, lang: lang }); } catch (e) {}
     try {
       var body = JSON.stringify({ event: event, day: day || null, source: source, lang: lang });
@@ -133,12 +150,11 @@
 
   /* ---------- Árbol y sobres ---------- */
   var COLORS = [
-    { name: 'black', c1: '#14110d', c2: '#2c241a', ink: '#E9CF7A', line: '#C9A84C' },
-    { name: 'gold', c1: '#b38a2e', c2: '#E9CF7A', ink: '#14110d', line: '#fff3c7' },
-    { name: 'champagne', c1: '#d8c197', c2: '#f2e4c6', ink: '#6b4c15', line: '#8C6A2A' },
-    { name: 'ivory', c1: '#ece2cd', c2: '#fffaf0', ink: '#8C6A2A', line: '#C9A84C' }
+    { c1: '#0e0c0a', c2: '#2a2520' }, { c1: '#a9832f', c2: '#f0d88f' },
+    { c1: '#cdb68c', c2: '#f3e6cb' }, { c1: '#e7dcc6', c2: '#fffcf4' }
   ];
   var ROWS = [[150, 0, [7]], [230, 80, [14, 2]], [310, 80, [19, 11, 5]], [390, 95, [9, 21, 16]], [470, 90, [3, 23, 12, 18]], [550, 84, [10, 1, 20, 6, 15]], [630, 98, [17, 8, 22, 13, 4]]];
+  var LIGHTS = [[301.8,119.6],[303.1,118.4],[304.3,117.2],[305.6,115.9],[306.8,114.5],[308.1,113.1],[309.3,111.7],[224.9,186],[227.2,187.8],[229.5,189.6],[231.8,191.3],[246.1,200.1],[342.6,279.9],[346.1,278.1],[349.5,276.2],[352.9,274.2],[153.6,353],[158.9,355.4],[164.2,357.7],[169.6,359.9],[231.2,379],[237.1,380.3],[321.2,390.1],[326.6,390.1],[332.1,390.1],[186,476.1],[194,476.3],[278.4,472.6],[371.1,455.3],[424.6,437.7],[431,435.2],[100,516],[153.9,533.8],[322.1,560.9],[125.2,640.5],[135.8,640.8],[228.5,639.6],[238.5,639],[325.6,629.9],[334.9,628.4],[424.9,609.1],[433.6,606.7],[459.1,598.9],[467.5,596.1],[156.6,505],[126,519],[419.9,510],[266,197.5],[266.4,108],[238,578.1],[232,355.3],[256.5,347.4],[259.4,507],[234.3,371.2],[284.7,98.3],[302.3,344.4],[303,99.9],[325.5,171.1],[237.7,570.5],[371,585.8],[285.4,190.1],[301.4,267.4],[287.8,108.9],[299.4,112.1],[211.9,516.9],[276,100],[303.8,512.7],[267,194.8],[331.4,366.9],[256.7,111.3],[258.9,516.2],[342.6,509.1],[387.1,358.4]];
   var W = 560, H = 820;
   function positions() {
     var pos = {};
@@ -146,92 +162,55 @@
     pos[24] = { x: 280, y: 742 };
     return pos;
   }
-  function rnd(seed) { return function () { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }; }
-
-  function treeSVG(pos) {
-    var r = rnd(42), s = '';
-    s += '<svg class="tree" viewBox="0 0 560 820" aria-hidden="true"><defs>' +
-      '<linearGradient id="tg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d3326"/><stop offset="1" stop-color="#0a140e"/></linearGradient>' +
-      '<linearGradient id="tg2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".35"/><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></linearGradient>' +
-      '<radialGradient id="lg"><stop offset="0" stop-color="#fff8d6"/><stop offset=".35" stop-color="#F3D98A"/><stop offset="1" stop-color="#C9A84C" stop-opacity="0"/></radialGradient>' +
-      '<radialGradient id="og"><stop offset="0" stop-color="#fff0b8"/><stop offset=".45" stop-color="#C9A84C"/><stop offset="1" stop-color="#6b4c15"/></radialGradient>' +
-      '<radialGradient id="ob"><stop offset="0" stop-color="#4a4036"/><stop offset=".55" stop-color="#14110d"/><stop offset="1" stop-color="#000"/></radialGradient>' +
-      '<radialGradient id="sg"><stop offset="0" stop-color="#fff6d0" stop-opacity=".95"/><stop offset=".4" stop-color="#E9CF7A" stop-opacity=".5"/><stop offset="1" stop-color="#C9A84C" stop-opacity="0"/></radialGradient>' +
-      '<linearGradient id="st" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3c7"/><stop offset=".5" stop-color="#E9CF7A"/><stop offset="1" stop-color="#9c7823"/></linearGradient>' +
-      '<radialGradient id="gr"><stop offset="0" stop-color="#C9A84C" stop-opacity=".35"/><stop offset="1" stop-color="#C9A84C" stop-opacity="0"/></radialGradient>' +
-      '</defs>';
-    s += '<ellipse cx="280" cy="760" rx="250" ry="34" fill="url(#gr)"/>';
-    s += '<rect x="262" y="640" width="36" height="78" rx="4" fill="#2b1d12" stroke="#5a4426" stroke-width="1"/>';
-    // Capas del árbol, con borde inferior dentado y agujas
-    for (var i = 0; i < 6; i++) {
-      var ay = 70 + i * 85, by = ay + 130 + i * 6, hw = 70 + i * 40, n = 10 + i * 3;
-      var d = 'M280 ' + ay + ' Q' + (280 - hw * 0.35) + ' ' + (ay + (by - ay) * 0.55) + ' ' + (280 - hw) + ' ' + by;
-      for (var k = 1; k <= n; k++) { var x = 280 - hw + (2 * hw * k) / n; d += ' L' + (x - hw / n).toFixed(1) + ' ' + (by - 12 - r() * 6).toFixed(1) + ' L' + x.toFixed(1) + ' ' + (by + r() * 4).toFixed(1); }
-      d += ' Q' + (280 + hw * 0.35) + ' ' + (ay + (by - ay) * 0.55) + ' 280 ' + ay + 'Z';
-      s += '<path d="' + d + '" fill="url(#tg)" stroke="#C9A84C" stroke-opacity=".28" stroke-width="1.2"/>';
-      s += '<path d="' + d + '" fill="url(#tg2)"/>';
-      for (var q = 0; q < 26 + i * 8; q++) {
-        var yy = ay + 20 + r() * (by - ay - 24), span = hw * (yy - ay) / (by - ay), xx = 280 + (r() * 2 - 1) * span * 0.9;
-        var len = 8 + r() * 12, ang = (xx < 280 ? 1 : -1) * (0.5 + r() * 0.6);
-        s += '<line x1="' + xx.toFixed(1) + '" y1="' + yy.toFixed(1) + '" x2="' + (xx - Math.cos(ang) * len).toFixed(1) + '" y2="' + (yy + Math.abs(Math.sin(ang)) * len * 0.6).toFixed(1) + '" stroke="' + (r() < 0.25 ? '#C9A84C' : '#2f4a37') + '" stroke-opacity="' + (0.25 + r() * 0.35).toFixed(2) + '" stroke-width="1"/>';
-      }
-    }
-    // Guirnaldas con luces doradas
-    [[180, 74], [282, 118], [392, 160], [500, 204], [598, 246]].forEach(function (g, gi) {
-      var y = g[0], hw = g[1], sag = 18;
-      s += '<path d="M' + (280 - hw) + ' ' + (y - 8) + ' Q280 ' + (y + sag) + ' ' + (280 + hw) + ' ' + (y - 8) + '" fill="none" stroke="#E9CF7A" stroke-opacity=".35" stroke-width="1.2"/>';
-      var cnt = Math.round(hw / 18);
-      for (var k = 0; k <= cnt; k++) {
-        var tt = k / cnt, x = (1 - tt) * (1 - tt) * (280 - hw) + 2 * (1 - tt) * tt * 280 + tt * tt * (280 + hw), yy = (1 - tt) * (1 - tt) * (y - 8) + 2 * (1 - tt) * tt * (y + sag) + tt * tt * (y - 8);
-        s += '<circle class="tw" cx="' + x.toFixed(1) + '" cy="' + yy.toFixed(1) + '" r="7" fill="url(#lg)" style="animation-delay:' + (r() * 2.6).toFixed(2) + 's"/>';
-        s += '<circle cx="' + x.toFixed(1) + '" cy="' + yy.toFixed(1) + '" r="1.7" fill="#fff6d0"/>';
-      }
-    });
-    // Adornos negros y dorados (lejos de los sobres)
-    var placed = 0, guard = 0;
-    while (placed < 18 && guard++ < 400) {
-      var yy2 = 120 + r() * 520, span2 = (yy2 - 70) / 590 * 255 * 0.85, xx2 = 280 + (r() * 2 - 1) * span2, ok = true;
-      for (var dd in pos) { var p = pos[dd]; if (Math.abs(p.x - xx2) < 46 && Math.abs(p.y - yy2) < 40) { ok = false; break; } }
-      if (!ok) continue;
-      var gold = placed % 2 === 0, rr = 6 + r() * 4;
-      s += '<line x1="' + xx2.toFixed(1) + '" y1="' + (yy2 - rr - 6).toFixed(1) + '" x2="' + xx2.toFixed(1) + '" y2="' + (yy2 - rr).toFixed(1) + '" stroke="#C9A84C" stroke-opacity=".6"/>';
-      s += '<circle cx="' + xx2.toFixed(1) + '" cy="' + yy2.toFixed(1) + '" r="' + rr.toFixed(1) + '" fill="url(#' + (gold ? 'og' : 'ob') + ')" stroke="#C9A84C" stroke-opacity="' + (gold ? '.3' : '.8') + '"/>';
-      s += '<circle cx="' + (xx2 - rr * 0.35).toFixed(1) + '" cy="' + (yy2 - rr * 0.35).toFixed(1) + '" r="' + (rr * 0.22).toFixed(1) + '" fill="#fff" fill-opacity=".55"/>';
-      placed++;
-    }
-    // Estrella
+  function defs() {
+    var pts = [], n = 30;
+    for (var i = 0; i < n; i++) { var a = i / n * Math.PI * 2, rr = 45 + (i % 2 ? 1.8 : -1.2) + Math.sin(i * 2.7) * 1.6; pts.push((50 + Math.cos(a) * rr).toFixed(1) + ' ' + (50 + Math.sin(a) * rr).toFixed(1)); }
+    $('#defs').innerHTML =
+      '<radialGradient id="waxg" cx=".36" cy=".3" r=".75"><stop offset="0" stop-color="#fff4c8"/><stop offset=".22" stop-color="#efd389"/><stop offset=".58" stop-color="#c49b43"/><stop offset=".86" stop-color="#86621f"/><stop offset="1" stop-color="#5a400e"/></radialGradient>' +
+      '<symbol id="wax" viewBox="0 0 100 100"><path d="M' + pts.join(' L') + ' Z" fill="url(#waxg)"/>' +
+      '<circle cx="50" cy="50" r="33" fill="none" stroke="#6b4c15" stroke-opacity=".55" stroke-width="2.4"/><circle cx="50" cy="50" r="30" fill="none" stroke="#fff0b8" stroke-opacity=".35"/>' +
+      '<text x="51" y="62" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-weight="700" font-size="34" fill="#fff3c4" fill-opacity=".6">IL</text>' +
+      '<text x="50" y="61" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-weight="700" font-size="34" fill="#6b4c15">IL</text></symbol>';
+  }
+  function fxSVG() {
+    var s = '<svg class="t-fx" viewBox="0 0 560 820" aria-hidden="true"><defs>' +
+      '<radialGradient id="lgt"><stop offset="0" stop-color="#fffbe6"/><stop offset=".25" stop-color="#ffd98a" stop-opacity=".9"/><stop offset="1" stop-color="#e0a040" stop-opacity="0"/></radialGradient>' +
+      '<radialGradient id="sgl"><stop offset="0" stop-color="#fff6d0" stop-opacity=".9"/><stop offset=".35" stop-color="#E9CF7A" stop-opacity=".45"/><stop offset="1" stop-color="#C9A84C" stop-opacity="0"/></radialGradient></defs>';
+    LIGHTS.forEach(function (l, i) { s += '<circle class="tw" cx="' + l[0] + '" cy="' + l[1] + '" r="' + (i % 3 ? 6 : 8) + '" fill="url(#lgt)" style="animation-delay:' + ((i * 0.37) % 3.2).toFixed(2) + 's"/>'; });
+    // estrella facetada
+    var cx = 280, cy = 50, R = 30, r = 12, o = [], inn = [];
+    for (var k = 0; k < 5; k++) { var a = -Math.PI / 2 + k * Math.PI * 2 / 5, b = a + Math.PI / 5; o.push([cx + Math.cos(a) * R, cy + Math.sin(a) * R]); inn.push([cx + Math.cos(b) * r, cy + Math.sin(b) * r]); }
     s += '<g class="rays">';
-    for (var a = 0; a < 12; a++) { var an = a * Math.PI / 6; s += '<path d="M280 62 L' + (280 + Math.cos(an - 0.04) * 70).toFixed(1) + ' ' + (62 + Math.sin(an - 0.04) * 70).toFixed(1) + ' L' + (280 + Math.cos(an + 0.04) * 70).toFixed(1) + ' ' + (62 + Math.sin(an + 0.04) * 70).toFixed(1) + 'Z" fill="#E9CF7A" fill-opacity=".12"/>'; }
-    s += '</g><circle class="star-glow" cx="280" cy="62" r="46" fill="url(#sg)"/>';
-    var pts = [];
-    for (var j = 0; j < 10; j++) { var rad = j % 2 ? 13 : 32, aa = -Math.PI / 2 + j * Math.PI / 5; pts.push((280 + Math.cos(aa) * rad).toFixed(1) + ',' + (62 + Math.sin(aa) * rad).toFixed(1)); }
-    s += '<polygon points="' + pts.join(' ') + '" fill="url(#st)" stroke="#fff3c7" stroke-width="1"/>';
-    s += '</svg>';
+    for (var q = 0; q < 16; q++) { var an = q * Math.PI / 8, len = q % 2 ? 62 : 92; s += '<path d="M' + cx + ' ' + cy + ' L' + (cx + Math.cos(an - 0.03) * len).toFixed(1) + ' ' + (cy + Math.sin(an - 0.03) * len).toFixed(1) + ' L' + (cx + Math.cos(an + 0.03) * len).toFixed(1) + ' ' + (cy + Math.sin(an + 0.03) * len).toFixed(1) + 'Z" fill="#F3D98A" fill-opacity=".1"/>'; }
+    s += '</g><circle class="star-glow" cx="' + cx + '" cy="' + cy + '" r="58" fill="url(#sgl)"/>';
+    var P = function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); };
+    for (var k2 = 0; k2 < 5; k2++) {
+      var prev = inn[(k2 + 4) % 5];
+      s += '<polygon points="' + cx + ',' + cy + ' ' + P(prev) + ' ' + P(o[k2]) + '" fill="#fff0b8"/>';
+      s += '<polygon points="' + cx + ',' + cy + ' ' + P(o[k2]) + ' ' + P(inn[k2]) + '" fill="#b88d30"/>';
+    }
+    s += '<circle cx="' + cx + '" cy="' + cy + '" r="2.2" fill="#fff"/></svg>';
     return s;
   }
-  function envSVG(c, big) {
-    var h = big ? 86 : 72;
-    return '<svg viewBox="0 0 100 ' + h + '" aria-hidden="true">' +
-      '<rect x="1.5" y="1.5" width="97" height="' + (h - 3) + '" rx="5" fill="' + c.c1 + '" stroke="' + c.line + '" stroke-width="1.4"/>' +
-      '<path d="M1.5 ' + (h - 1.5) + ' L40 ' + (h * 0.5) + ' M98.5 ' + (h - 1.5) + ' L60 ' + (h * 0.5) + '" stroke="' + c.line + '" stroke-opacity=".4" stroke-width="1"/>' +
-      '<path d="M2 3 L50 ' + (h * 0.56) + ' L98 3 Z" fill="' + c.c2 + '" stroke="' + c.line + '" stroke-width="1.2" stroke-linejoin="round"/>' +
-      (big ? '<path d="M50 4 v' + (h * 0.5) + '" stroke="#C9A84C" stroke-width="5" stroke-opacity=".75"/><path d="M2 ' + (h * 0.33) + ' h96" stroke="#C9A84C" stroke-width="5" stroke-opacity=".55"/>' : '') +
-      '<g class="seal"><circle cx="50" cy="' + (h * 0.56) + '" r="' + (big ? 11 : 9) + '" fill="url(#esg)"/>' +
-      '<text x="50" y="' + (h * 0.56 + (big ? 3.6 : 3)) + '" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-weight="700" font-size="' + (big ? 10 : 8.5) + '" fill="#6b4c15">IL</text></g>' +
-      '<defs><radialGradient id="esg" cx=".35" cy=".3"><stop offset="0" stop-color="#fff0b8"/><stop offset=".3" stop-color="#E9CF7A"/><stop offset=".7" stop-color="#B8902F"/><stop offset="1" stop-color="#7a5a1e"/></radialGradient></defs></svg>';
-  }
+  var BOW = '<svg class="bow" viewBox="0 0 120 60" aria-hidden="true"><defs><linearGradient id="bowg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0b8"/><stop offset=".5" stop-color="#C9A84C"/><stop offset="1" stop-color="#7a5a1e"/></linearGradient></defs>' +
+    '<path d="M60 40 C40 6 8 8 12 30 C15 46 42 46 60 40Z M60 40 C80 6 112 8 108 30 C105 46 78 46 60 40Z" fill="url(#bowg)" stroke="#6b4c15" stroke-width="1"/>' +
+    '<path d="M54 42 L40 60 L48 60 L58 46Z M66 42 L80 60 L72 60 L62 46Z" fill="url(#bowg)" stroke="#6b4c15" stroke-width="1"/><ellipse cx="60" cy="40" rx="8" ry="7" fill="url(#bowg)" stroke="#6b4c15"/></svg>';
   var LOCK = '<svg viewBox="0 0 24 24" fill="none" stroke="#E9CF7A" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
   var CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="#14110d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>';
 
   var POS = positions();
   function buildTree() {
+    defs();
     var wrap = $('#tree');
-    var html = treeSVG(POS);
+    var html = '<img class="t-img" src="/img/navidad/arbol.webp" alt="" decoding="async" fetchpriority="high"/>' + fxSVG();
     for (var d = 1; d <= 24; d++) {
-      var c = d === 24 ? COLORS[0] : COLORS[(d * 7) % 4], p = POS[d], big = d === 24;
-      html += '<button type="button" class="env' + (big ? ' big' : '') + '" data-day="' + d + '" data-color="' + COLORS.indexOf(c) + '" style="left:' + (p.x / W * 100).toFixed(2) + '%;top:' + (p.y / H * 100).toFixed(2) + '%">' +
-        '<span class="eb">' + envSVG(c, big) + '<span class="n" style="color:' + c.ink + '">' + d + '</span></span><span class="badge" hidden></span></button>';
+      var pi = d === 24 ? 0 : (d * 7) % 4, p = POS[d], big = d === 24;
+      html += '<button type="button" class="env pal-' + pi + (big ? ' big' : '') + '" data-day="' + d + '" data-color="' + pi + '" style="left:' + (p.x / W * 100).toFixed(2) + '%;top:' + (p.y / H * 100).toFixed(2) + '%;--d:-' + ((d * 0.73) % 6).toFixed(2) + 's">' +
+        '<span class="hang"><span class="cord"></span><span class="eb"><span class="fold"></span>' + (big ? '<span class="ribbon"></span>' : '') +
+        '<span class="flapw"><span class="flap"></span></span><svg class="seal" viewBox="0 0 100 100" aria-hidden="true"><use href="#wax"/></svg><span class="n">' + d + '</span></span>' + (big ? BOW : '') + '</span>' +
+        '<span class="badge" hidden></span></button>';
     }
+    html += '<img class="t-front" src="/img/navidad/arbol-frente.webp" alt="" decoding="async"/>';
     wrap.innerHTML = html;
     wrap.addEventListener('click', function (e) { var b = e.target.closest('.env'); if (b) onEnvelope(b); });
   }
@@ -263,13 +242,14 @@
 
   function render() {
     if (previewMode) { var b = $('#preview-banner'); b.hidden = false; b.textContent = t('preview', { d: simulate }); }
+    if (testOn) { var b2 = $('#preview-banner'); b2.hidden = false; b2.innerHTML = esc(t('testBanner')) + ' <a href="/navidad/">' + esc(t('testExit')) + '</a>'; document.body.classList.add('test-mode'); }
     $('#legal').textContent = state.conditions || t('legal');
     var openedToday = state.phase === 'active' && wasOpened(state.today);
     state.states.forEach(function (x) {
       var el = document.querySelector('.env[data-day="' + x.day + '"]');
       if (!el) return;
       var s = x.state;
-      el.className = 'env' + (x.day === 24 ? ' big' : '') + ' is-' + s + (s === 'available' && openedToday ? ' is-opened' : '');
+      el.className = 'env pal-' + el.getAttribute('data-color') + (x.day === 24 ? ' big' : '') + ' is-' + s + (s === 'available' && openedToday ? ' is-opened' : '');
       var badge = el.querySelector('.badge');
       if (s === 'future') { badge.hidden = false; badge.className = 'badge lock'; badge.innerHTML = LOCK; }
       else if (s === 'available' && openedToday) { badge.hidden = false; badge.className = 'badge done'; badge.innerHTML = CHECK; }
@@ -281,13 +261,14 @@
     clearInterval(tick); tick = setInterval(updateCount, 1000); updateCount();
   }
   function countHTML(withDays) {
-    return '<div class="count" aria-hidden="true">' + (withDays ? '<div><b data-u="d">00</b><span>' + t('days') + '</span></div>' : '') +
-      '<div><b data-u="h">00</b><span>' + t('hours') + '</span></div><div><b data-u="m">00</b><span>' + t('mins') + '</span></div><div><b data-u="s">00</b><span>' + t('secs') + '</span></div></div>';
+    var u = function (k, l) { return '<div><b data-u="' + k + '">00</b><span>' + l + '</span></div>'; };
+    return '<div class="count" role="timer" aria-hidden="true">' + (withDays ? u('d', t('days')) + '<i>:</i>' : '') +
+      u('h', t('hours')) + '<i>:</i>' + u('m', t('mins')) + '<i>:</i>' + u('s', t('secs')) + '</div>';
   }
   function renderStatus() {
     var st = $('#status'), s = state, h = '';
     if (s.phase === 'off') h = '<p class="msg">' + esc(t('off')) + '</p>';
-    else if (s.phase === 'before') h = '<p class="msg">' + t('before') + '</p><div class="progress"><span class="lbl">' + esc(t('startsIn')) + '</span></div>' + countHTML(true) + '<p class="small">' + esc(t('beforeSmall')) + '</p>';
+    else if (s.phase === 'before') h = '<div class="launch"><div class="progress"><span class="lbl">' + esc(t('startsIn')) + '</span></div>' + countHTML(true) + '<p class="small">' + esc(t('launchNote')) + '</p><p class="small">' + esc(t('beforeSmall')) + '</p></div>';
     else if (s.phase === 'after') h = '<p class="msg">' + t('after') + '</p><p class="small">' + esc(t('afterSmall')) + '</p><a class="cta" data-track="booking_click" href="' + BOOKSY + '" target="_blank" rel="noopener">' + esc(t('book')) + '</a>';
     else {
       var opened = wasOpened(s.today), avail = !!s.surprise;
@@ -297,7 +278,17 @@
       else h += (opened ? '<p class="msg">' + esc(t('tomorrow')) + '</p>' : '') + (avail && opened ? '<button class="cta ghost" type="button" id="open-today">' + esc(t('seeAgain')) + '</button>' : '');
       if (s.day < s.endDay) h += '<div class="progress" style="margin-top:14px"><span class="lbl">' + esc(t('nextIn')) + '</span></div>' + countHTML(false);
     }
+    if (testMode && !adminToken) h = '<p class="msg"><strong>' + esc(t('testTitle')) + '</strong></p><p class="small">' + esc(t('testIntro')) + '</p><form class="test-box" id="test-form"><input type="password" id="test-pw" autocomplete="current-password" placeholder="' + esc(t('testPw')) + '" aria-label="' + esc(t('testPw')) + '"/><button class="cta" type="submit">' + esc(t('testEnter')) + '</button><p class="err" id="test-err" role="alert"></p></form>';
+    else if (testOn) h = '<p class="msg"><strong>' + esc(t('testTitle')) + '</strong></p><p class="small">' + esc(t('testOn')) + '</p>' + h;
     st.innerHTML = h;
+    var tf = $('#test-form');
+    if (tf) tf.onsubmit = function (e) {
+      e.preventDefault(); var pw = $('#test-pw').value;
+      fetch('/api/advent-admin', { cache: 'no-store', headers: { Authorization: 'Bearer ' + pw } }).then(function (r) {
+        if (r.ok) { try { localStorage.setItem('il-advent-admin', pw); } catch (x) {} location.reload(); }
+        else $('#test-err').textContent = r.status === 503 ? t('testNoCfg') : t('testBad');
+      }).catch(function () { $('#test-err').textContent = t('error'); });
+    };
     var ot = $('#open-today');
     if (ot) ot.onclick = function () { var el = document.querySelector('.env[data-day="' + s.day + '"]'); if (el) { el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' }); setTimeout(function () { onEnvelope(el); }, reduced ? 0 : 450); } };
   }
@@ -318,6 +309,15 @@
     if (!state) return;
     var day = +el.getAttribute('data-day'), x = state.states.find(function (s) { return s.day === day; });
     if (!x) return;
+    if (testOn) {
+      lastEnv = el;
+      var dk = state.year + '-' + pad(state.month) + '-' + pad(day) + 'T09:00';
+      fetch('/api/advent?lang=' + lang + '&simulate=' + encodeURIComponent(dk), { cache: 'no-store', headers: { 'x-advent-admin': adminToken } })
+        .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
+        .then(function (d) { if (!d.surprise) return toast(t('inactive')); d.surprise._ctx = d; openSequence(el, d.surprise, false); })
+        .catch(function () { toast(t('error')); });
+      return;
+    }
     if (x.state === 'future') return toast(t('future'));
     if (x.state === 'expired') return toast(t('expired'));
     if (x.state === 'inactive' || !state.surprise) return toast(t('inactive'));
@@ -371,10 +371,10 @@
     '<path d="M60 6 l1.6 3.4 3.6.5-2.6 2.5.6 3.6-3.2-1.7-3.2 1.7.6-3.6-2.6-2.5 3.6-.5z" fill="currentColor" stroke="none" opacity=".8"/>' +
     '<path d="M200 6 l1.6 3.4 3.6.5-2.6 2.5.6 3.6-3.2-1.7-3.2 1.7.6-3.6-2.6-2.5 3.6-.5z" fill="currentColor" stroke="none" opacity=".8"/></svg>';
   function kindLabel(type) { return type === 'grand' ? t('kindGrand') : type === 'message' ? t('kindMessage') : t('kindGift'); }
-  var current = null;
+  var current = null, cardCtx = null;
   function showCard(sur) {
-    current = sur;
-    var dateStr = fmtDate(state.today);
+    current = sur; cardCtx = sur._ctx || state;
+    var dateStr = fmtDate(cardCtx.today);
     var h = '<article class="xcard ' + esc(sur.type) + '" aria-live="polite">' + BRANCH +
       '<img class="logo" src="/img/logo-il.png?v=2" alt="IL Beauty Academy" width="44" height="44"/>' +
       '<div class="bname">IL BEAUTY ACADEMY</div><div class="date">' + esc(t('dayDate', { d: sur.day, date: dateStr })) + '</div>' +
@@ -386,14 +386,14 @@
       (sur.conditions ? '<p class="cond">' + esc(sur.conditions) + '</p>' : '') +
       (sur.type !== 'message' ? '<p class="cond">' + esc(t('presentCard')) + '</p>' : '') +
       (sur.validUntil ? '<p class="valid">' + esc(t('validUntil', { date: fmtDate(sur.validUntil) })) + '</p>' : '') +
-      (sur.type !== 'message' ? '<p class="legal">' + esc(state.conditions || t('legal')) + '</p>' : '') +
+      (sur.type !== 'message' ? '<p class="legal">' + esc(cardCtx.conditions || t('legal')) + '</p>' : '') +
       '<div class="stars">★ ★ ★</div></article>' +
       '<div class="actions">' +
       '<a class="cta" id="a-book" href="' + BOOKSY + '" target="_blank" rel="noopener">' + esc(t('book')) + '</a>' +
       '<div class="row"><button class="cta ghost sm" type="button" id="a-save">' + esc(t('save')) + '</button><button class="cta ghost sm" type="button" id="a-share">' + esc(t('share')) + '</button></div>' +
       '<a class="cta wa" id="a-wa" href="' + waLink(sur.day) + '" target="_blank" rel="noopener">' + esc(t('wa')) + '</a>' +
       '<button class="cta ghost" type="button" id="a-back">' + esc(t('back')) + '</button>' +
-      '<p class="after-msg">' + esc(state.day >= state.endDay ? t('lastDay') : t('tomorrow')) + '</p></div>';
+      '<p class="after-msg">' + esc(cardCtx.day >= cardCtx.endDay ? t('lastDay') : t('tomorrow')) + '</p></div>';
     cardView.innerHTML = h; cardView.hidden = false;
     requestAnimationFrame(function () { cardView.classList.add('on'); });
     track('view', sur.day);
@@ -434,7 +434,7 @@
       if (logo) x.drawImage(logo, W2 / 2 - 70, 110, 140, 140);
       x.fillStyle = gold; x.font = '700 30px Montserrat, Arial'; spaced(x, 'IL BEAUTY ACADEMY', W2 / 2, 300, 10);
       x.font = '600 24px Montserrat, Arial'; spaced(x, t('imgTitle'), W2 / 2, 345, 5);
-      x.fillStyle = muted; x.font = '500 28px Montserrat, Arial'; x.textAlign = 'center'; x.fillText(t('dayDate', { d: sur.day, date: fmtDate(state.today) }), W2 / 2, 400);
+      x.fillStyle = muted; x.font = '500 28px Montserrat, Arial'; x.textAlign = 'center'; x.fillText(t('dayDate', { d: sur.day, date: fmtDate(cardCtx.today) }), W2 / 2, 400);
       var label = kindLabel(sur.type).toUpperCase(); x.font = '700 26px Montserrat, Arial'; var lw = 70 + (label.length - 1) * 4; for (var li = 0; li < label.length; li++) lw += x.measureText(label[li]).width;
       x.fillStyle = grand ? '#C9A84C' : '#14110d'; roundRect(x, W2 / 2 - lw / 2, 450, lw, 62, 31); x.fill();
       x.fillStyle = grand ? '#14110d' : '#E9CF7A'; x.textAlign = 'left'; spaced(x, label, W2 / 2, 491, 4);
@@ -452,7 +452,7 @@
       x.font = '500 26px Montserrat, Arial'; x.fillStyle = muted;
       if (sur.type !== 'message') { wrap(x, t('presentCard'), W2 - 240).forEach(function (l) { x.fillText(l, W2 / 2, y); y += 36; }); }
       if (sur.validUntil) { x.fillStyle = gold; x.font = '600 26px Montserrat, Arial'; x.fillText(t('validUntil', { date: fmtDate(sur.validUntil) }), W2 / 2, y); y += 40; }
-      if (sur.type !== 'message') { x.font = '400 21px Montserrat, Arial'; x.fillStyle = muted; wrap(x, state.conditions || t('legal'), W2 - 260).forEach(function (l) { x.fillText(l, W2 / 2, y); y += 30; }); }
+      if (sur.type !== 'message') { x.font = '400 21px Montserrat, Arial'; x.fillStyle = muted; wrap(x, cardCtx.conditions || t('legal'), W2 - 260).forEach(function (l) { x.fillText(l, W2 / 2, y); y += 30; }); }
       x.fillStyle = gold; x.font = '600 26px Montserrat, Arial'; x.fillText('ilbeautyacademy.com/navidad', W2 / 2, H2 - 100);
       cv.toBlob(function (blob) {
         var name = 'IL-Beauty-Navidad-dia-' + sur.day + '.png';
@@ -520,9 +520,11 @@
     b.addEventListener('click', function () {
       var l = b.getAttribute('data-lang'); if (l === lang) return;
       lang = l; try { localStorage.setItem('il-lang', l); } catch (e) {}
-      applyLang(); if (!ov.hidden) closeOverlay(); load();
+      applyLang(); updateShareCal(); if (!ov.hidden) closeOverlay(); load();
     });
   });
   document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[data-track]'); if (a) track(a.getAttribute('data-track'), state && state.day); });
-  applyLang(); buildTree(); load().then(function () { track('visit', state && state.day); });
+  function updateShareCal() { var a = $('#share-cal'); if (a) a.href = 'https://wa.me/?text=' + encodeURIComponent(t('shareCalText') + ' ' + shareUrl('whatsapp')); }
+  $('#share-cal').addEventListener('click', function () { track('whatsapp', null); });
+  applyLang(); updateShareCal(); buildTree(); load().then(function () { track('visit', state && state.day); });
 })();
