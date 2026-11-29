@@ -2,8 +2,6 @@
 //   POST { action:'login', password }      inicia sesión (máx. 5 intentos fallidos cada 15 min por visitante) → { token, exp }
 //   GET  ?check=1                          comprueba la sesión
 //   GET                                    contenido, configuración, estado de la base de datos y estadísticas
-//   GET  ?code=IL07-XXXX-XXXX              verifica un código de canje
-//   POST { action:'redeem', code }         marca un código como canjeado (una sola vez)
 //   POST { content }                       guarda cambios (necesita Upstash Redis)
 //   POST { reset: true }                   vuelve al contenido original
 // Todo, excepto el inicio de sesión, requiere una sesión firmada válida (Authorization: Bearer <token>).
@@ -67,11 +65,6 @@ async function login(req, res) {
   return L.send(res, 401, { error: 'auth' });
 }
 
-async function lookup(y, code) {
-  const [rec, red] = await L.redisPipeline([['GET', `advent:${y}:code:${code}`], ['GET', `advent:${y}:redeemed:${code}`]]);
-  return { rec: rec ? JSON.parse(rec) : null, red: red ? JSON.parse(red) : null };
-}
-
 module.exports = async (req, res) => {
   if (!(await L.rateLimit(req, 'admin', 120, 60))) return L.tooMany(res, 60);
   const q = L.query(req);
@@ -88,20 +81,6 @@ module.exports = async (req, res) => {
   try { content = await L.loadContent(); } catch (e) { return L.send(res, 503, { error: 'not_configured' }); }
   const storage = L.redisConfigured();
   const y = content.campaign.year;
-
-  // Verificar un código de canje
-  if (req.method === 'GET' && q.code != null) {
-    const code = L.normCode(q.code);
-    if (!code) return L.send(res, 200, { valid: false, reason: 'format' });
-    if (!storage) return L.send(res, 409, { error: 'no_storage' });
-    const { rec, red } = await lookup(y, code);
-    if (!rec) return L.send(res, 200, { valid: false, reason: 'not_found', code });
-    const sur = content.surprises.find(s => s.day === rec.day) || {};
-    const until = L.endOfDay(rec.validUntil);
-    return L.send(res, 200, { valid: true, code, day: rec.day, type: rec.type, text: (sur.es || {}).text || '', conditions: (sur.es || {}).conditions || null,
-      issuedAt: rec.issuedAt, validUntil: rec.validUntil, expired: !!(until && Date.now() >= until), redeemed: red });
-  }
-
   if (req.method === 'GET') {
     let stats = null;
     if (storage) {
@@ -129,20 +108,6 @@ module.exports = async (req, res) => {
     const b = body || {};
     if (!storage) return L.send(res, 409, { error: 'no_storage' });
     try {
-      if (b.action === 'redeem') {
-        const code = L.normCode(b.code);
-        if (!code) return L.send(res, 400, { error: 'format' });
-        const { rec, red } = await lookup(y, code);
-        if (!rec) return L.send(res, 404, { error: 'not_found' });
-        if (red) return L.send(res, 409, { error: 'already_redeemed', redeemed: red });
-        const until = L.endOfDay(rec.validUntil);
-        if (until && Date.now() >= until) return L.send(res, 410, { error: 'expired' });
-        const mark = { at: Date.now() };
-        const ok = await L.redis(['SET', `advent:${y}:redeemed:${code}`, JSON.stringify(mark), 'NX', 'EX', 400 * 86400]);
-        if (ok !== 'OK') { const again = await lookup(y, code); return L.send(res, 409, { error: 'already_redeemed', redeemed: again.red }); }
-        L.redisPipeline([['HINCRBY', `advent:${y}:events`, 'code_redeemed', 1], ['HINCRBY', `advent:${y}:surprise:${rec.day}`, 'code_redeemed', 1]]).catch(() => {});
-        return L.send(res, 200, { ok: true, code, day: rec.day, redeemed: mark });
-      }
       if (b.reset === true) { await L.redis(['DEL', 'advent:content']); return L.send(res, 200, { ok: true }); }
       const err = validate(b.content);
       if (err) return L.send(res, 400, { error: 'invalid', detail: err });

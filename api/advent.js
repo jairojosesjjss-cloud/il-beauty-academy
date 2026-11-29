@@ -47,6 +47,6 @@ module.exports = async (req, res) => {
   L.send(res, 200, {
     phase: st.phase, now, target: st.target, day: st.day, today: st.today,
     year: c.year, month: c.month, startDay: c.startDay, endDay: c.endDay, total,
-    states, surprise, conditions: content.generalConditions[lang], lang, simulated, codes: L.redisConfigured()
+    states, surprise, conditions: content.generalConditions[lang], lang, simulated
   });
 };

@@ -35,7 +35,7 @@
       kindGift: 'Tu regalo de hoy', kindMessage: 'Mensaje del día', kindGrand: 'Gran regalo de Navidad',
       dayDate: 'Día {d} · {date}', discovered: 'Descubierta el {date}', validUntil: 'Canjeable hasta el {date}, previa reserva y sujeto a disponibilidad.',
       book: 'Reservar mi cita', save: 'Guardar mi tarjeta', share: 'Compartir mi sorpresa', wa: 'Compartir por WhatsApp', back: 'Volver al árbol',
-      saved: 'Tu tarjeta se guardó como imagen.', copied: 'Enlace copiado. ¡Compártelo!',
+      saved: 'Tu tarjeta se guardó como imagen.', holdToSave: 'Mantén presionada la imagen y elige «Guardar en Fotos» o «Descargar imagen».', done: 'Listo', copied: 'Enlace copiado. ¡Compártelo!',
       shareText: 'Abrí mi sorpresa del día {d} en el calendario de Navidad de IL Beauty Academy 🎄✨ Descubre la tuya:',
       shareTitle: '24 Días de Belleza y Navidad · IL Beauty Academy',
       imgTitle: '24 DÍAS DE BELLEZA Y NAVIDAD', presentCard: 'Presenta esta tarjeta al reservar tu cita.',
@@ -46,7 +46,6 @@
       testTitle: 'Modo de prueba privado', testIntro: 'Escribe la contraseña de tu panel para abrir los sobres y probar la animación.',
       testPw: 'Contraseña del panel', testEnter: 'Entrar al modo de prueba', testBad: 'Contraseña incorrecta.', testNoCfg: 'Primero configura las claves del calendario en Vercel.',
       testOn: 'Toca cualquier sobre para ver la animación y su tarjeta.', testLocked: 'Demasiados intentos. Espera 15 minutos e inténtalo de nuevo.',
-      codeLbl: 'Código de canje', codeHint: 'Muéstralo en el salón al canjear tu regalo.', codeSample: 'Ejemplo de prueba: no válido para canjear.', codeWait: 'Generando tu código…', codeErr: 'No pudimos generar tu código. Toca para reintentar.',
       testBanner: 'Modo de prueba privado · solo tú lo ves · no cambia el calendario público', testExit: 'Salir'
     },
     en: {
@@ -74,7 +73,7 @@
       kindGift: 'Your gift of the day', kindMessage: 'Message of the day', kindGrand: 'Grand Christmas gift',
       dayDate: 'Day {d} · {date}', discovered: 'Discovered on {date}', validUntil: 'Redeemable until {date} with a prior booking and subject to availability.',
       book: 'Book my appointment', save: 'Save my card', share: 'Share my surprise', wa: 'Share on WhatsApp', back: 'Back to the tree',
-      saved: 'Your card was saved as an image.', copied: 'Link copied. Share it!',
+      saved: 'Your card was saved as an image.', holdToSave: 'Press and hold the image, then choose «Save to Photos» or «Download image».', done: 'Done', copied: 'Link copied. Share it!',
       shareText: 'I opened my day {d} surprise on the IL Beauty Academy Christmas calendar 🎄✨ Discover yours:',
       shareTitle: '24 Days of Beauty & Christmas Magic · IL Beauty Academy',
       imgTitle: '24 DAYS OF BEAUTY & CHRISTMAS MAGIC', presentCard: 'Show this card when you book your appointment.',
@@ -85,7 +84,6 @@
       testTitle: 'Private test mode', testIntro: 'Enter your panel password to open the envelopes and test the animation.',
       testPw: 'Panel password', testEnter: 'Enter test mode', testBad: 'Wrong password.', testNoCfg: 'Set up the calendar keys in Vercel first.',
       testOn: 'Tap any envelope to see the animation and its card.', testLocked: 'Too many attempts. Wait 15 minutes and try again.',
-      codeLbl: 'Redemption code', codeHint: 'Show it at the salon to redeem your gift.', codeSample: 'Test sample: not valid for redemption.', codeWait: 'Generating your code…', codeErr: 'We couldn\'t generate your code. Tap to retry.',
       testBanner: 'Private test mode · only you can see it · the public calendar is unchanged', testExit: 'Exit'
     }
   };
@@ -353,6 +351,7 @@
     $('#stage').style.display = '';
     ov.hidden = false; document.body.style.overflow = 'hidden';
     requestAnimationFrame(function () { ov.classList.add('on'); });
+    setTimeout(function () { if (!ov.hidden) setPause('ov', true); }, reduced ? 0 : 650);
     if (reduced || quick) { $('#stage').style.display = 'none'; showCard(sur); return; }
     var sr = src.getBoundingClientRect(), tr = big.getBoundingClientRect();
     var dx = (sr.left + sr.width / 2) - (tr.left + tr.width / 2), dy = (sr.top + sr.height / 2) - (tr.top + tr.height / 2), sc = sr.width / tr.width;
@@ -375,7 +374,7 @@
   big.addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && revealFn) { e.preventDefault(); if (!hint.classList.contains('on')) hint.classList.add('on'); revealFn(); } });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !ov.hidden) closeOverlay(); });
   function closeOverlay() {
-    ov.classList.remove('on'); revealFn = null;
+    ov.classList.remove('on'); revealFn = null; setPause('ov', false);
     setTimeout(function () { ov.hidden = true; document.body.style.overflow = ''; if (lastEnv) { lastEnv.style.visibility = ''; lastEnv.focus({ preventScroll: true }); } render(); }, reduced ? 0 : 400);
   }
 
@@ -414,7 +413,6 @@
       (sur.image ? '<img class="img" src="' + esc(sur.image) + '" alt=""/>' : '') +
       (sur.conditions ? '<p class="cond">' + esc(sur.conditions) + '</p>' : '') +
       (sur.type !== 'message' ? '<p class="cond">' + esc(t('presentCard')) + '</p>' : '') +
-      (sur.type !== 'message' && (testOn || (state.codes && !sur._ctx)) ? '<div class="rcode" id="rcode"><span class="rl">' + esc(t('codeLbl')) + '</span><b id="rcode-v">' + (testOn ? 'IL' + pad(sur.day) + '-PRUE-BA00' : '······') + '</b><small id="rcode-h">' + esc(testOn ? t('codeSample') : t('codeWait')) + '</small></div>' : '') +
       (sur.validUntil ? '<p class="valid">' + esc(t('validUntil', { date: fmtDate(sur.validUntil) })) + '</p>' : '') +
       (sur.type !== 'message' ? '<p class="legal">' + esc(cardCtx.conditions || t('legal')) + '</p>' : '') +
       '<div class="stars">★ ★ ★</div></article>' +
@@ -433,28 +431,12 @@
     $('#a-share').onclick = function () { shareLink(sur.day); };
     $('#a-save').onclick = function () { saveCard(sur); };
     $('#a-back').onclick = closeOverlay;
-    current.code = null;
-    if (!testOn && $('#rcode')) getCode(sur);
     if (testOn) {
       var go = function (d) { testFetch(d).then(function (x) { if (x && x.surprise) { x.surprise._ctx = x; cardView.classList.remove('on'); setTimeout(function () { showCard(x.surprise); cardView.scrollTop = 0; }, 150); } }); };
       $('#a-prev').onclick = function () { go(sur.day - 1); };
       $('#a-next').onclick = function () { go(sur.day + 1); };
     }
     setTimeout(function () { var b = $('#a-book'); if (b) b.focus({ preventScroll: true }); }, 50);
-  }
-  /* ---------- Código único de canje (lo emite el servidor) ---------- */
-  function codeKey(day) { return 'il-advent-code-' + state.year + '-' + day; }
-  function getCode(sur) {
-    var box = $('#rcode'), v = $('#rcode-v'), hint = $('#rcode-h');
-    var show = function (c) { current.code = c; v.textContent = c; hint.textContent = t('codeHint'); box.classList.add('ok'); };
-    try { var saved = JSON.parse(localStorage.getItem(codeKey(sur.day)) || 'null'); if (saved && saved.today === state.today && /^IL\d{2}-[2-9A-HJ-NP-Z]{4}-[2-9A-HJ-NP-Z]{4}$/.test(saved.code)) return show(saved.code); } catch (e) {}
-    fetch('/api/advent-code', { method: 'POST', cache: 'no-store', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ day: sur.day }) })
-      .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
-      .then(function (j) { try { localStorage.setItem(codeKey(sur.day), JSON.stringify({ code: j.code, today: state.today })); } catch (e) {} show(j.code); })
-      .catch(function (st) {
-        if (st === 503) { box.remove(); return; }
-        hint.textContent = t('codeErr'); box.onclick = function () { box.onclick = null; hint.textContent = t('codeWait'); getCode(sur); };
-      });
   }
   function shareUrl(src) { return SITE + '?utm_source=' + src + '&utm_medium=share'; }
   function waLink(day) { return 'https://wa.me/?text=' + encodeURIComponent(t('shareText', { d: day }) + ' ' + shareUrl('whatsapp')); }
@@ -499,11 +481,6 @@
       y = Math.max(y + 105, 1075);
       x.font = '500 26px Montserrat, Arial'; x.fillStyle = muted;
       if (sur.type !== 'message') { wrap(x, t('presentCard'), W2 - 240).forEach(function (l) { x.fillText(l, W2 / 2, y); y += 36; }); }
-      if (sur.type !== 'message' && current && current.code) {
-        y += 6; x.strokeStyle = gold; x.lineWidth = 2; x.setLineDash([8, 6]); roundRect(x, W2 / 2 - 260, y - 4, 520, 108, 16); x.stroke(); x.setLineDash([]);
-        x.fillStyle = muted; x.font = '600 20px Montserrat, Arial'; x.fillText(t('codeLbl').toUpperCase(), W2 / 2, y + 30);
-        x.fillStyle = grand ? '#E9CF7A' : ink; x.font = '700 40px Montserrat, Arial'; x.fillText(current.code, W2 / 2, y + 80); y += 134;
-      }
       if (sur.validUntil) { x.fillStyle = gold; x.font = '600 25px Montserrat, Arial'; wrap(x, t('validUntil', { date: fmtDate(sur.validUntil) }), W2 - 240).forEach(function (l) { x.fillText(l, W2 / 2, y); y += 34; }); y += 6; }
       if (sur.type !== 'message') { x.font = '400 21px Montserrat, Arial'; x.fillStyle = muted; wrap(x, cardCtx.conditions || t('legal'), W2 - 260).forEach(function (l) { x.fillText(l, W2 / 2, y); y += 30; }); }
       H2 = Math.max(1350, Math.ceil(y + 150));
@@ -518,6 +495,7 @@
       cv.toBlob(function (blob) {
         var name = 'IL-Beauty-Navidad-dia-' + sur.day + '.png';
         var file = typeof File === 'function' ? new File([blob], name, { type: 'image/png' }) : null;
+        if (inApp) { showSaveSheet(blob); return; }
         if (file && navigator.canShare && navigator.canShare({ files: [file] }) && /iphone|ipad|android/i.test(navigator.userAgent)) {
           navigator.share({ files: [file], title: t('shareTitle'), text: t('shareText', { d: sur.day }) + ' ' + shareUrl('share') }).catch(function () {});
         } else {
@@ -527,8 +505,21 @@
       }, 'image/png');
     });
   }
+  // Navegadores internos (Instagram, Facebook, Messenger, TikTok…): no permiten descargar imágenes generadas.
+  // Se muestra la tarjeta como imagen para guardarla manteniéndola presionada.
+  var inApp = /Instagram|FBAN|FBAV|FB_IAB|FBIOS|Messenger|TikTok|musical_ly|Bytedance|Snapchat|Line\//i.test(navigator.userAgent || '');
+  function showSaveSheet(blob) {
+    var url = URL.createObjectURL(blob), sh = document.createElement('div');
+    sh.className = 'save-sheet'; sh.setAttribute('role', 'dialog'); sh.setAttribute('aria-modal', 'true');
+    sh.innerHTML = '<div class="ss-box"><p class="ss-t">' + esc(t('holdToSave')) + '</p><img alt="' + esc(t('shareTitle')) + '"/><button class="cta" type="button">' + esc(t('done')) + '</button></div>';
+    sh.querySelector('img').src = url;
+    var close = function () { sh.remove(); setTimeout(function () { URL.revokeObjectURL(url); }, 1000); };
+    sh.querySelector('button').onclick = close; sh.addEventListener('click', function (e) { if (e.target === sh) close(); });
+    document.body.appendChild(sh); sh.querySelector('button').focus({ preventScroll: true });
+  }
   function roundRect(x, a, b, w, h, r) { x.beginPath(); x.moveTo(a + r, b); x.arcTo(a + w, b, a + w, b + h, r); x.arcTo(a + w, b + h, a, b + h, r); x.arcTo(a, b + h, a, b, r); x.arcTo(a, b, a + w, b, r); x.closePath(); }
 
+  var fxPause = function () {};
   /* ---------- Destellos y partículas ---------- */
   var fx = $('#fx-burst'), fctx = fx.getContext('2d'), parts = [], fxRun = false;
   function burst(cx, cy, grand) {
@@ -559,22 +550,31 @@
     size(); addEventListener('resize', size);
     var n = reduced ? 0 : Math.round(Math.min(90, W3 / 9));
     for (var i = 0; i < n; i++) flakes.push({ x: Math.random() * W3, y: Math.random() * H3, r: Math.random() < 0.18 ? 1 + Math.random() * 1.6 : 0.6 + Math.random() * 1.8, gold: Math.random() < 0.18, vy: 0.2 + Math.random() * 0.6, ph: Math.random() * 6 });
-    document.addEventListener('visibilitychange', function () { running = !document.hidden; if (running) requestAnimationFrame(step); });
-    function step() {
-      if (!running) return;
+    var last = 0, paused = false;
+    function wake() { if (running && !paused && n) { last = 0; requestAnimationFrame(step); } }
+    document.addEventListener('visibilitychange', function () { running = !document.hidden; wake(); });
+    fxPause = function (on) { var was = paused; paused = on; if (was && !on) wake(); };
+    function step(now) {
+      if (!running || paused) return;
+      requestAnimationFrame(step);
+      if (last && now - last < 31) return;            // ~30 cuadros por segundo
+      var k = last ? Math.min(3, (now - last) / 16.67) : 1; last = now;  // misma velocidad que antes
       x.clearRect(0, 0, W3, H3);
       flakes.forEach(function (f) {
-        f.ph += 0.01; f.y += f.gold ? -f.vy * 0.4 : f.vy; f.x += Math.sin(f.ph) * 0.3;
+        f.ph += 0.01 * k; f.y += (f.gold ? -f.vy * 0.4 : f.vy) * k; f.x += Math.sin(f.ph) * 0.3 * k;
         if (f.y > H3 + 5) { f.y = -5; f.x = Math.random() * W3; } if (f.y < -5) { f.y = H3 + 5; f.x = Math.random() * W3; }
         x.globalAlpha = f.gold ? 0.35 + Math.sin(f.ph * 3) * 0.25 : 0.55;
         x.fillStyle = f.gold ? '#E9CF7A' : '#ffffff';
         x.beginPath(); x.arc(f.x, f.y, f.r, 0, Math.PI * 2); x.fill();
       });
       x.globalAlpha = 1;
-      requestAnimationFrame(step);
     }
     if (n) requestAnimationFrame(step);
   })();
+  // Pausa los efectos decorativos cuando no se ven (carta abierta encima o árbol fuera de pantalla).
+  var pauseWhy = { ov: false, off: false };
+  function setPause(k, v) { pauseWhy[k] = v; var on = pauseWhy.ov || pauseWhy.off; document.body.classList.toggle('fx-paused', on); fxPause(pauseWhy.ov); }
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { setPause('off', !es[0].isIntersecting); }, { rootMargin: '80px' }).observe($('#tree'));
 
   /* ---------- Inicio ---------- */
   document.querySelectorAll('.lang button').forEach(function (b) {

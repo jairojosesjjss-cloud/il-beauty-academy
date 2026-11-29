@@ -3,8 +3,8 @@
 // Variables en Vercel (nunca llegan al navegador):
 //   ADVENT_CONTENT_KEY     clave para descifrar las sorpresas (64 caracteres hex) — obligatoria
 //   ADVENT_ADMIN_PASSWORD  contraseña del panel /navidad/admin (mínimo 8, recomendado 12+) — obligatoria para el panel
-//   KV_REST_API_URL / KV_REST_API_TOKEN (o UPSTASH_REDIS_REST_URL / _TOKEN) — base de datos Upstash Redis:
-//     necesaria para los códigos de canje, los límites de intentos, las estadísticas y guardar cambios del panel.
+//   KV_REST_API_URL / KV_REST_API_TOKEN (o UPSTASH_REDIS_REST_URL / _TOKEN) — base de datos Upstash Redis,
+//     opcional: estadísticas, guardar cambios del panel y límites de intentos compartidos entre servidores.
 //   ADVENT_SESSION_SECRET  opcional: secreto para firmar las sesiones del panel (si no, se deriva de la contraseña).
 'use strict';
 const crypto = require('crypto');
@@ -182,20 +182,6 @@ function adminToken(req) {
 // Solo sesiones firmadas (la contraseña nunca se acepta fuera del inicio de sesión con límite de intentos).
 function isAdmin(req) { return verifySession(adminToken(req)); }
 
-/* ---------- Códigos de canje ---------- */
-const CODE_ALPHABET = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ'; // sin 0/O ni 1/I
-function newCode(day) {
-  const bytes = crypto.randomBytes(8); let s = '';
-  for (let i = 0; i < 8; i++) s += CODE_ALPHABET[bytes[i] % 32];
-  return `IL${String(day).padStart(2, '0')}-${s.slice(0, 4)}-${s.slice(4)}`;
-}
-function normCode(c) {
-  const raw = String(c || '').toUpperCase().replace(/[^0-9A-Z]/g, '').slice(0, 20);
-  const m = /^IL(\d{2})([2-9A-HJ-NP-Z]{8})$/.exec(raw);
-  if (!m || +m[1] < 1 || +m[1] > 31) return null;
-  return `IL${m[1]}-${m[2].slice(0, 4)}-${m[2].slice(4)}`;
-}
-
 /* ---------- HTTP ---------- */
 function send(res, status, obj) {
   res.statusCode = status;
@@ -226,4 +212,4 @@ function query(req) {
 
 module.exports = { TZ, partsAt, midnightAt, dateKey, campaignState, endOfDay, decryptDefault, loadContent, publicSurprise,
   redisConfigured, redis, redisPipeline, clientId, rateLimit, incr, peek, tooMany,
-  adminConfigured, checkPassword, issueSession, verifySession, isAdmin, newCode, normCode, send, readBody, query };
+  adminConfigured, checkPassword, issueSession, verifySession, isAdmin, send, readBody, query };
