@@ -309,6 +309,56 @@
   .bf-deposit strong{font-weight:700;}
 
 
+  /* ===== Portada en computadora: foto arriba y fija mientras se lee la columna derecha ===== */
+  /* Dos fotos: la segunda llena el espacio hasta los botones */
+  .bf-photo-2{display:none;}
+  @media (min-width:861px){
+    .bf-hero .bf-grid{align-items:stretch;}
+    .bf-hero .bf-photo{display:flex;flex-direction:column;gap:1.1rem;}
+    .bf-hero .bf-photo img{flex:none;}
+    .bf-hero .bf-photo .bf-photo-2{display:block;flex:1 1 0;min-height:260px;height:auto;aspect-ratio:auto;object-fit:cover;object-position:center 45%;}
+  }
+  /* ===== Pro o Completa ===== */
+  .mr-cmp{background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .cmp-cards{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;max-width:860px;margin:0 auto 2rem;}
+  .cmp-card{position:relative;background:#fff;border:1px solid var(--line);border-top:2px solid var(--gold-line);border-radius:14px;padding:1.6rem 1.5rem 1.4rem;display:flex;flex-direction:column;gap:.45rem;}
+  .cmp-card p{font-size:.88rem;line-height:1.6;color:var(--ink-soft);margin:0;}
+  .cmp-card .cmp-ideal{margin-top:.2rem;}
+  .cmp-card .cmp-ideal strong{color:var(--ink);}
+  .cmp-go{margin-top:auto;display:inline-block;align-self:flex-start;background:var(--gold);color:var(--ink);text-decoration:none;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;padding:.75rem 1.1rem;border-radius:999px;}
+  .cmp-go:hover{background:#fff;}
+  .cmp-save{display:inline-block;margin-top:.2rem;font-size:.82rem;color:var(--gold);font-weight:600;}
+  .cmp-here-dim{margin-top:auto;padding-top:.6rem;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--ink-soft);}
+  .cmp-name{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.55rem;font-weight:600;line-height:1.1;color:var(--ink);}
+  .cmp-price{font-size:1.5rem;font-weight:700;color:var(--ink);}
+  .cmp-link{margin-top:auto;padding-top:.6rem;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--gold-deep);text-decoration:none;}
+  .cmp-card-cur{background:var(--ink);border-color:var(--ink);border-top:3px solid var(--gold);box-shadow:0 14px 34px rgba(20,17,13,.18);}
+  .cmp-card-cur .cmp-name{color:var(--gold);} .cmp-card-cur .cmp-price{color:#fff;}
+  .cmp-card-cur p{color:rgba(255,255,255,.82);} .cmp-card-cur .cmp-ideal strong{color:#fff;}
+  .cmp-badge{position:absolute;top:-.8rem;right:1.2rem;background:var(--gold);color:var(--ink);font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;padding:.35rem .75rem;border-radius:999px;}
+  .cmp-here{margin-top:auto;padding-top:.6rem;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--gold);}
+  .cmp-table-wrap{max-width:860px;margin:0 auto 2.2rem;}
+  .cmp-table{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:.88rem;}
+  .cmp-table th,.cmp-table td{padding:.8rem .9rem;border-bottom:1px solid var(--line);text-align:center;vertical-align:middle;}
+  .cmp-table tbody th{text-align:left;font-weight:500;color:var(--ink);}
+  .cmp-table thead th{background:var(--paper-2);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--ink-soft);}
+  .cmp-table thead th:first-child{text-align:left;}
+  .cmp-table thead small{display:block;font-size:.85rem;letter-spacing:0;text-transform:none;color:var(--ink);margin-top:.15rem;}
+  .cmp-table thead th.cmp-cur{background:var(--ink);color:var(--gold);} .cmp-table thead th.cmp-cur small{color:#fff;}
+  .cmp-table td.cmp-cur{background:rgba(201,168,76,.07);}
+  .cmp-table tbody tr:last-child th,.cmp-table tbody tr:last-child td{border-bottom:0;}
+  .cmp-table tr.cmp-new th{font-weight:700;}
+  .cmp-table tr.cmp-new th,.cmp-table tr.cmp-new td{background:rgba(201,168,76,.16);}
+  .cmp-y{color:var(--gold-deep);font-weight:700;font-size:1.05rem;}
+  .cmp-n{color:#b9b2a5;font-size:1.05rem;}
+  .cmp-note{font-size:.74rem;color:#8a8478;margin:.7rem 0 0;text-align:center;}
+  @media (max-width:640px){
+    .cmp-cards{grid-template-columns:1fr;gap:1.4rem;}
+    .cmp-table{font-size:.8rem;}
+    .cmp-table th,.cmp-table td{padding:.65rem .5rem;}
+    .cmp-table thead th{font-size:.58rem;letter-spacing:.08em;}
+    .cmp-table tbody th{padding-left:.75rem;}
+  }
   /* ===== «Lo que vas a aprender» desplegable ===== */
   .mr-learn{margin:0 auto 2.4rem;}
   .mr-learn-btn{list-style:none;display:flex;align-items:center;justify-content:center;gap:.7rem;width:min(100%,460px);margin:0 auto;cursor:pointer;
@@ -451,6 +501,7 @@ fbq('track','ViewContent',{content_name:'Manicura Rusa Pro',content_category:'Cu
   <div class="wrap bf-grid">
     <div class="bf-photo">
       <img src="/img/manicura-rusa.jpg?v=2" alt="Manicura Rusa Pro en IL Beauty Academy" width="600" height="800" fetchpriority="high"/>
+      <img class="bf-photo-2" src="/img/manicura-rusa-pro-2.jpg" alt="Aplicación de builder gel en manicura rusa" width="800" height="1000" loading="lazy"/>
     </div>
     <div class="bf-info">
       <span class="eyebrow" data-en="In-person course · Antioch, California">Curso presencial · Antioch, California</span>
@@ -567,6 +618,58 @@ fbq('track','ViewContent',{content_name:'Manicura Rusa Pro',content_category:'Cu
         <a class="btn btn-ghost" href="sms:+19253908288">Enviar texto · (925) 390-8288</a>
       </div>
       <a class="bf-all" href="/cursos/">Ver todos los cursos →</a>
+    </div>
+  </div>
+</section>
+
+<!-- PRO O COMPLETA: comparación -->
+<section id="comparar" class="mr-cmp">
+  <div class="wrap">
+    <div class="head center reveal">
+      <span class="eyebrow" data-en="Compare">Compara</span>
+      <h2 class="display" data-en="Pro or Complete: &lt;em&gt;which one is for you?&lt;/em&gt;">Pro o Completa: <em>¿cuál es para ti?</em></h2>
+      <div class="rule"></div>
+      <p class="bf-intro" data-en="Both courses have the same schedule, kit, certificate and bonuses. For just $450 more, Complete adds four techniques so you can offer more services and charge more per client.">Los dos cursos tienen el mismo horario, kit, certificado y bonus. Por solo $450 más, la Completa agrega cuatro técnicas para que ofrezcas más servicios y cobres más por clienta.</p>
+    </div>
+    <div class="cmp-cards reveal">
+      <div class="cmp-card">
+        <span class="cmp-name">Manicura Rusa Pro</span>
+        <span class="cmp-price">$1,100</span>
+        <p data-en="Master the technique: e-file, bits, builder gel and under-cuticle application.">Domina la técnica: torno, fresas, builder gel y aplicación bajo cutícula.</p>
+        <p class="cmp-ideal" data-en="&lt;strong&gt;Ideal if&lt;/strong&gt; you want to specialize in Russian manicure with builder gel."><strong>Ideal si</strong> quieres especializarte en manicura rusa con builder gel.</p>
+        <span class="cmp-here-dim" data-en="You are viewing this course">Estás viendo este curso</span>
+      </div>
+      <div class="cmp-card cmp-card-cur">
+        <span class="cmp-badge" data-en="Recommended">Recomendado</span>
+        <span class="cmp-name">Manicura Rusa Completa</span>
+        <span class="cmp-price">$1,550</span>
+        <p data-en="Everything in Pro + Rubber Base, Polygel, salon structures and nail art.">Todo lo de Pro + Rubber Base, Polygel, estructuras de salón y diseños.</p>
+        <p class="cmp-ideal" data-en="&lt;strong&gt;Ideal if&lt;/strong&gt; you want to offer the full menu of salon services and charge more per client."><strong>Ideal si</strong> quieres ofrecer el menú completo de servicios de salón y cobrar más por clienta.</p>
+        <span class="cmp-save" data-en="Only $450 more than Pro">Solo $450 más que la Pro</span>
+        <a class="cmp-go" href="/manicura-rusa-completa/" data-en="See the Complete course →">Ver la Completa →</a>
+      </div>
+    </div>
+    <div class="cmp-table-wrap reveal">
+      <table class="cmp-table">
+        <thead><tr><th scope="col" data-en="What you learn and get">Qué aprendes y recibes</th><th scope="col">Pro<small>$1,100</small></th><th scope="col" class="cmp-cur" data-en="Complete&lt;small&gt;$1,550&lt;/small&gt;">Completa<small>$1,550</small></th></tr></thead>
+        <tbody>
+          <tr><th scope="row" data-en="Russian manicure with e-file and bits">Manicura rusa con torno y fresas</th><td><span class="cmp-y" aria-label="Incluido">✓</span></td><td class="cmp-cur"><span class="cmp-y" aria-label="Incluido">✓</span></td></tr>
+          <tr><th scope="row" data-en="Builder Gel and leveling">Builder Gel y nivelación</th><td><span class="cmp-y" aria-label="Incluido">✓</span></td><td class="cmp-cur"><span class="cmp-y" aria-label="Incluido">✓</span></td></tr>
+          <tr><th scope="row" data-en="Under-cuticle application">Aplicación bajo cutícula</th><td><span class="cmp-y" aria-label="Incluido">✓</span></td><td class="cmp-cur"><span class="cmp-y" aria-label="Incluido">✓</span></td></tr>
+          <tr class="cmp-new"><th scope="row" data-en="Rubber Base">Rubber Base</th><td><span class="cmp-n" aria-label="No incluido">—</span></td><td class="cmp-cur"><span class="cmp-y" aria-label="Incluido">✓</span></td></tr>
+          <tr class="cmp-new"><th scope="row" data-en="Polygel">Polygel</th><td><span class="cmp-n" aria-label="No incluido">—</span></td><td class="cmp-cur"><span class="cmp-y" aria-label="Incluido">✓</span></td></tr>
+          <tr class="cmp-new"><th scope="row" data-en="Salon structures">Estructuras de salón</th><td><span class="cmp-n" aria-label="No incluido">—</span></td><td class="cmp-cur"><span class="cmp-y" aria-label="Incluido">✓</span></td></tr>
+          <tr class="cmp-new"><th scope="row" data-en="Nail art">Diseños</th><td><span class="cmp-n" aria-label="No incluido">—</span></td><td class="cmp-cur"><span class="cmp-y" aria-label="Incluido">✓</span></td></tr>
+          <tr><th scope="row" data-en="3 classes + 1 practice day with your model (20 h)">3 clases + 1 día de práctica con tu modelo (20 h)</th><td><span class="cmp-y" aria-label="Incluido">✓</span></td><td class="cmp-cur"><span class="cmp-y" aria-label="Incluido">✓</span></td></tr>
+          <tr><th scope="row" data-en="Professional kit, manual and certificate">Kit profesional, manual y certificado</th><td><span class="cmp-y" aria-label="Incluido">✓</span></td><td class="cmp-cur"><span class="cmp-y" aria-label="Incluido">✓</span></td></tr>
+          <tr><th scope="row" data-en="Bonus: photography, editing and your website">Bonus: fotografía, edición y tu página web</th><td><span class="cmp-y" aria-label="Incluido">✓</span></td><td class="cmp-cur"><span class="cmp-y" aria-label="Incluido">✓</span></td></tr>
+        </tbody>
+      </table>
+      <p class="cmp-note" data-en="Highlighted rows: what only Complete includes.">Las filas resaltadas son lo que solo incluye la Completa.</p>
+    </div>
+    <div class="bf-ctas bf-center reveal">
+      <a class="btn btn-gold" href="/manicura-rusa-completa/" data-en="I want Complete →">Quiero la Completa →</a>
+      <a class="btn btn-ghost" href="https://wa.me/19253908288?text=Hola%2C%20quiero%20reservar%20mi%20lugar%20en%20Manicura%20Rusa%20Pro" target="_blank" rel="noopener" data-en="Reserve Pro with $200">Apartar la Pro con $200</a>
     </div>
   </div>
 </section>
