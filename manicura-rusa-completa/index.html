@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="color-scheme" content="light only"/>
+<meta name="supported-color-schemes" content="light"/>
+<title>Manicura Rusa Completa · IL Beauty Academy</title>
+<link rel="icon" type="image/png" sizes="32x32" href="/img/icon-32.png?v=3"/>
+<link rel="apple-touch-icon" sizes="180x180" href="/img/icon-180.png?v=3"/>
+<meta name="theme-color" content="#14110d"/>
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="IL Beauty Academy"/>
+<meta property="og:title" content="Manicura Rusa Completa · IL Beauty Academy"/>
+<meta property="og:description" content="20 horas de clase y práctica · 3 clases (1 por semana) + 1 día de práctica con tu modelo · Rubber Base, Polygel, estructuras de salón y diseños · Kit profesional incluido."/>
+<meta property="og:url" content="https://ilbeautyacademy.com/manicura-rusa-completa/"/>
+<meta property="og:image" content="https://www.ilbeautyacademy.com/img/og-manicura-rusa-completa.jpg?v=2"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="description" content="Curso de Manicura Rusa Completa en Antioch, CA: 20 horas de clase y práctica, 3 clases (1 por semana) + 1 día de práctica con tu modelo. Rubber Base, Builder Gel, Polygel, estructuras de salón, diseños y fotografía profesional. Kit profesional incluido. $1,550."/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+  :root{
+    color-scheme: light;
+    --paper:#ffffff;
+    --paper-2:#faf7f1;
+    --ink:#14110d;
+    --ink-soft:#4a4438;
+    --gray:#8a8378;
+    --gold:#C9A84C;
+    --gold-deep:#9c7823;
+    --black:#111111;
+    --line:rgba(20,17,13,0.12);
+    --gold-line:rgba(156,120,35,0.28);
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;background:#fff;}
+  body{background:var(--paper);color:var(--ink);font-family:'Montserrat',sans-serif;font-weight:400;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+  img{display:block;max-width:100%;}
+  a{color:inherit;}
+
+  /* ---------- TYPE HELPERS ---------- */
+  .eyebrow{font-size:0.62rem;letter-spacing:0.34em;text-transform:uppercase;color:var(--gold-deep);font-weight:600;}
+  .display{font-family:'Cormorant Garamond',serif;font-weight:300;line-height:1.04;letter-spacing:0.005em;}
+  .display em{font-style:italic;color:var(--gold-deep);}
+  .rule{width:54px;height:2px;background:var(--gold);}
+
+  /* ---------- NAV ---------- */
+  nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;
+    padding:1.1rem 3.5rem;background:rgba(255,255,255,0.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);}
+  .logo{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:500;letter-spacing:0.16em;text-transform:uppercase;color:var(--gold-deep);text-decoration:none;}
+  .logo span{color:var(--ink);}
+  .nav-links{display:flex;align-items:center;gap:2rem;list-style:none;}
+  .nav-links a{display:inline-flex;align-items:center;font-size:0.66rem;letter-spacing:0.18em;text-transform:uppercase;text-decoration:none;color:var(--ink-soft);font-weight:500;transition:color .2s;}
+  .nav-links a:hover{color:var(--gold-deep);}
+  .nav-cta{background:var(--ink);color:#fff !important;padding:0.62rem 1.4rem;font-size:0.62rem;letter-spacing:0.18em;font-weight:600;transition:background .2s;}
+  .nav-cta:hover{background:var(--gold-deep);}
+  .hamb{display:none;flex-direction:column;align-items:center;justify-content:center;gap:5px;width:44px;height:44px;background:none;border:none;cursor:pointer;padding:0;}
+  .hamb span{width:22px;height:2px;background:var(--ink);transition:.3s;}
+  #navtog{display:none;}
+
+  /* ---------- BUTTONS ---------- */
+  .btn{display:inline-block;text-decoration:none;font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;font-weight:600;padding:1.05rem 2.4rem;transition:all .25s;cursor:pointer;border:none;}
+  .btn-gold{background:var(--gold);color:var(--ink);}
+  .btn-gold:hover{background:var(--gold-deep);color:#fff;transform:translateY(-2px);}
+  .btn-dark{background:var(--ink);color:#fff;}
+  .btn-dark:hover{background:var(--gold-deep);transform:translateY(-2px);}
+  .btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--line);}
+  .btn-ghost:hover{border-color:var(--gold-deep);color:var(--gold-deep);}
+
+  /* ---------- HERO ---------- */
+  .hero{display:grid;grid-template-columns:1.05fr 0.95fr;min-height:100vh;align-items:stretch;background:var(--paper);}
+  .hero-text{display:flex;flex-direction:column;justify-content:center;padding:9rem 4.5rem 5rem;background:var(--paper);}
+  .hero-text .eyebrow{margin-bottom:1.6rem;}
+  .hero-text h1{font-size:clamp(2.9rem,5.2vw,5.3rem);margin-bottom:1.7rem;color:var(--ink);}
+  .hero-text p{font-size:1rem;color:var(--ink-soft);max-width:34ch;line-height:1.85;margin-bottom:2.6rem;}
+  .hero-ctas{display:flex;gap:1rem;flex-wrap:wrap;}
+  .hero-meta{margin-top:3rem;padding-top:1.6rem;border-top:1px solid var(--line);font-size:0.62rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--gray);}
+  .hero-meta b{color:var(--gold-deep);font-weight:600;}
+  .hero-media{position:relative;overflow:hidden;background:var(--paper-2);}
+  .hero-media img{width:100%;height:100%;object-fit:cover;}
+  .hero-badge{position:absolute;left:1.6rem;bottom:2.5rem;background:#fff;color:var(--ink);padding:1.1rem 1.6rem;box-shadow:0 12px 34px rgba(20,17,13,0.18);border-bottom:2px solid var(--gold);border-radius:6px;}
+  .hero-badge .n{font-family:'Cormorant Garamond',serif;font-size:2.1rem;line-height:1;color:var(--gold-deep);}
+  .hero-badge .l{font-size:0.55rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gray);margin-top:.3rem;}
+
+  /* ---------- TRUST STRIP ---------- */
+  .trust{background:var(--paper-2);color:var(--ink);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .trust-in{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);}
+  .trust-item{padding:1.6rem 1.5rem;text-align:center;border-right:1px solid var(--line);}
+  .trust-item:last-child{border-right:none;}
+  .trust-item .t{font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--gold-deep);line-height:1;}
+  .trust-item .s{font-size:0.55rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--gray);margin-top:.5rem;}
+
+  /* ---------- SECTION SHELL ---------- */
+  section{padding:7rem 2rem;background:var(--paper);}
+  .wrap{max-width:1180px;margin:0 auto;}
+  .head{margin-bottom:3.6rem;}
+  .head.center{text-align:center;}
+  .head .eyebrow{display:block;margin-bottom:1rem;}
+  .head h2{font-size:clamp(2rem,4.2vw,3.4rem);}
+  .head.center .rule{margin:1.4rem auto 0;}
+  .head .rule{margin-top:1.4rem;}
+
+  /* ---------- INSTRUCTORA ---------- */
+  #instructora{background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .inst-grid{display:grid;grid-template-columns:0.72fr 1fr;gap:4rem;align-items:center;max-width:1080px;margin:0 auto;}
+  .inst-photo{position:relative;}
+  .inst-photo .frame{position:absolute;top:-14px;left:-14px;width:100%;height:100%;border:1px solid var(--gold-line);z-index:0;}
+  .inst-photo img{position:relative;z-index:1;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top;box-shadow:0 18px 44px rgba(20,17,13,0.10);}
+  .inst-text .eyebrow{display:block;margin-bottom:.8rem;}
+  .inst-text h2{font-size:clamp(2rem,4vw,3rem);margin-bottom:1.1rem;}
+  .inst-text .rule{margin-bottom:1.8rem;}
+  .inst-text p{font-size:0.92rem;color:var(--ink-soft);line-height:1.9;margin-bottom:1.2rem;}
+  .inst-text p:last-child{margin-bottom:0;}
+  .inst-text p strong{color:var(--gold-deep);font-weight:600;}
+
+  /* ---------- CURSOS ---------- */
+  .courses-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.6rem;align-items:stretch;}
+  .course{background:var(--paper);border:1px solid var(--line);display:flex;flex-direction:column;transition:border-color .3s,transform .3s,box-shadow .3s;}
+  .course:hover{border-color:var(--gold-line);transform:translateY(-5px);box-shadow:0 18px 40px rgba(20,17,13,0.09);}
+  .course-img{aspect-ratio:16/11;overflow:hidden;position:relative;}
+  .course-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s;}
+  .course:hover .course-img img{transform:scale(1.05);}
+  .course-tag{position:absolute;top:1rem;left:1rem;background:rgba(255,255,255,0.94);color:var(--gold-deep);font-size:0.54rem;letter-spacing:0.18em;text-transform:uppercase;padding:.42rem .8rem;font-weight:600;box-shadow:0 3px 12px rgba(20,17,13,0.12);border-radius:4px;}
+  .course-body{padding:1.9rem 1.7rem 1.8rem;display:flex;flex-direction:column;flex:1;}
+  .course-body h3{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:1.55rem;line-height:1.12;margin-bottom:.5rem;}
+  .course-sub{font-size:0.62rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--gray);margin-bottom:1.3rem;}
+  .course ul{list-style:none;margin-bottom:1.6rem;}
+  .course ul li{font-size:0.8rem;color:var(--ink-soft);padding:.36rem 0 .36rem 1.25rem;position:relative;line-height:1.55;}
+  .course ul li::before{content:"";position:absolute;left:0;top:.72em;width:6px;height:6px;background:var(--gold);transform:rotate(45deg);}
+  .course-foot{margin-top:auto;}
+  .course-btn{display:block;text-align:center;border:1px solid var(--ink);color:var(--ink);text-decoration:none;padding:.85rem;font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;font-weight:600;transition:.2s;}
+  .course-btn:hover{background:var(--ink);color:#fff;}
+
+  /* ---------- SIGNATURE COURSE CARD (accordion) ---------- */
+  .course-signature{background:#fff;border-radius:16px;overflow:hidden;border-color:var(--gold-line);box-shadow:0 10px 34px rgba(20,17,13,0.08);}
+  .course-signature:hover{box-shadow:0 20px 44px rgba(20,17,13,0.11);}
+  .course-price{font-family:'Cormorant Garamond',serif;font-size:1.75rem;font-weight:600;color:var(--gold-deep);margin-bottom:.85rem;}
+  .course-short{font-size:0.85rem;color:var(--ink-soft);line-height:1.65;margin-bottom:1.5rem;}
+  .curriculum-check{position:absolute;opacity:0;pointer-events:none;width:0;height:0;}
+  .curriculum-btn{display:flex;align-items:center;justify-content:center;gap:.55rem;cursor:pointer;background:#fff;border:1.5px solid var(--gold);color:var(--gold-deep);text-transform:uppercase;letter-spacing:.18em;font-size:0.62rem;font-weight:700;padding:.9rem 1rem;border-radius:8px;transition:background .25s ease,color .25s ease;user-select:none;margin-top:auto;}
+  .curriculum-btn:hover{background:var(--gold);color:#fff;}
+  .curriculum-btn-hide{display:none;}
+  .curriculum-check:checked ~ .curriculum-btn .curriculum-btn-show{display:none;}
+  .curriculum-check:checked ~ .curriculum-btn .curriculum-btn-hide{display:inline;}
+  .curriculum-arrow{flex-shrink:0;transition:transform .35s ease;}
+  .curriculum-check:checked ~ .curriculum-btn .curriculum-arrow{transform:rotate(180deg);}
+  .curriculum-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease;}
+  .curriculum-check:checked ~ .curriculum-panel{grid-template-rows:1fr;}
+  .curriculum-inner{overflow:hidden;min-height:0;}
+  .curriculum-block{margin-top:1.5rem;padding-top:1.2rem;border-top:1px solid var(--line);}
+  .curriculum-title{font-family:'Cormorant Garamond',serif;font-size:1.08rem;font-weight:600;color:var(--gold-deep);letter-spacing:.01em;margin-bottom:.65rem;}
+  .curriculum-list{list-style:none;}
+  .curriculum-list li{font-size:0.8rem;color:var(--ink-soft);padding:.32rem 0 .32rem 1.1rem;position:relative;line-height:1.55;}
+  .curriculum-list li::before{content:"";position:absolute;left:0;top:.72em;width:5px;height:5px;border-radius:50%;background:var(--gold);}
+  .curriculum-list.check-list li{padding-left:0;}
+  .curriculum-list.check-list li::before{content:none;}
+  .curriculum-cta{margin-top:1.5rem;padding-top:1.2rem;border-top:1px solid var(--line);}
+  .curriculum-cta > a{margin-top:.7rem;}
+  .curriculum-cta > a:first-child{margin-top:0;}
+  .curriculum-back,.curriculum-back:link,.curriculum-back:visited,.curriculum-back:hover,.curriculum-back:focus,.curriculum-back:active{display:flex;align-items:center;justify-content:center;gap:.55rem;cursor:pointer;background:#fff;border:1.5px solid var(--gold);color:var(--gold-deep);text-transform:uppercase;letter-spacing:.18em;font-size:0.62rem;font-weight:700;padding:.9rem 1rem;border-radius:8px;text-decoration:none;}
+
+  /* ---------- MODAL ---------- */
+  .modal{position:fixed;inset:0;z-index:400;display:flex;align-items:center;justify-content:center;padding:1.5rem;
+    background:rgba(17,17,17,0.62);backdrop-filter:blur(4px);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s;}
+  .modal:target{opacity:1;visibility:visible;}
+  .modal-box{background:#fff;width:100%;max-width:480px;max-height:88vh;overflow-y:auto;padding:2.6rem 2.3rem;position:relative;border-top:3px solid var(--gold);transform:translateY(16px);transition:transform .3s;border-radius:8px;}
+  .modal:target .modal-box{transform:translateY(0);}
+  .modal-close{position:absolute;top:.8rem;right:1.1rem;font-size:1.7rem;line-height:1;color:var(--gray);text-decoration:none;}
+  .modal-close:hover{color:var(--gold-deep);}
+  .modal-box .eyebrow{display:block;margin-bottom:.5rem;}
+  .modal-box h3{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:1.9rem;margin-bottom:1.4rem;}
+  .mrow{display:flex;justify-content:space-between;gap:1rem;padding:.7rem 0;border-bottom:1px solid var(--line);font-size:0.72rem;}
+  .mrow span:first-child{letter-spacing:0.14em;text-transform:uppercase;color:var(--gray);}
+  .mrow span:last-child{color:var(--ink);font-weight:500;text-align:right;}
+  .msub{font-size:0.6rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold-deep);font-weight:600;margin:1.4rem 0 .7rem;}
+  .modal-box ul{list-style:none;margin-bottom:1.7rem;}
+  .modal-box ul li{font-size:0.8rem;color:var(--ink-soft);padding:.32rem 0 .32rem 1.2rem;position:relative;}
+  .modal-box ul li::before{content:"";position:absolute;left:0;top:.7em;width:6px;height:6px;background:var(--gold);transform:rotate(45deg);}
+  .modal-wa{display:block;text-align:center;background:var(--gold);color:var(--ink);padding:.95rem;font-size:0.64rem;letter-spacing:0.18em;text-transform:uppercase;font-weight:600;text-decoration:none;transition:.2s;border-radius:4px;}
+  .modal-wa:hover{background:var(--gold-deep);color:#fff;}
+  .modal-overlay-close{position:absolute;inset:0;z-index:0;}
+  .modal-box{z-index:1;}
+  .modal-box.wide{max-width:640px;}
+  .modal-box p.mdesc{font-size:0.85rem;color:var(--ink-soft);line-height:1.85;margin-bottom:1.6rem;}
+  .modal-gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:1.7rem;}
+  .modal-gallery img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;}
+  .modal-box .mrow-wrap{margin-bottom:1.7rem;}
+
+  /* ---------- SERVICIOS ---------- */
+  #servicios{background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .serv-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.3rem;}
+  .serv{position:relative;overflow:hidden;text-decoration:none;color:#fff;aspect-ratio:3/4;display:flex;align-items:flex-end;border-radius:8px;}
+  .serv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s;}
+  .serv::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(17,17,17,0.82),rgba(17,17,17,0.05) 60%);}
+  .serv:hover img{transform:scale(1.06);}
+  .serv-cap{position:relative;z-index:2;padding:1.4rem 1.3rem;width:100%;display:flex;flex-direction:column;justify-content:flex-end;}
+  .serv-cap h4{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:1.3rem;line-height:1.2;
+    height:2.4em;margin:0;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+  .serv-cap .link{font-size:0.56rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-top:.65rem;display:inline-block;}
+
+
+  /* ---------- RESEÑAS ---------- */
+  .rating{display:flex;align-items:center;gap:1.6rem;max-width:1180px;margin:0 auto 3rem;padding-bottom:2.4rem;border-bottom:1px solid var(--line);}
+  .rating .num{font-family:'Cormorant Garamond',serif;font-size:4rem;color:var(--gold-deep);line-height:1;}
+  .stars{color:var(--gold);font-size:1.05rem;letter-spacing:.08em;}
+  .rating .cnt{font-size:0.62rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--gray);margin-top:.35rem;}
+  .rev-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem;max-width:1180px;margin:0 auto;}
+  .rev{background:var(--paper);border:1px solid var(--line);padding:2rem 1.9rem;transition:border-color .3s;border-radius:10px;}
+  .rev:hover{border-color:var(--gold-line);}
+  .rev .s{color:var(--gold);font-size:0.82rem;margin-bottom:1rem;letter-spacing:.06em;}
+  .rev p{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.12rem;line-height:1.6;color:var(--ink);margin-bottom:1.2rem;}
+  .rev .who{font-size:0.62rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold-deep);font-weight:600;}
+  .rev .svc{font-size:0.6rem;color:var(--gray);margin-top:.2rem;}
+
+  /* ---------- FAQ ---------- */
+  #faq{background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .faq-wrap{max-width:820px;margin:0 auto;}
+  details.faq{border-bottom:1px solid var(--line);}
+  details.faq summary{list-style:none;cursor:pointer;padding:1.5rem 0;display:flex;justify-content:space-between;align-items:center;gap:1.5rem;
+    font-family:'Cormorant Garamond',serif;font-size:1.35rem;font-weight:500;color:var(--ink);}
+  details.faq summary::-webkit-details-marker{display:none;}
+  details.faq summary .plus{font-family:'Montserrat',sans-serif;font-weight:300;font-size:1.6rem;color:var(--gold-deep);transition:transform .3s;flex-shrink:0;}
+  details.faq[open] summary .plus{transform:rotate(45deg);}
+  details.faq .ans{padding:0 0 1.6rem;font-size:0.9rem;color:var(--ink-soft);line-height:1.85;max-width:66ch;}
+
+  /* ---------- CTA BAND ---------- */
+  .cta{background:var(--paper);color:var(--ink);text-align:center;position:relative;border-top:1px solid var(--line);}
+  .cta::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:1px;background:linear-gradient(transparent,var(--gold));height:44px;}
+  .cta .wrap{max-width:640px;}
+  .cta .eyebrow{color:var(--gold-deep);}
+  .cta h2{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(2rem,4.4vw,3.2rem);line-height:1.12;margin:1rem 0 1.2rem;}
+  .cta h2 em{font-style:italic;color:var(--gold-deep);}
+  .cta p{color:var(--ink-soft);font-size:0.9rem;line-height:1.9;margin-bottom:2.4rem;}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--paper-2);color:var(--ink-soft);border-top:1px solid var(--line);padding:3.4rem 2rem 2.4rem;}
+  .foot-in{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:1.1rem;text-align:center;}
+  .foot-logo{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold-deep);}
+  .foot-addr{font-size:0.62rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--gray);}
+  .foot-links{display:flex;gap:1.8rem;margin-top:.4rem;}
+  .foot-links a{font-size:0.62rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold-deep);text-decoration:none;transition:opacity .2s;}
+  .foot-links a:hover{opacity:.65;}
+  .foot-copy{font-size:0.56rem;letter-spacing:0.12em;color:var(--gray);margin-top:.8rem;}
+
+  /* ---------- SCROLL REVEAL ---------- */
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease;}
+  .reveal.in{opacity:1;transform:none;}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:1024px){
+    .hero-text{padding:8rem 3rem 4rem;}
+    .courses-grid{grid-template-columns:1fr 1fr;}
+    .serv-grid{grid-template-columns:1fr 1fr;}
+    .pgrid{grid-template-columns:repeat(3,1fr);} .pgrid.showcase{grid-template-columns:repeat(2,1fr);}
+  }
+  @media (max-width:768px){
+    nav{padding:.9rem 1.2rem;}
+    .nav-links{position:fixed;top:0;right:0;height:100vh;width:78%;max-width:320px;background:#fff;border-left:1px solid var(--line);flex-direction:column;justify-content:center;align-items:stretch;gap:.4rem;padding:0 2rem;transform:translateX(100%);transition:transform .35s;box-shadow:-20px 0 60px rgba(20,17,13,.12);}
+    .nav-links a{color:var(--ink);font-size:0.95rem;justify-content:center;padding:.95rem 0;min-height:44px;}
+    .nav-links .nav-cta{color:#fff !important;background:var(--ink);margin-top:.6rem;padding:1rem 1.4rem;justify-content:center;}
+    #navtog:checked ~ .nav-links{transform:translateX(0);}
+    .hamb{display:flex;z-index:210;}
+    #navtog:checked ~ .hamb span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+    #navtog:checked ~ .hamb span:nth-child(2){opacity:0;}
+    #navtog:checked ~ .hamb span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+    section{padding:4rem 1.25rem;}
+    .hero{grid-template-columns:1fr;min-height:auto;}
+    .hero-text{padding:2.6rem 1.4rem 3rem;order:2;}
+    .hero-text h1{font-size:clamp(2.1rem,8.2vw,3.2rem);}
+    .hero-text p{max-width:none;}
+    .hero-media{order:1;height:62vh;}
+    .hero-media img{object-position:center 15%;}
+    .hero-badge{bottom:1.2rem;left:1.25rem;padding:.9rem 1.3rem;}
+    .trust-in{grid-template-columns:1fr 1fr;}
+    .trust-item{padding:1.3rem 1rem;}
+    .trust-item:nth-child(2){border-right:none;}
+    .trust-item:nth-child(1),.trust-item:nth-child(2){border-bottom:1px solid var(--line);}
+    .inst-grid{grid-template-columns:1fr;gap:2.6rem;}
+    .inst-photo .frame{display:none;}
+    .inst-photo img{max-height:440px;}
+    .courses-grid{grid-template-columns:1fr;}
+    .serv-grid{grid-template-columns:1fr 1fr;gap:1rem;}
+    .rev-grid{grid-template-columns:1fr;}
+    .rating{flex-direction:column;align-items:flex-start;gap:.8rem;}
+    .pgrid,.pgrid.showcase{grid-template-columns:1fr 1fr;gap:.9rem;}
+    .pbody{padding:1rem .95rem 1.05rem;}
+    .ship{grid-template-columns:1fr;gap:1.4rem;padding:2rem 1.5rem;}
+    .ship ul{grid-template-columns:1fr;}
+    .modal-box{padding:2.2rem 1.4rem;}
+    .modal-close{top:.4rem;right:.4rem;width:44px;height:44px;display:flex;align-items:center;justify-content:center;}
+    .foot-links{flex-wrap:wrap;justify-content:center;row-gap:.3rem;}
+    .foot-links a{padding:.6rem .5rem;min-height:44px;display:inline-flex;align-items:center;}
+    .hero-badge .l,.trust-item .s,.serv-cap .link,.foot-copy,.pcat,.foot-addr{font-size:0.62rem;}
+    .pbadge{font-size:0.56rem;}
+    .dist-seal{font-size:0.58rem;padding:.45rem .9rem;text-align:center;white-space:normal;}
+    .brand-plate{gap:.6rem;margin-bottom:2rem;}
+    .brand-plate::before,.brand-plate::after{max-width:36px;}
+    .brand-plate span{font-size:0.85rem;letter-spacing:0.2em;}
+  }
+  @media (max-width:430px){
+    .pgrid{grid-template-columns:1fr;} .pgrid.showcase{grid-template-columns:1fr 1fr;gap:.7rem;}
+    .brand-plate::before,.brand-plate::after{max-width:22px;}
+    .brand-plate span{font-size:0.75rem;letter-spacing:0.16em;}
+  }
+  .bf-deposit{font-size:.95rem;line-height:1.6;color:var(--ink);background:#fff;border:1px dashed var(--gold);padding:.65rem .9rem;margin:-.4rem 0 1.4rem;max-width:520px;}
+  .bf-deposit strong{font-weight:700;}
+
+
+
+  /* ===== Portada en computadora: foto arriba y fija mientras se lee la columna derecha ===== */
+  /* Dos fotos: la segunda llena el espacio hasta los botones */
+  .bf-photo-2{display:none;}
+  @media (min-width:861px){
+    .bf-hero .bf-grid{align-items:stretch;}
+    .bf-hero .bf-photo{display:flex;flex-direction:column;gap:1.1rem;}
+    .bf-hero .bf-photo img{flex:none;}
+    .bf-hero .bf-photo .bf-photo-2{display:block;flex:1 1 0;min-height:260px;height:auto;aspect-ratio:auto;object-fit:cover;object-position:center 45%;}
+  }
+  /* ===== Pro o Completa ===== */
+  .mr-cmp{background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .cmp-cards{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;max-width:860px;margin:0 auto 2rem;}
+  .cmp-card{position:relative;background:#fff;border:1px solid var(--line);border-top:2px solid var(--gold-line);border-radius:14px;padding:1.6rem 1.5rem 1.4rem;display:flex;flex-direction:column;gap:.45rem;}
+  .cmp-card p{font-size:.88rem;line-height:1.6;color:var(--ink-soft);margin:0;}
+  .cmp-card .cmp-ideal{margin-top:.2rem;}
+  .cmp-card .cmp-ideal strong{color:var(--ink);}
+  .cmp-name{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.55rem;font-weight:600;line-height:1.1;color:var(--ink);}
+  .cmp-price{font-size:1.5rem;font-weight:700;color:var(--ink);}
+  .cmp-link{margin-top:auto;padding-top:.6rem;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--gold-deep);text-decoration:none;}
+  .cmp-card-cur{background:var(--ink);border-color:var(--ink);border-top:3px solid var(--gold);box-shadow:0 14px 34px rgba(20,17,13,.18);}
+  .cmp-card-cur .cmp-name{color:var(--gold);} .cmp-card-cur .cmp-price{color:#fff;}
+  .cmp-card-cur p{color:rgba(255,255,255,.82);} .cmp-card-cur .cmp-ideal strong{color:#fff;}
+  .cmp-badge{position:absolute;top:-.8rem;right:1.2rem;background:var(--gold);color:var(--ink);font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;padding:.35rem .75rem;border-radius:999px;}
+  .cmp-here{margin-top:auto;padding-top:.6rem;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--gold);}
+  .cmp-table-wrap{max-width:860px;margin:0 auto 2.2rem;}
+  .cmp-table{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:.88rem;}
+  .cmp-table th,.cmp-table td{padding:.8rem .9rem;border-bottom:1px solid var(--line);text-align:center;vertical-align:middle;}
+  .cmp-table tbody th{text-align:left;font-weight:500;color:var(--ink);}
+  .cmp-table thead th{background:var(--paper-2);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--ink-soft);}
+  .cmp-table thead th:first-child{text-align:left;}
+  .cmp-table thead small{display:block;font-size:.85rem;letter-spacing:0;text-transform:none;color:var(--ink);margin-top:.15rem;}
+  .cmp-table thead th.cmp-cur{background:var(--ink);color:var(--gold);} .cmp-table thead th.cmp-cur small{color:#fff;}
+  .cmp-table td.cmp-cur{background:rgba(201,168,76,.07);}
+  .cmp-table tbody tr:last-child th,.cmp-table tbody tr:last-child td{border-bottom:0;}
+  .cmp-table tr.cmp-new th{font-weight:700;}
+  .cmp-table tr.cmp-new th,.cmp-table tr.cmp-new td{background:rgba(201,168,76,.16);}
+  .cmp-y{color:var(--gold-deep);font-weight:700;font-size:1.05rem;}
+  .cmp-n{color:#b9b2a5;font-size:1.05rem;}
+  .cmp-note{font-size:.74rem;color:#8a8478;margin:.7rem 0 0;text-align:center;}
+  @media (max-width:640px){
+    .cmp-cards{grid-template-columns:1fr;gap:1.4rem;}
+    .cmp-table{font-size:.8rem;}
+    .cmp-table th,.cmp-table td{padding:.65rem .5rem;}
+    .cmp-table thead th{font-size:.58rem;letter-spacing:.08em;}
+    .cmp-table tbody th{padding-left:.75rem;}
+  }
+  /* ===== Todo lo de Pro, y además ===== */
+  .mc-plus{max-width:680px;margin:1.6rem auto 0;display:flex;flex-direction:column;align-items:center;gap:.7rem;}
+  .mc-plus-t{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-deep);font-weight:600;}
+  .mc-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;}
+  .mc-chips span{background:#fff;border:1px solid var(--gold-line);border-radius:999px;padding:.45rem .95rem;font-size:.82rem;color:var(--ink);font-weight:500;}
+  /* ===== «Lo que vas a aprender» desplegable ===== */
+  .mr-learn{margin:0 auto 2.4rem;}
+  .mr-learn-btn{list-style:none;display:flex;align-items:center;justify-content:center;gap:.7rem;width:min(100%,460px);margin:0 auto;cursor:pointer;
+    background:#fff;border:1.5px solid var(--gold);color:var(--gold-deep);border-radius:999px;padding:1rem 1.4rem;
+    font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;text-align:center;transition:background .2s,color .2s;box-shadow:0 8px 22px rgba(20,17,13,0.06);}
+  .mr-learn-btn::-webkit-details-marker{display:none;}
+  .mr-learn-btn:hover{background:var(--gold);color:var(--ink);}
+  .mr-learn-btn:focus-visible{outline:2px solid var(--gold-deep);outline-offset:3px;}
+  .mr-learn-ico{font-size:1rem;line-height:1;transition:transform .3s;}
+  .mr-learn-close{display:none;}
+  .mr-learn[open] .mr-learn-open{display:none;}
+  .mr-learn[open] .mr-learn-close{display:inline;}
+  .mr-learn[open] .mr-learn-ico{transform:rotate(180deg);}
+  .mr-learn-body{padding-top:2.2rem;animation:mrLearn .35s ease;}
+  @keyframes mrLearn{from{opacity:0;transform:translateY(-6px);}to{opacity:1;transform:none;}}
+  @media (prefers-reduced-motion:reduce){ .mr-learn-body{animation:none;} }
+  /* ===== Recupera tu inversión ===== */
+  .mr-roi{margin:0 0 1.6rem;padding:1.6rem 1.4rem 1.3rem;background:#fff;border:1px solid var(--gold-line);border-top:3px solid var(--gold);border-radius:14px;box-shadow:0 10px 30px rgba(20,17,13,0.06);max-width:620px;}
+  .mr-roi-title{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:clamp(1.9rem,4.6vw,2.6rem);line-height:1.1;color:var(--ink);margin:0 0 .6rem;}
+  .mr-roi-title em{font-style:italic;font-weight:600;color:var(--gold-deep);background:linear-gradient(transparent 62%,rgba(201,168,76,.32) 62%);padding:0 .12em;white-space:nowrap;}
+  .mr-roi-sub{font-size:.95rem;color:var(--ink-soft);line-height:1.6;margin:0 0 1.1rem;}
+  .mr-roi-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;margin-bottom:1.1rem;}
+  .mr-roi-card{background:var(--paper-2);border:1px solid var(--line);border-top:2px solid var(--gold);border-radius:10px;padding:1rem .9rem;display:flex;flex-direction:column;gap:.35rem;}
+  .mr-roi-card strong{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.65rem;font-weight:600;line-height:1.05;color:var(--ink);}
+  .mr-roi-card span{font-size:.8rem;line-height:1.5;color:var(--ink-soft);}
+  .mr-roi-key{background:var(--ink);border-color:var(--ink);border-top-color:var(--gold);}
+  .mr-roi-key strong{color:var(--gold);font-size:1.85rem;}
+  .mr-roi-key span{color:rgba(255,255,255,.86);}
+  .mr-roi-close{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:1.2rem;line-height:1.45;color:var(--ink);margin:0 0 1.1rem;}
+  .mr-roi-btn{display:block;text-align:center;}
+  .mr-roi-note{font-size:.7rem;line-height:1.55;color:#8a8478;margin:.9rem 0 0;}
+  @media (max-width:640px){
+    .mr-roi{padding:1.3rem 1rem 1.1rem;}
+    .mr-roi-cards{grid-template-columns:1fr;}
+    .mr-roi-card{padding:.95rem 1rem;}
+    .mr-roi-card strong{font-size:1.9rem;}
+    .mr-roi-key strong{font-size:2.3rem;}
+    .mr-roi-card span{font-size:.86rem;}
+  }
+  /* ===== Video de la técnica ===== */
+  .mr-video{background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .mr-video-grid{display:grid;grid-template-columns:minmax(0,380px) 1fr;gap:3.5rem;align-items:center;}
+  .mr-video-frame{margin:0;position:relative;border-radius:16px;overflow:hidden;box-shadow:0 18px 44px rgba(20,17,13,0.16);border:1px solid var(--gold-line);background:#000;aspect-ratio:9/16;}
+  .mr-video-frame video{display:block;width:100%;height:100%;object-fit:cover;}
+  .mr-sound{position:absolute;left:50%;top:1rem;transform:translateX(-50%);z-index:2;display:inline-flex;align-items:center;gap:.4rem;white-space:nowrap;
+    background:rgba(20,17,13,.78);color:#fff;border:1px solid var(--gold);border-radius:999px;padding:.7rem 1.1rem;min-height:44px;
+    font-family:'Montserrat',sans-serif;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;font-weight:600;cursor:pointer;
+    backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);box-shadow:0 8px 22px rgba(0,0,0,.35);animation:mrPulse 2.4s ease-in-out infinite;}
+  .mr-sound:hover{background:var(--gold);color:var(--ink);}
+  .mr-sound[hidden]{display:none;}
+  @keyframes mrPulse{0%,100%{box-shadow:0 8px 22px rgba(0,0,0,.35),0 0 0 0 rgba(201,168,76,.5);}50%{box-shadow:0 8px 22px rgba(0,0,0,.35),0 0 0 8px rgba(201,168,76,0);}}
+  @media (prefers-reduced-motion:reduce){ .mr-sound{animation:none;} }
+  .mr-video-text h2{font-size:clamp(2rem,4.2vw,3.2rem);margin:.8rem 0 0;}
+  .mr-video-text .rule{margin:1.3rem 0 1.4rem;}
+  .mr-video-text p{font-size:.95rem;color:var(--ink-soft);line-height:1.85;margin:0 0 1.2rem;max-width:46ch;}
+  @media (max-width:860px){
+    .mr-video-grid{grid-template-columns:1fr;gap:2rem;}
+    .mr-video-frame{max-width:340px;margin:0 auto;width:100%;}
+    .mr-video-text{text-align:center;}
+    .mr-video-text .rule{margin:1.3rem auto 1.4rem;}
+    .mr-video-text p{margin-left:auto;margin-right:auto;}
+  }
+
+  /* ===== Resultados (galería de trabajos) ===== */
+  .mr-results{background:var(--paper);}
+  .mr-res-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem;}
+  .mr-res{margin:0;}
+  .mr-res-btn{display:block;width:100%;padding:0;border:1px solid var(--gold-line);border-radius:14px;overflow:hidden;background:#000;cursor:zoom-in;box-shadow:0 12px 30px rgba(20,17,13,0.12);transition:transform .3s,box-shadow .3s;}
+  .mr-res-btn:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(20,17,13,0.18);}
+  .mr-res-btn img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;}
+  .mr-res-hint{display:none;text-align:center;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-deep);margin:1rem 0 0;}
+  @media (max-width:1000px){ .mr-res-grid{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:640px){
+    .mr-res-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:.8rem;margin:0 -1.25rem;padding:0 1.25rem .4rem;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
+    .mr-res-grid::-webkit-scrollbar{display:none;}
+    .mr-res{flex:0 0 84%;scroll-snap-align:center;}
+    .mr-res-hint{display:block;}
+  }
+  .mr-lb{position:fixed;inset:0;z-index:300;background:rgba(10,8,6,.92);display:flex;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));}
+  .mr-lb[hidden]{display:none;}
+  .mr-lb img{max-width:min(100%,720px);max-height:100%;width:auto;height:auto;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.5);}
+  .mr-lb-close{position:absolute;top:max(12px,env(safe-area-inset-top));right:14px;width:46px;height:46px;border-radius:50%;border:1px solid rgba(201,168,76,.6);background:rgba(0,0,0,.5);color:#fff;font-size:1.8rem;line-height:1;cursor:pointer;}
+  /* ===== Beneficios ===== */
+  .mr-ben-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem;margin-bottom:2.4rem;}
+  .mr-ben{background:#fff;border:1px solid var(--line);border-top:2px solid var(--gold);border-radius:12px;padding:1.8rem 1.7rem;}
+  .mr-ben-pro{background:var(--ink);border-color:var(--ink);border-top-color:var(--gold);}
+  .mr-ben h3{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.7rem;font-weight:600;color:var(--ink);margin:0 0 1rem;}
+  .mr-ben-pro h3{color:var(--gold);}
+  .mr-ben-list{list-style:none;margin:0;padding:0;}
+  .mr-ben-list li{position:relative;padding:.7rem 0 .7rem 1.5rem;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:.15rem;}
+  .mr-ben-list li:last-child{border-bottom:0;}
+  .mr-ben-list li::before{content:"";position:absolute;left:0;top:1.15rem;width:7px;height:7px;background:var(--gold);transform:rotate(45deg);}
+  .mr-ben-list strong{font-size:.95rem;font-weight:600;color:var(--ink);}
+  .mr-ben-list span{font-size:.86rem;line-height:1.6;color:var(--ink-soft);}
+  .mr-ben-pro .mr-ben-list li{border-bottom-color:rgba(255,255,255,.12);}
+  .mr-ben-pro .mr-ben-list strong{color:#fff;}
+  .mr-ben-pro .mr-ben-list span{color:rgba(255,255,255,.78);}
+  @media (max-width:860px){ .mr-ben-grid{grid-template-columns:1fr;} .mr-ben{padding:1.4rem 1.2rem;} }
+  @media (max-width:768px){ .bf-sticky .bf-sticky-txt{white-space:normal;min-width:0;font-size:.88rem;line-height:1.3;} .bf-sticky .bf-sticky-btn{flex:none;} }
+</style>
+<link rel="stylesheet" href="/typography.css?v=2"/>
+<link rel="stylesheet" href="/site.css?v=20"/>
+<!-- Meta Pixel -->
+<script>
+window.IL_PIXEL_ID='1121499000759709';
+if(/^\d+$/.test(window.IL_PIXEL_ID)){
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init',window.IL_PIXEL_ID);
+fbq('track','PageView');
+fbq('track','ViewContent',{content_name:'Manicura Rusa Completa',content_category:'Curso',value:1550,currency:'USD'});
+}
+</script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1121499000759709&ev=PageView&noscript=1"/></noscript>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="/" class="logo" aria-label="IL Beauty Academy"><img class="logo-mark" src="/img/logo-il.png?v=2" alt="" width="44" height="44"/><span class="logo-text">Beauty Academy</span></a>
+  <input type="checkbox" id="navtog"/>
+  <ul class="nav-links">
+    <li><a href="/#top">La Academia</a></li>
+    <li><a href="/cursos/">Cursos</a></li>
+    <li><a href="/#servicios">Servicios</a></li>
+    <li><a href="#resenas">Reseñas</a></li>
+    <li><a href="#faq">Preguntas</a></li>
+    <li><a class="nav-cta" href="/citas/">Reservar cita</a></li>
+  </ul>
+  <div class="lang-switch" role="group" aria-label="Idioma / Language"><button type="button" data-lang="es" lang="es" aria-pressed="true">ES</button><button type="button" data-lang="en" lang="en" aria-pressed="false">EN</button></div>
+  <label class="hamb" for="navtog"><span></span><span></span><span></span></label>
+</nav>
+
+<main class="bf">
+<!-- MANICURA RUSA PRO -->
+<section class="bf-hero">
+  <div class="wrap bf-grid">
+    <div class="bf-photo">
+      <img src="/img/curso-manicura-completa.jpg" alt="Manicura Rusa Completa en IL Beauty Academy" width="768" height="1024" fetchpriority="high"/>
+      <img class="bf-photo-2" src="/img/manicura-rusa.jpg?v=2" alt="Diseño de manicura rusa en blanco y dorado" width="600" height="800" loading="lazy"/>
+    </div>
+    <div class="bf-info">
+      <span class="eyebrow" data-en="In-person course · Antioch, California">Curso presencial · Antioch, California</span>
+      <h1 class="display" data-en="Russian Manicure <em>Complete</em>">Manicura Rusa <em>Completa</em></h1>
+      <p class="bf-highlight" data-en="20 hours of class and practice · Professional kit included">20 horas de clase y práctica · Kit profesional incluido</p>
+      <p class="bf-format" data-en="3 classes · 1 day per week · 5 hours per day&lt;br/&gt;&lt;strong&gt;+ 1 extra practice day at the academy with your model&lt;/strong&gt;">3 clases · 1 día por semana · 5 horas por día<br/><strong>+ 1 día extra de práctica en la academia con tu modelo</strong></p>
+      <div class="bf-price"><span class="bf-new">$1,550</span></div>
+      <p class="bf-deposit" data-en="💳 Save your spot with &lt;strong&gt;$200&lt;/strong&gt;. Pay the rest no later than your second class.">💳 Separa tu cupo con <strong>$200</strong>. El resto lo pagas a más tardar en tu segunda clase.</p>
+
+      <!-- RECUPERA TU INVERSIÓN -->
+      <div class="mr-roi" id="inversion">
+        <h2 class="mr-roi-title" data-en="Earn back your investment with &lt;em&gt;15 to 21 clients&lt;/em&gt;">Recupera tu inversión con <em>15 a 21 clientas</em></h2>
+        <p class="mr-roi-sub" data-en="A Russian manicure goes for $75–$110 in the Bay Area. Do the math:">Una manicura rusa se cobra entre $75 y $110 en el Bay Area. Haz la cuenta:</p>
+        <div class="mr-roi-cards">
+          <div class="mr-roi-card"><strong>$1,550</strong><span data-en="Your course investment (professional kit included)">Inversión en tu curso (kit profesional incluido)</span></div>
+          <div class="mr-roi-card"><strong>$75 – $110</strong><span data-en="What you charge per Russian manicure">Lo que cobras por cada manicura rusa</span></div>
+          <div class="mr-roi-card mr-roi-key"><strong data-en="15 – 21 clients">15 – 21 clientas</strong><span data-en="And you&#x27;ve earned back what you paid. From there, it&#x27;s all profit.">Y ya recuperaste lo que pagaste. Desde ahí, todo es ganancia.</span></div>
+        </div>
+        <p class="mr-roi-close" data-en="With 3 or 4 clients a week, you earn back your investment in about a month and a half — and with Rubber Base, Polygel and nail art you can offer even more services.">Con 3 o 4 clientas por semana, recuperas tu inversión en aproximadamente mes y medio, y con Rubber Base, Polygel y diseños puedes ofrecer todavía más servicios.</p>
+        <a class="btn btn-gold mr-roi-btn" href="https://wa.me/19253908288?text=Hola%2C%20quiero%20reservar%20mi%20lugar%20en%20Manicura%20Rusa%20Completa" target="_blank" rel="noopener" data-en="Reserve your spot with $200">Aparta tu lugar con $200</a>
+        <p class="mr-roi-note" data-en="*Approximate estimate based on average Bay Area prices. Results depend on your practice and number of clients. The course certificate does not replace a California State Board license.">*Cálculo aproximado según precios promedio del Bay Area. Los resultados dependen de tu práctica y del número de clientas. El certificado del curso no reemplaza la licencia del State Board de California.</p>
+      </div>
+      <div class="bf-flex">
+        <div class="bf-flex-items"><span>📅 Tú eliges cuándo empezar</span><span>👩‍🏫 Clase personalizada o grupal</span></div>
+        <p>El curso comienza cuando tú te inscribas. Elige tu día de clase y lo ajustamos a tu horario, en clase personalizada o en grupo.</p>
+      </div>
+      <div class="bf-ctas">
+        <a class="btn btn-gold" href="https://wa.me/19253908288?text=Hola%2C%20quiero%20reservar%20mi%20lugar%20en%20Manicura%20Rusa%20Completa" target="_blank" rel="noopener">Reservar por WhatsApp</a>
+        <a class="btn btn-ghost" href="sms:+19253908288">Enviar texto · (925) 390-8288</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section id="detalles" class="bf-details">
+  <div class="wrap">
+    <div class="head center reveal">
+      <span class="eyebrow">El curso</span>
+      <h2 class="display" data-en="What you will <em>learn</em>">Lo que vas a <em>aprender</em></h2>
+      <div class="rule"></div>
+      <p class="bf-intro" data-en="The most complete program to master Russian Manicure from scratch or perfect your current technique, whatever your experience. You will learn Rubber Base, Builder Gel, Polygel, salon structures and nail art, plus professional photography for your work. Comprehensive training to perfect your technique and present your work with quality.">El programa más completo para dominar la Manicura Rusa desde cero o perfeccionar tu técnica actual, sin importar tu nivel de experiencia. Aprenderás Rubber Base, Builder Gel, Polygel, estructuras de salón y diseños, además de fotografía profesional para tus trabajos. Formación integral para perfeccionar tu técnica y presentar tu trabajo con calidad.</p>
+      <div class="mc-plus">
+        <span class="mc-plus-t" data-en="Everything in Russian Manicure Pro, plus:">Todo lo de Manicura Rusa Pro, y además:</span>
+        <span class="mc-chips"><span>Rubber Base</span><span>Polygel</span><span data-en="Salon structures">Estructuras de salón</span><span data-en="Nail art">Diseños</span></span>
+      </div>
+    </div>
+    <details class="mr-learn" id="temario">
+      <summary class="mr-learn-btn">
+        <span class="mr-learn-open" data-en="See the full syllabus and what is included">Ver el temario completo y lo que incluye</span>
+        <span class="mr-learn-close" data-en="Hide the syllabus">Ocultar el temario</span>
+        <span class="mr-learn-ico" aria-hidden="true">▾</span>
+      </summary>
+      <div class="mr-learn-body">
+    <div class="bf-flex bf-flex-center">
+        <div class="bf-flex-items"><span>📅 Tú eliges cuándo empezar</span><span>👩‍🏫 Clase personalizada o grupal</span></div>
+        <p>El curso comienza cuando tú te inscribas. Elige tu día de clase y lo ajustamos a tu horario, en clase personalizada o en grupo.</p>
+      </div>
+    <div class="bf-hours" data-en="&lt;strong&gt;⏱️ 20 hours of training:&lt;/strong&gt; 3 classes of 5 hours + 1 extra practice day with your model"><strong>⏱️ 20 horas de formación:</strong> 3 clases de 5 horas + 1 día extra de práctica con tu modelo</div>
+    <div class="bf-format-cards">
+      <div class="bf-fc"><strong data-en="3 classes">3 clases</strong><span data-en="One per week, 5 hours each">Una por semana, 5 horas cada una</span></div>
+      <div class="bf-fc"><strong data-en="Practice day">Día de práctica</strong><span data-en="At the academy, with a model you bring">En la academia, con una modelo que tú traes</span></div>
+      <div class="bf-fc"><strong data-en="Professional kit included">Kit profesional incluido</strong><span data-en="+ certificate of participation">+ certificado de participación</span></div>
+      <div class="bf-fc"><strong>Rubber Base · Polygel</strong><span data-en="Plus Builder Gel, salon structures and nail art">Además de Builder Gel, estructuras de salón y diseños</span></div>
+    </div>
+    <div class="bf-cols">
+      <div class="bf-col">
+        <h3>Temario</h3>
+        <h4 class="bf-day" data-en="📅 Day 1">📅 Día 1</h4>
+        <ul class="bf-list">
+          <li data-en="Perfect natural nail prep">Preparación perfecta de la uña natural</li>
+          <li data-en="Russian manicure with an e-file">Manicura rusa con torno</li>
+          <li data-en="Rubber Base">Rubber Base</li>
+          <li data-en="Gel leveling">Nivelación con gel</li>
+        </ul>
+        <h4 class="bf-day" data-en="📅 Day 2">📅 Día 2</h4>
+        <ul class="bf-list">
+          <li data-en="Builder Gel">Builder Gel</li>
+          <li data-en="Polygel">Polygel</li>
+          <li data-en="Salon structures">Estructuras de salón</li>
+          <li data-en="Under-cuticle application">Aplicación bajo cutícula</li>
+        </ul>
+        <h4 class="bf-day" data-en="📅 Day 3 – Nail art, photography and final practice">📅 Día 3 – Diseños, fotografía y práctica final</h4>
+        <ul class="bf-list">
+          <li data-en="Nail art">Diseños</li>
+          <li data-en="Professional nail photography">Fotografía profesional para uñas</li>
+          <li data-en="Photo editing">Edición de fotografías</li>
+          <li data-en="Final practice">Práctica final</li>
+          <li data-en="Q&amp;A session">Resolución de dudas</li>
+          <li data-en="Certificate ceremony">Entrega de certificados</li>
+        </ul>
+        <h4 class="bf-day" data-en="📅 Day 4 – Practice with your model">📅 Día 4 – Práctica con tu modelo</h4>
+        <ul class="bf-list">
+          <li data-en="Practice day at the academy with the model you bring">Día de práctica en la academia con la modelo que tú traes</li>
+          <li data-en="Apply the techniques you learned">Aplicación de las técnicas aprendidas</li>
+          <li data-en="Guidance and corrections from your instructor">Acompañamiento y correcciones de tu instructora</li>
+        </ul>
+      </div>
+      <div class="bf-col">
+        <h3>🎁 Incluye</h3>
+        <ul class="bf-list bf-checks">
+            <li data-en="✅ Professional kit">✅ Kit Profesional</li>
+            <li>✅ Manual de Estudio</li>
+            <li data-en="✅ Practice materials">✅ Material de Práctica</li>
+            <li>✅ Certificado de participación</li>
+            <li>✅ Coffee Break</li>
+            <li data-en="✅ Follow-up support">✅ Acompañamiento Posterior</li>
+        </ul>
+        <h3>🎁 Bonus Extra</h3>
+        <ul class="bf-list bf-checks">
+            <li>✅ Fotografía profesional para uñas</li>
+            <li>✅ Edición de fotografías</li>
+            <li>✅ Tu página web profesional (diseño + guía para publicarla)</li>
+        </ul>
+      </div>
+    </div>
+      </div>
+    </details>
+    <div class="bf-bottom reveal">
+      <div class="bf-ctas bf-center">
+        <a class="btn btn-gold" href="https://wa.me/19253908288?text=Hola%2C%20quiero%20reservar%20mi%20lugar%20en%20Manicura%20Rusa%20Completa" target="_blank" rel="noopener">Reservar por WhatsApp</a>
+        <a class="btn btn-ghost" href="sms:+19253908288">Enviar texto · (925) 390-8288</a>
+      </div>
+      <a class="bf-all" href="/cursos/">Ver todos los cursos →</a>
+    </div>
+  </div>
+</section>
+
+<!-- PRO O COMPLETA: comparación -->
+<section id="comparar" class="mr-cmp">
+  <div class="wrap">
+    <div class="head center reveal">
+      <span class="eyebrow" data-en="Compare">Compara</span>
+      <h2 class="display" data-en="Pro or Complete: &lt;em&gt;which one is for you?&lt;/em&gt;">Pro o Completa: <em>¿cuál es para ti?</em></h2>
+      <div class="rule"></div>
+      <p class="bf-intro" data-en="Both courses have the same schedule, kit, certificate and bonuses. Complete adds four more techniques so you can offer more services and charge more.">Los dos cursos tienen el mismo horario, kit, certificado y bonus. La Completa agrega cuatro técnicas más para que ofrezcas más servicios y cobres más.</p>
+    </div>
+    <div class="cmp-cards reveal">
+      <div class="cmp-card">
+        <span class="cmp-name">Manicura Rusa Pro</span>
+        <span class="cmp-price">$1,100</span>
+        <p data-en="Master the technique: e-file, bits, builder gel and under-cuticle application.">Domina la técnica: torno, fresas, builder gel y aplicación bajo cutícula.</p>
+        <p class="cmp-ideal" data-en="&lt;strong&gt;Ideal if&lt;/strong&gt; you want to specialize in Russian manicure with builder gel."><strong>Ideal si</strong> quieres especializarte en manicura rusa con builder gel.</p>
+        <a class="cmp-link" href="/manicura-rusa-pro/" data-en="See the Pro course →">Ver el curso Pro →</a>
+      </div>
+      <div class="cmp-card cmp-card-cur">
+        <span class="cmp-badge" data-en="The most complete">El más completo</span>
+        <span class="cmp-name">Manicura Rusa Completa</span>
+        <span class="cmp-price">$1,550</span>
+        <p data-en="Everything in Pro + Rubber Base, Polygel, salon structures and nail art.">Todo lo de Pro + Rubber Base, Polygel, estructuras de salón y diseños.</p>
+        <p class="cmp-ideal" data-en="&lt;strong&gt;Ideal if&lt;/strong&gt; you want to offer the full menu of salon services and charge more per client."><strong>Ideal si</strong> quieres ofrecer el menú completo de servicios de salón y cobrar más por clienta.</p>
+        <span class="cmp-here" data-en="You are viewing this course">Estás viendo este curso</span>
+      </div>
+    </div>
+    <div class="cmp-table-wrap reveal">
+      <table class="cmp-table">
+        <thead><tr><th scope="col" data-en="What you learn and get">Qué aprendes y recibes</th><th scope="col">Pro<small>$1,100</small></th><th scope="col" class="cmp-cur" data-en="Complete&lt;small&gt;$1,550&lt;/small&gt;">Completa<small>$1,550</small></th></tr></thead>
+        <tbody>
+          <tr><th scope="row" data-en="Russian manicure with e-file and bits">Manicura rusa con torno y fresas</th><td><span class="cmp-y" aria-label="Incluido">✓</span></td><td class="cmp-cur"><span class="cmp-y" aria-label="Incluido">✓</span></td></tr>
+          <tr><th scope="row" data-en="Builder Gel and leveling">Builder Gel y nivelación</th><td><span class="cmp-y" aria-label="Incluido">✓</span></td><td class="cmp-cur"><span class="cmp-y" aria-label="Incluido">✓</span></td></tr>
+          <tr><th scope="row" data-en="Under-cuticle application">Aplicación bajo cutícula</th><td><span class="cmp-y" aria-label="Incluido">✓</span></td><td class="cmp-cur"><span class="cmp-y" aria-label="Incluido">✓</span></td></tr>
+          <tr class="cmp-new"><th scope="row" data-en="Rubber Base">Rubber Base</th><td><span class="cmp-n" aria-label="No incluido">—</span></td><td class="cmp-cur"><span class="cmp-y" aria-label="Incluido">✓</span></td></tr>
+          <tr class="cmp-new"><th scope="row" data-en="Polygel">Polygel</th><td><span class="cmp-n" aria-label="No incluido">—</span></td><td class="cmp-cur"><span class="cmp-y" aria-label="Incluido">✓</span></td></tr>
+          <tr class="cmp-new"><th scope="row" data-en="Salon structures">Estructuras de salón</th><td><span class="cmp-n" aria-label="No incluido">—</span></td><td class="cmp-cur"><span class="cmp-y" aria-label="Incluido">✓</span></td></tr>
+          <tr class="cmp-new"><th scope="row" data-en="Nail art">Diseños</th><td><span class="cmp-n" aria-label="No incluido">—</span></td><td class="cmp-cur"><span class="cmp-y" aria-label="Incluido">✓</span></td></tr>
+          <tr><th scope="row" data-en="3 classes + 1 practice day with your model (20 h)">3 clases + 1 día de práctica con tu modelo (20 h)</th><td><span class="cmp-y" aria-label="Incluido">✓</span></td><td class="cmp-cur"><span class="cmp-y" aria-label="Incluido">✓</span></td></tr>
+          <tr><th scope="row" data-en="Professional kit, manual and certificate">Kit profesional, manual y certificado</th><td><span class="cmp-y" aria-label="Incluido">✓</span></td><td class="cmp-cur"><span class="cmp-y" aria-label="Incluido">✓</span></td></tr>
+          <tr><th scope="row" data-en="Bonus: photography, editing and your website">Bonus: fotografía, edición y tu página web</th><td><span class="cmp-y" aria-label="Incluido">✓</span></td><td class="cmp-cur"><span class="cmp-y" aria-label="Incluido">✓</span></td></tr>
+        </tbody>
+      </table>
+      <p class="cmp-note" data-en="Highlighted rows: what only Complete includes.">Las filas resaltadas son lo que solo incluye la Completa.</p>
+    </div>
+    <div class="bf-ctas bf-center reveal">
+      <a class="btn btn-gold" href="https://wa.me/19253908288?text=Hola%2C%20quiero%20reservar%20mi%20lugar%20en%20Manicura%20Rusa%20Completa" target="_blank" rel="noopener" data-en="Reserve Complete with $200">Aparta la Completa con $200</a>
+    </div>
+  </div>
+</section>
+
+<!-- LA TÉCNICA EN ACCIÓN: video del proceso -->
+<section id="video" class="mr-video">
+  <div class="wrap mr-video-grid">
+    <figure class="mr-video-frame reveal">
+      <video controls muted loop playsinline preload="none" poster="/img/manicura-rusa-proceso.jpg?v=2" data-src="/media/manicura-rusa-proceso.mp4?v=2" aria-label="Video del proceso de manicura rusa en IL Beauty Academy"></video>
+      <button type="button" class="mr-sound" data-en="🔊 Listen with sound">🔊 Escuchar con sonido</button>
+    </figure>
+    <div class="mr-video-text reveal">
+      <span class="eyebrow" data-en="See the technique">Mira la técnica</span>
+      <h2 class="display" data-en="Russian manicure, &lt;em&gt;step by step&lt;/em&gt;">La manicura rusa, <em>paso a paso</em></h2>
+      <div class="rule"></div>
+      <p data-en="Prep with the e-file, a clean cuticle, color applied under the cuticle and a leveled builder gel finish. This is exactly what you will practice in class, with your instructor by your side.">Preparación con torno, cutícula limpia, color aplicado bajo la cutícula y un acabado nivelado con builder gel. Esto es exactamente lo que vas a practicar en clase, con tu instructora a tu lado.</p>
+      <a class="btn btn-gold" href="https://wa.me/19253908288?text=Hola%2C%20quiero%20reservar%20mi%20lugar%20en%20Manicura%20Rusa%20Completa" target="_blank" rel="noopener" data-en="I want to learn it">Quiero aprenderla</a>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTADOS: trabajos reales de manicura rusa -->
+<section id="resultados" class="mr-results">
+  <div class="wrap">
+    <div class="head center reveal">
+      <span class="eyebrow" data-en="Real results">Resultados reales</span>
+      <h2 class="display" data-en="Nails that &lt;em&gt;speak for you&lt;/em&gt;">Uñas que <em>hablan de ti</em></h2>
+      <div class="rule"></div>
+      <p class="bf-intro" data-en="This is what a well-done Russian manicure looks like: clean cuticles, color from the base and a flawless finish. It is the level of work you will learn to deliver.">Así se ve una manicura rusa bien hecha: cutículas limpias, color desde la base y un acabado impecable. Es el nivel de trabajo que vas a aprender a entregar.</p>
+    </div>
+    <div class="mr-res-grid reveal">
+      <figure class="mr-res">
+        <button type="button" class="mr-res-btn" data-full="/img/manicura-rusa/resultado-1.jpg" aria-label="Manicura rusa en tono verde con cutículas impecables y acabado perfecto" data-en-label="Russian manicure in green with flawless cuticles and a perfect finish">
+          <img loading="lazy" src="/img/manicura-rusa/resultado-1.jpg" alt="Manicura rusa en tono verde con cutículas impecables y acabado perfecto" width="900" height="1125"/>
+        </button>
+      </figure>
+      <figure class="mr-res">
+        <button type="button" class="mr-res-btn" data-full="/img/manicura-rusa/resultado-2.jpg" aria-label="Manicura rusa con diseños creativos en amarillo y rosa, nivelación perfecta" data-en-label="Russian manicure with creative yellow and pink designs and perfect leveling">
+          <img loading="lazy" src="/img/manicura-rusa/resultado-2.jpg" alt="Manicura rusa con diseños creativos en amarillo y rosa, nivelación perfecta" width="900" height="1125"/>
+        </button>
+      </figure>
+      <figure class="mr-res">
+        <button type="button" class="mr-res-btn" data-full="/img/manicura-rusa/resultado-3.jpg" aria-label="Manicura rusa en rojo con brillo duradero y uñas más fuertes" data-en-label="Russian manicure in red with long-lasting shine and stronger nails">
+          <img loading="lazy" src="/img/manicura-rusa/resultado-3.jpg" alt="Manicura rusa en rojo con brillo duradero y uñas más fuertes" width="900" height="1125"/>
+        </button>
+      </figure>
+      <figure class="mr-res">
+        <button type="button" class="mr-res-btn" data-full="/img/manicura-rusa/resultado-4.jpg" aria-label="Manicura rusa en blanco suave, delicada y elegante" data-en-label="Soft white Russian manicure, delicate and elegant">
+          <img loading="lazy" src="/img/manicura-rusa/resultado-4.jpg" alt="Manicura rusa en blanco suave, delicada y elegante" width="900" height="1125"/>
+        </button>
+      </figure>
+    </div>
+    <p class="mr-res-hint" aria-hidden="true" data-en="Swipe to see more · tap to enlarge →">Desliza para ver más · toca para ampliar →</p>
+  </div>
+</section>
+<div class="mr-lb" id="mr-lb" hidden role="dialog" aria-modal="true" aria-label="Imagen ampliada">
+  <button type="button" class="mr-lb-close" aria-label="Cerrar">×</button>
+  <img alt=""/>
+</div>
+
+<!-- BENEFICIOS DE LA MANICURA RUSA -->
+<section id="beneficios" class="mr-benefits">
+  <div class="wrap">
+    <div class="head center reveal">
+      <span class="eyebrow" data-en="Why learn it">Por qué aprenderla</span>
+      <h2 class="display" data-en="Why &lt;em&gt;Russian manicure&lt;/em&gt;?">¿Por qué la <em>manicura rusa</em>?</h2>
+      <div class="rule"></div>
+      <p class="bf-intro" data-en="It is one of the most requested techniques in salons today: a clean, elegant, long-lasting result that clients love and are willing to pay more for.">Es una de las técnicas más pedidas hoy en los salones: un resultado limpio, elegante y duradero que las clientas aman y por el que están dispuestas a pagar más.</p>
+    </div>
+    <details class="mr-learn mr-ben-toggle" id="ver-beneficios">
+      <summary class="mr-learn-btn">
+        <span class="mr-learn-open" data-en="See all the benefits">Ver todos los beneficios</span>
+        <span class="mr-learn-close" data-en="Hide the benefits">Ocultar los beneficios</span>
+        <span class="mr-learn-ico" aria-hidden="true">▾</span>
+      </summary>
+      <div class="mr-learn-body">
+    <div class="mr-ben-grid">
+      <div class="mr-ben">
+        <h3 data-en="For your clients">Para tus clientas</h3>
+        <ul class="mr-ben-list">
+          <li><strong data-en="Flawless cuticles">Cutícula impecable</strong><span data-en="Done with an e-file and bits, precisely and without harsh cutting.">Se trabaja con torno y fresas, con precisión y sin cortes agresivos.</span></li>
+          <li><strong data-en="Color from the very base">Color desde la base</strong><span data-en="Under-cuticle application makes the color look natural and elegant.">El esmaltado bajo la cutícula hace que el color se vea natural y elegante.</span></li>
+          <li><strong data-en="Longer-lasting">Más duración</strong><span data-en="With properly leveled builder gel, the result stays flawless for weeks.">Con builder gel bien nivelado, el resultado luce impecable por semanas.</span></li>
+          <li><strong data-en="Stronger nails">Uñas más fuertes</strong><span data-en="The gel adds structure and protects the natural nail as it grows.">El gel da estructura y protege la uña natural mientras crece.</span></li>
+          <li><strong data-en="Grows out discreetly">Crecimiento más discreto</strong><span data-en="Because the work starts at the base, regrowth shows less between visits.">Al trabajar desde la base, el crecimiento se nota menos entre citas.</span></li>
+        </ul>
+      </div>
+      <div class="mr-ben mr-ben-pro">
+        <h3 data-en="For you as a professional">Para ti como profesional</h3>
+        <ul class="mr-ben-list">
+          <li><strong data-en="A premium service">Un servicio premium</strong><span data-en="It goes for $75–$110 in the Bay Area: more income per client.">Se cobra entre $75 y $110 en el Bay Area: más ingreso por cada clienta.</span></li>
+          <li><strong data-en="Clients who come back">Clientas que regresan</strong><span data-en="Regular maintenance every few weeks builds loyal clients.">El mantenimiento cada pocas semanas crea clientas fijas.</span></li>
+          <li><strong data-en="Work that shines online">Trabajo que luce en redes</strong><span data-en="Flawless photos attract new clients on Instagram and Facebook.">Fotos impecables atraen nuevas clientas por Instagram y Facebook.</span></li>
+          <li><strong data-en="High-level technique">Técnica de alto nivel</strong><span data-en="The precision you learn raises the quality of all your services.">La precisión que aprendes eleva la calidad de todos tus servicios.</span></li>
+          <li><strong data-en="Start whenever you want">Empiezas cuando quieras</strong><span data-en="Private or group class, professional kit included.">Clase personalizada o grupal, con kit profesional incluido.</span></li>
+        </ul>
+      </div>
+    </div>
+      </div>
+    </details>
+    <div class="bf-ctas bf-center reveal">
+      <a class="btn btn-gold" href="https://wa.me/19253908288?text=Hola%2C%20quiero%20reservar%20mi%20lugar%20en%20Manicura%20Rusa%20Completa" target="_blank" rel="noopener" data-en="Reserve your spot with $200">Aparta tu lugar con $200</a>
+    </div>
+  </div>
+</section>
+<!-- GALERÍA: graduadas y video de clase -->
+<section id="galeria" class="grads">
+  <div class="wrap">
+    <div class="head center reveal" style="margin-bottom:2.6rem;">
+      <span class="eyebrow">Nuestras graduadas</span>
+      <h2 class="display" data-en="They took the <em>first step</em>">Ellas ya dieron el <em>primer paso</em></h2>
+      <div class="rule"></div>
+      <p class="grads-intro">Alumnas reales de IL Beauty Academy con su certificado de participación. Grupos pequeños, práctica con modelos y acompañamiento después del curso.</p>
+    </div>
+    <div class="grads-grid" aria-label="Fotos de graduadas">
+      <figure class="grad grad-video">
+        <video muted loop playsinline preload="none" poster="/img/graduadas/en-clase.jpg" data-src="/img/graduadas/en-clase.mp4" aria-label="Video de una clase en IL Beauty Academy"></video>
+        <figcaption>En clase</figcaption>
+      </figure>
+      <figure class="grad"><img loading="lazy" src="/img/graduadas/graduada-1.jpg" alt="Graduada de IL Beauty Academy con su certificado" width="720" height="960"/></figure>
+      <figure class="grad"><img loading="lazy" src="/img/graduadas/graduada-2.jpg" alt="Graduada de IL Beauty Academy con su certificado" width="720" height="960"/></figure>
+      <figure class="grad"><img loading="lazy" src="/img/graduadas/grupo-manicura.jpg" alt="Grupo de graduadas celebrando con sus certificados" width="720" height="960"/></figure>
+      <figure class="grad"><img loading="lazy" src="/img/graduadas/graduada-3.jpg" alt="Graduada de IL Beauty Academy con su certificado" width="720" height="960"/></figure>
+      <figure class="grad"><img loading="lazy" src="/img/graduadas/grupo-pedicura.jpg" alt="Graduados del curso de pedicura con sus certificados" width="720" height="960"/></figure>
+      <figure class="grad"><img loading="lazy" src="/img/graduadas/graduada-4.jpg" alt="Alumna recibiendo su reconocimiento junto a la instructora" width="720" height="960"/></figure>
+    </div>
+    <p class="grads-hint" aria-hidden="true">Desliza para ver más →</p>
+  </div>
+</section>
+
+
+<!-- RESEÑAS -->
+<section id="resenas">
+  <div class="wrap">
+    <div class="head center reveal">
+      <span class="eyebrow">Lo que dicen nuestras clientas</span>
+      <h2 class="display"><em>Reseñas</em></h2>
+      <div class="rule"></div>
+    </div>
+    <div class="rating reveal">
+      <div class="num">5.0</div>
+      <div><div class="stars">★★★★★</div><div class="cnt">Reseñas verificadas · Booksy</div></div>
+    </div>
+    <div class="rev-grid">
+      <div class="rev reveal"><div class="s">★★★★★</div><p>"She's amazing! I love my nails, and the best thing is that they last 4–5 weeks."</p><div class="who">Mireivis</div><div class="svc">Manicura</div></div>
+      <div class="rev reveal"><div class="s">★★★★★</div><p>"Me encantó, trabaja súper bien, es muy detallista y su trabajo espectacular. ¡Lo amé!"</p><div class="who">Stephanie</div><div class="svc">Manicura Rusa</div></div>
+      <div class="rev reveal"><div class="s">★★★★★</div><p>"Lorena was very detail oriented, took her time and provided me with great services. You won't regret booking with her!"</p><div class="who">Heidi</div><div class="svc">Press On Gelex + Pedicura</div></div>
+      <div class="rev reveal"><div class="s">★★★★★</div><p>"Su servicio es muy profesional, súper recomendable. Me encantó todo."</p><div class="who">Estefany</div><div class="svc">Manicura y Pedicura Spa</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PREGUNTAS FRECUENTES -->
+<section id="faq" class="bf-faq">
+  <div class="faq-wrap">
+    <div class="head center reveal">
+      <span class="eyebrow">Antes de empezar</span>
+      <h2 class="display" data-en="Frequently asked <em>questions</em>">Preguntas <em>frecuentes</em></h2>
+      <div class="rule"></div>
+    </div>
+    <div class="reveal">
+      <details class="faq"><summary>¿Necesito experiencia previa? <span class="plus">+</span></summary><div class="ans">No. El curso es para principiantes y también para quienes ya hacen uñas y quieren perfeccionar su técnica.</div></details>
+      <details class="faq"><summary>¿Cuándo empieza el curso? <span class="plus">+</span></summary><div class="ans">Cuando tú quieras. Al inscribirte eliges tu día de clase.</div></details>
+      <details class="faq"><summary>¿Es personalizado o grupal? <span class="plus">+</span></summary><div class="ans">Puede ser de las dos formas, según lo que prefieras y las alumnas inscritas.</div></details>
+      <details class="faq"><summary>¿Cuánto duran las clases? <span class="plus">+</span></summary><div class="ans" data-en="3 classes, one per week, 5 hours each, plus 1 extra practice day at the academy with your own model.">3 clases, una por semana, de 5 horas cada una, más 1 día extra de práctica en la academia con tu propia modelo.</div></details>
+      <details class="faq"><summary>¿Qué incluye? <span class="plus">+</span></summary><div class="ans" data-en="20 hours of class and practice. Professional kit, study manual, practice materials, certificate of participation, coffee break and follow-up support. Bonus: professional nail photography, photo editing and your own professional website.">20 horas de clase y práctica. Kit profesional, manual de estudio, material de práctica, certificado de participación, coffee break y acompañamiento posterior. Bonus: fotografía profesional para uñas, edición de fotografías y tu página web profesional.</div></details>
+      <details class="faq"><summary data-en="Do I need to bring a model? &lt;span class=&quot;plus&quot;&gt;+&lt;/span&gt;">¿Tengo que llevar modelo? <span class="plus">+</span></summary><div class="ans" data-en="Only for the extra practice day.">Solo para el día extra de práctica.</div></details>
+      <details class="faq"><summary data-en="What is the difference with Pro? &lt;span class=&amp;quot;plus&amp;quot;&gt;+&lt;/span&gt;">¿Qué diferencia hay con la Pro? <span class="plus">+</span></summary><div class="ans" data-en="Complete includes everything in Russian Manicure Pro, plus Rubber Base, Polygel, salon structures and nail art. Schedule, kit, certificate and bonuses are the same in both courses.">La Completa incluye todo lo de Manicura Rusa Pro, más Rubber Base, Polygel, estructuras de salón y diseños. El horario, el kit, el certificado y los bonus son iguales en los dos cursos.</div></details>
+      <details class="faq"><summary data-en="How do I pay? &lt;span class=&quot;plus&quot;&gt;+&lt;/span&gt;">¿Cómo pago? <span class="plus">+</span></summary><div class="ans" data-en="Save your spot with $200 and pay the rest no later than your second class. We are flexible with how you pay.">Separas tu cupo con $200 y el resto lo pagas a más tardar en tu segunda clase. Somos flexibles con la forma de pago.</div></details>
+      <details class="faq"><summary>¿Cómo reservo mi lugar? <span class="plus">+</span></summary><div class="ans">Escríbenos por WhatsApp al <a href="https://wa.me/19253908288?text=Hola%2C%20quiero%20reservar%20mi%20lugar%20en%20Manicura%20Rusa%20Completa" target="_blank" rel="noopener">(925) 390-8288</a>.</div></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- Barra fija para reservar (solo celular) -->
+<div class="bf-sticky" role="region" aria-label="Reservar">
+  <span class="bf-sticky-txt" data-en="Russian Manicure Complete · $1,550">Manicura Rusa Completa · $1,550</span>
+  <a class="bf-sticky-btn" href="https://wa.me/19253908288?text=Hola%2C%20quiero%20reservar%20mi%20lugar%20en%20Manicura%20Rusa%20Completa" target="_blank" rel="noopener">Reservar por WhatsApp</a>
+</div>
+
+
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-in">
+    <div class="foot-logo">IL Beauty Academy</div>
+    <a class="foot-addr" href="https://maps.app.goo.gl/ZBDWEyUYmo5uovrX7" target="_blank" rel="noopener">5065 Deer Valley Rd, Suite 205 · Antioch, CA 94531</a>
+    <a class="foot-phone" href="sms:+19253908288" aria-label="Enviar texto al (925) 390-8288">Texto: (925) 390-8288</a>
+    <div class="foot-hours">Lun–Sáb 9:00 AM – 5:00 PM · Domingo cerrado</div>
+    <div class="foot-links">
+      <a href="https://www.instagram.com/ilbeautyacademy_/" target="_blank">Instagram</a>
+      <a href="https://www.tiktok.com/@nailslore19" target="_blank">TikTok</a>
+      <a href="https://wa.me/19253908288" target="_blank">WhatsApp</a>
+      <a href="https://booksy.com/en-us/1698446_il-beauty-academy_nail-salon_103886_antioch" target="_blank">Booksy</a>
+    </div>
+    <div class="foot-copy">© 2026 IL Beauty Academy · Todos los derechos reservados</div>
+  </div>
+</footer>
+
+<script>
+/* ---------- Scroll reveal ---------- */
+(function(){
+  var els=document.querySelectorAll('.reveal');
+  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){els.forEach(function(e){e.classList.add('in');});return;}
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in');});return;}
+  var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}});},{threshold:0.12});
+  els.forEach(function(e){io.observe(e);});
+})();
+/* Cerrar menú móvil al tocar un enlace */
+document.querySelectorAll('.nav-links a').forEach(function(a){a.addEventListener('click',function(){document.getElementById('navtog').checked=false;});});
+</script>
+<script>
+/* Video de la sección de graduadas: se carga y reproduce solo cuando está a la vista */
+(function(){var v=document.querySelector('.grad-video video');if(!v)return;
+  function start(){if(!v.src){v.src=v.getAttribute('data-src');}var p=v.play();if(p&&p.catch)p.catch(function(){});}
+  if(!('IntersectionObserver' in window)){start();return;}
+  new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)start();else if(v.src)v.pause();});},{threshold:.25}).observe(v);
+})();
+</script>
+<script>
+(function(){var v=document.querySelector('.mr-video-frame video');if(!v)return;
+  function load(){if(!v.src){v.src=v.getAttribute('data-src');}}
+  function start(){load();var p=v.play();if(p&&p.catch)p.catch(function(){});}
+  var b=document.querySelector('.mr-sound');
+  function sound(){load();v.muted=false;v.currentTime=0;var p=v.play();if(p&&p.catch)p.catch(function(){});if(b)b.hidden=true;}
+  if(b)b.addEventListener('click',sound);
+  v.addEventListener('volumechange',function(){if(b)b.hidden=!v.muted;});
+  if(!('IntersectionObserver' in window)){load();return;}
+  new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)start();else if(v.src)v.pause();});},{threshold:.35}).observe(v);
+})();
+</script>
+<script>
+(function(){var lb=document.getElementById('mr-lb');if(!lb)return;var im=lb.querySelector('img'),last=null;
+  function close(){lb.hidden=true;document.body.style.overflow='';if(last)last.focus();}
+  document.querySelectorAll('.mr-res-btn').forEach(function(b){b.addEventListener('click',function(){last=b;im.src=b.getAttribute('data-full');im.alt=b.querySelector('img').alt;lb.hidden=false;document.body.style.overflow='hidden';lb.querySelector('.mr-lb-close').focus();});});
+  lb.addEventListener('click',function(e){if(e.target!==im)close();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!lb.hidden)close();});
+})();
+</script>
+<script src="/lang.js?v=17"></script>
+<script src="/reviews-live.js?v=1"></script>
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest('a[href*="wa.me"], a[href*="whatsapp.com"], a[href^="sms:"]');
+  if (!a || typeof fbq !== 'function') return;
+  fbq('track', 'Contact', {
+    content_name: document.title,
+    method: a.href.indexOf('sms:') === 0 ? 'sms' : 'whatsapp'
+  });
+}, true);
+</script>
+</body>
+</html>
