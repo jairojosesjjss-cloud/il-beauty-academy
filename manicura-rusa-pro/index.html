@@ -308,6 +308,23 @@
   .bf-deposit{font-size:.95rem;line-height:1.6;color:var(--ink);background:#fff;border:1px dashed var(--gold);padding:.65rem .9rem;margin:-.4rem 0 1.4rem;max-width:520px;}
   .bf-deposit strong{font-weight:700;}
 
+
+  /* ===== «Lo que vas a aprender» desplegable ===== */
+  .mr-learn{margin:0 auto 2.4rem;}
+  .mr-learn-btn{list-style:none;display:flex;align-items:center;justify-content:center;gap:.7rem;width:min(100%,460px);margin:0 auto;cursor:pointer;
+    background:#fff;border:1.5px solid var(--gold);color:var(--gold-deep);border-radius:999px;padding:1rem 1.4rem;
+    font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;text-align:center;transition:background .2s,color .2s;box-shadow:0 8px 22px rgba(20,17,13,0.06);}
+  .mr-learn-btn::-webkit-details-marker{display:none;}
+  .mr-learn-btn:hover{background:var(--gold);color:var(--ink);}
+  .mr-learn-btn:focus-visible{outline:2px solid var(--gold-deep);outline-offset:3px;}
+  .mr-learn-ico{font-size:1rem;line-height:1;transition:transform .3s;}
+  .mr-learn-close{display:none;}
+  .mr-learn[open] .mr-learn-open{display:none;}
+  .mr-learn[open] .mr-learn-close{display:inline;}
+  .mr-learn[open] .mr-learn-ico{transform:rotate(180deg);}
+  .mr-learn-body{padding-top:2.2rem;animation:mrLearn .35s ease;}
+  @keyframes mrLearn{from{opacity:0;transform:translateY(-6px);}to{opacity:1;transform:none;}}
+  @media (prefers-reduced-motion:reduce){ .mr-learn-body{animation:none;} }
   /* ===== Recupera tu inversión ===== */
   .mr-roi{margin:0 0 1.6rem;padding:1.6rem 1.4rem 1.3rem;background:#fff;border:1px solid var(--gold-line);border-top:3px solid var(--gold);border-radius:14px;box-shadow:0 10px 30px rgba(20,17,13,0.06);max-width:620px;}
   .mr-roi-title{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:clamp(1.9rem,4.6vw,2.6rem);line-height:1.1;color:var(--ink);margin:0 0 .6rem;}
@@ -470,18 +487,25 @@ fbq('track','ViewContent',{content_name:'Manicura Rusa Pro',content_category:'Cu
       <div class="rule"></div>
       <p class="bf-intro">Perfecciona la técnica de Manicura Rusa más solicitada del momento, ideal tanto para quienes comienzan como para profesionales que buscan refinar su trabajo. Aprenderás preparación impecable de la uña, uso experto del torno, nivelación con gel y aplicación bajo cutícula con resultados de salón. Una formación práctica para elevar la calidad y la precisión de tu trabajo.</p>
     </div>
-    <div class="bf-flex bf-flex-center reveal">
+    <details class="mr-learn" id="temario">
+      <summary class="mr-learn-btn">
+        <span class="mr-learn-open" data-en="See the full syllabus and what is included">Ver el temario completo y lo que incluye</span>
+        <span class="mr-learn-close" data-en="Hide the syllabus">Ocultar el temario</span>
+        <span class="mr-learn-ico" aria-hidden="true">▾</span>
+      </summary>
+      <div class="mr-learn-body">
+    <div class="bf-flex bf-flex-center">
         <div class="bf-flex-items"><span>📅 Tú eliges cuándo empezar</span><span>👩‍🏫 Clase personalizada o grupal</span></div>
         <p>El curso comienza cuando tú te inscribas. Elige tu día de clase y lo ajustamos a tu horario, en clase personalizada o en grupo.</p>
       </div>
-    <div class="bf-hours reveal"><strong>⏱️ 20 horas de formación:</strong> 3 clases de 5 horas + 1 día extra de práctica con tu modelo</div>
-    <div class="bf-format-cards reveal">
+    <div class="bf-hours"><strong>⏱️ 20 horas de formación:</strong> 3 clases de 5 horas + 1 día extra de práctica con tu modelo</div>
+    <div class="bf-format-cards">
       <div class="bf-fc"><strong>3 clases</strong><span>Una por semana, 5 horas cada una</span></div>
       <div class="bf-fc"><strong>Día de práctica</strong><span>En la academia, con una modelo que tú traes</span></div>
       <div class="bf-fc"><strong>Kit profesional incluido (valor $125)</strong><span>+ certificado de participación</span></div>
       <div class="bf-fc"><strong>Inicio flexible</strong><span>Tú eliges cuándo empezar, en clase personalizada o grupal</span></div>
     </div>
-    <div class="bf-cols reveal">
+    <div class="bf-cols">
       <div class="bf-col">
         <h3>Temario</h3>
         <h4 class="bf-day">📅 Día 1</h4>
@@ -528,6 +552,8 @@ fbq('track','ViewContent',{content_name:'Manicura Rusa Pro',content_category:'Cu
         </ul>
       </div>
     </div>
+      </div>
+    </details>
     <div class="bf-bottom reveal">
       <div class="bf-ctas bf-center">
         <a class="btn btn-gold" href="https://wa.me/19253908288?text=Hola%2C%20quiero%20reservar%20mi%20lugar%20en%20Manicura%20Rusa%20Pro" target="_blank" rel="noopener">Reservar por WhatsApp</a>
