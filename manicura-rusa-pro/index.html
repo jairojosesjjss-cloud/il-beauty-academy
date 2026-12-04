@@ -353,6 +353,14 @@
   .mr-video-grid{display:grid;grid-template-columns:minmax(0,380px) 1fr;gap:3.5rem;align-items:center;}
   .mr-video-frame{margin:0;position:relative;border-radius:16px;overflow:hidden;box-shadow:0 18px 44px rgba(20,17,13,0.16);border:1px solid var(--gold-line);background:#000;aspect-ratio:9/16;}
   .mr-video-frame video{display:block;width:100%;height:100%;object-fit:cover;}
+  .mr-sound{position:absolute;left:50%;top:1rem;transform:translateX(-50%);z-index:2;display:inline-flex;align-items:center;gap:.4rem;white-space:nowrap;
+    background:rgba(20,17,13,.78);color:#fff;border:1px solid var(--gold);border-radius:999px;padding:.7rem 1.1rem;min-height:44px;
+    font-family:'Montserrat',sans-serif;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;font-weight:600;cursor:pointer;
+    backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);box-shadow:0 8px 22px rgba(0,0,0,.35);animation:mrPulse 2.4s ease-in-out infinite;}
+  .mr-sound:hover{background:var(--gold);color:var(--ink);}
+  .mr-sound[hidden]{display:none;}
+  @keyframes mrPulse{0%,100%{box-shadow:0 8px 22px rgba(0,0,0,.35),0 0 0 0 rgba(201,168,76,.5);}50%{box-shadow:0 8px 22px rgba(0,0,0,.35),0 0 0 8px rgba(201,168,76,0);}}
+  @media (prefers-reduced-motion:reduce){ .mr-sound{animation:none;} }
   .mr-video-text h2{font-size:clamp(2rem,4.2vw,3.2rem);margin:.8rem 0 0;}
   .mr-video-text .rule{margin:1.3rem 0 1.4rem;}
   .mr-video-text p{font-size:.95rem;color:var(--ink-soft);line-height:1.85;margin:0 0 1.2rem;max-width:46ch;}
@@ -567,7 +575,8 @@ fbq('track','ViewContent',{content_name:'Manicura Rusa Pro',content_category:'Cu
 <section id="video" class="mr-video">
   <div class="wrap mr-video-grid">
     <figure class="mr-video-frame reveal">
-      <video controls muted autoplay loop playsinline preload="none" poster="/img/manicura-rusa-proceso.jpg" data-src="/media/manicura-rusa-proceso.mp4" aria-label="Video del proceso de manicura rusa en IL Beauty Academy"></video>
+      <video controls muted loop playsinline preload="none" poster="/img/manicura-rusa-proceso.jpg?v=2" data-src="/media/manicura-rusa-proceso.mp4?v=2" aria-label="Video del proceso de manicura rusa en IL Beauty Academy"></video>
+      <button type="button" class="mr-sound" data-en="🔊 Listen with sound">🔊 Escuchar con sonido</button>
     </figure>
     <div class="mr-video-text reveal">
       <span class="eyebrow" data-en="See the technique">Mira la técnica</span>
@@ -781,6 +790,10 @@ document.querySelectorAll('.nav-links a').forEach(function(a){a.addEventListener
 (function(){var v=document.querySelector('.mr-video-frame video');if(!v)return;
   function load(){if(!v.src){v.src=v.getAttribute('data-src');}}
   function start(){load();var p=v.play();if(p&&p.catch)p.catch(function(){});}
+  var b=document.querySelector('.mr-sound');
+  function sound(){load();v.muted=false;v.currentTime=0;var p=v.play();if(p&&p.catch)p.catch(function(){});if(b)b.hidden=true;}
+  if(b)b.addEventListener('click',sound);
+  v.addEventListener('volumechange',function(){if(b)b.hidden=!v.muted;});
   if(!('IntersectionObserver' in window)){load();return;}
   new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)start();else if(v.src)v.pause();});},{threshold:.35}).observe(v);
 })();
