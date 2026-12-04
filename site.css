@@ -188,7 +188,7 @@ a.perk:hover .perk-ic{background:var(--gold);color:#fff;}
 .foot-legal{max-width:560px;font-size:.75rem;line-height:1.6;color:var(--gray);}
 .legal-note{text-align:left;}
 
-/* ===== Oferta Black Friday (páginas de curso) ===== */
+/* ===== Páginas de curso (bloque de precio y oferta) ===== */
 body.bf-over .bf-on{display:none !important;}
 body:not(.bf-over) .bf-off{display:none !important;}
 .bf-hero{background:var(--paper-2);padding:8.5rem 2rem 4.5rem;border-bottom:1px solid var(--line);}
