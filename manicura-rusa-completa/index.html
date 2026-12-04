@@ -311,9 +311,13 @@
 
 
   /* ===== Portada en computadora: foto arriba y fija mientras se lee la columna derecha ===== */
+  /* Dos fotos: la segunda llena el espacio hasta los botones */
+  .bf-photo-2{display:none;}
   @media (min-width:861px){
-    .bf-hero .bf-grid{align-items:start;}
-    .bf-hero .bf-photo{position:sticky;top:110px;}
+    .bf-hero .bf-grid{align-items:stretch;}
+    .bf-hero .bf-photo{display:flex;flex-direction:column;gap:1.1rem;}
+    .bf-hero .bf-photo img{flex:none;}
+    .bf-hero .bf-photo .bf-photo-2{display:block;flex:1 1 0;min-height:260px;height:auto;aspect-ratio:auto;object-fit:cover;object-position:center 45%;}
   }
   /* ===== Pro o Completa ===== */
   .mr-cmp{background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
@@ -499,6 +503,7 @@ fbq('track','ViewContent',{content_name:'Manicura Rusa Completa',content_categor
   <div class="wrap bf-grid">
     <div class="bf-photo">
       <img src="/img/curso-manicura-completa.jpg" alt="Manicura Rusa Completa en IL Beauty Academy" width="768" height="1024" fetchpriority="high"/>
+      <img class="bf-photo-2" src="/img/manicura-rusa.jpg?v=2" alt="Diseño de manicura rusa en blanco y dorado" width="600" height="800" loading="lazy"/>
     </div>
     <div class="bf-info">
       <span class="eyebrow" data-en="In-person course · Antioch, California">Curso presencial · Antioch, California</span>
