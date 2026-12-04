@@ -347,6 +347,26 @@
     .mr-video-text .rule{margin:1.3rem auto 1.4rem;}
     .mr-video-text p{margin-left:auto;margin-right:auto;}
   }
+
+  /* ===== Resultados (galería de trabajos) ===== */
+  .mr-results{background:var(--paper);}
+  .mr-res-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem;}
+  .mr-res{margin:0;}
+  .mr-res-btn{display:block;width:100%;padding:0;border:1px solid var(--gold-line);border-radius:14px;overflow:hidden;background:#000;cursor:zoom-in;box-shadow:0 12px 30px rgba(20,17,13,0.12);transition:transform .3s,box-shadow .3s;}
+  .mr-res-btn:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(20,17,13,0.18);}
+  .mr-res-btn img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;}
+  .mr-res-hint{display:none;text-align:center;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-deep);margin:1rem 0 0;}
+  @media (max-width:1000px){ .mr-res-grid{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:640px){
+    .mr-res-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:.8rem;margin:0 -1.25rem;padding:0 1.25rem .4rem;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
+    .mr-res-grid::-webkit-scrollbar{display:none;}
+    .mr-res{flex:0 0 84%;scroll-snap-align:center;}
+    .mr-res-hint{display:block;}
+  }
+  .mr-lb{position:fixed;inset:0;z-index:300;background:rgba(10,8,6,.92);display:flex;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));}
+  .mr-lb[hidden]{display:none;}
+  .mr-lb img{max-width:min(100%,720px);max-height:100%;width:auto;height:auto;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.5);}
+  .mr-lb-close{position:absolute;top:max(12px,env(safe-area-inset-top));right:14px;width:46px;height:46px;border-radius:50%;border:1px solid rgba(201,168,76,.6);background:rgba(0,0,0,.5);color:#fff;font-size:1.8rem;line-height:1;cursor:pointer;}
   /* ===== Beneficios ===== */
   .mr-ben-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem;margin-bottom:2.4rem;}
   .mr-ben{background:#fff;border:1px solid var(--line);border-top:2px solid var(--gold);border-radius:12px;padding:1.8rem 1.7rem;}
@@ -535,6 +555,45 @@ fbq('track','ViewContent',{content_name:'Manicura Rusa Pro',content_category:'Cu
   </div>
 </section>
 
+<!-- RESULTADOS: trabajos reales de manicura rusa -->
+<section id="resultados" class="mr-results">
+  <div class="wrap">
+    <div class="head center reveal">
+      <span class="eyebrow" data-en="Real results">Resultados reales</span>
+      <h2 class="display" data-en="Nails that &lt;em&gt;speak for you&lt;/em&gt;">Uñas que <em>hablan de ti</em></h2>
+      <div class="rule"></div>
+      <p class="bf-intro" data-en="This is what a well-done Russian manicure looks like: clean cuticles, color from the base and a flawless finish. It is the level of work you will learn to deliver.">Así se ve una manicura rusa bien hecha: cutículas limpias, color desde la base y un acabado impecable. Es el nivel de trabajo que vas a aprender a entregar.</p>
+    </div>
+    <div class="mr-res-grid reveal">
+      <figure class="mr-res">
+        <button type="button" class="mr-res-btn" data-full="/img/manicura-rusa/resultado-1.jpg" aria-label="Manicura rusa en tono verde con cutículas impecables y acabado perfecto" data-en-label="Russian manicure in green with flawless cuticles and a perfect finish">
+          <img loading="lazy" src="/img/manicura-rusa/resultado-1.jpg" alt="Manicura rusa en tono verde con cutículas impecables y acabado perfecto" width="900" height="1125"/>
+        </button>
+      </figure>
+      <figure class="mr-res">
+        <button type="button" class="mr-res-btn" data-full="/img/manicura-rusa/resultado-2.jpg" aria-label="Manicura rusa con diseños creativos en amarillo y rosa, nivelación perfecta" data-en-label="Russian manicure with creative yellow and pink designs and perfect leveling">
+          <img loading="lazy" src="/img/manicura-rusa/resultado-2.jpg" alt="Manicura rusa con diseños creativos en amarillo y rosa, nivelación perfecta" width="900" height="1125"/>
+        </button>
+      </figure>
+      <figure class="mr-res">
+        <button type="button" class="mr-res-btn" data-full="/img/manicura-rusa/resultado-3.jpg" aria-label="Manicura rusa en rojo con brillo duradero y uñas más fuertes" data-en-label="Russian manicure in red with long-lasting shine and stronger nails">
+          <img loading="lazy" src="/img/manicura-rusa/resultado-3.jpg" alt="Manicura rusa en rojo con brillo duradero y uñas más fuertes" width="900" height="1125"/>
+        </button>
+      </figure>
+      <figure class="mr-res">
+        <button type="button" class="mr-res-btn" data-full="/img/manicura-rusa/resultado-4.jpg" aria-label="Manicura rusa en blanco suave, delicada y elegante" data-en-label="Soft white Russian manicure, delicate and elegant">
+          <img loading="lazy" src="/img/manicura-rusa/resultado-4.jpg" alt="Manicura rusa en blanco suave, delicada y elegante" width="900" height="1125"/>
+        </button>
+      </figure>
+    </div>
+    <p class="mr-res-hint" aria-hidden="true" data-en="Swipe to see more · tap to enlarge →">Desliza para ver más · toca para ampliar →</p>
+  </div>
+</section>
+<div class="mr-lb" id="mr-lb" hidden role="dialog" aria-modal="true" aria-label="Imagen ampliada">
+  <button type="button" class="mr-lb-close" aria-label="Cerrar">×</button>
+  <img alt=""/>
+</div>
+
 <!-- BENEFICIOS DE LA MANICURA RUSA -->
 <section id="beneficios" class="mr-benefits">
   <div class="wrap">
@@ -692,6 +751,14 @@ document.querySelectorAll('.nav-links a').forEach(function(a){a.addEventListener
   v.addEventListener('click',function(){if(v.muted){v.muted=false;load();var p=v.play();if(p&&p.catch)p.catch(function(){});}});
   if(!('IntersectionObserver' in window)){load();return;}
   new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)start();else if(v.src)v.pause();});},{threshold:.35}).observe(v);
+})();
+</script>
+<script>
+(function(){var lb=document.getElementById('mr-lb');if(!lb)return;var im=lb.querySelector('img'),last=null;
+  function close(){lb.hidden=true;document.body.style.overflow='';if(last)last.focus();}
+  document.querySelectorAll('.mr-res-btn').forEach(function(b){b.addEventListener('click',function(){last=b;im.src=b.getAttribute('data-full');im.alt=b.querySelector('img').alt;lb.hidden=false;document.body.style.overflow='hidden';lb.querySelector('.mr-lb-close').focus();});});
+  lb.addEventListener('click',function(e){if(e.target!==im)close();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!lb.hidden)close();});
 })();
 </script>
 <script src="/lang.js?v=17"></script>
