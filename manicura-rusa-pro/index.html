@@ -307,6 +307,106 @@
   }
   .bf-deposit{font-size:.95rem;line-height:1.6;color:var(--ink);background:#fff;border:1px dashed var(--gold);padding:.65rem .9rem;margin:-.4rem 0 1.4rem;max-width:520px;}
   .bf-deposit strong{font-weight:700;}
+
+
+  /* ===== «Lo que vas a aprender» desplegable ===== */
+  .mr-learn{margin:0 auto 2.4rem;}
+  .mr-learn-btn{list-style:none;display:flex;align-items:center;justify-content:center;gap:.7rem;width:min(100%,460px);margin:0 auto;cursor:pointer;
+    background:#fff;border:1.5px solid var(--gold);color:var(--gold-deep);border-radius:999px;padding:1rem 1.4rem;
+    font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;text-align:center;transition:background .2s,color .2s;box-shadow:0 8px 22px rgba(20,17,13,0.06);}
+  .mr-learn-btn::-webkit-details-marker{display:none;}
+  .mr-learn-btn:hover{background:var(--gold);color:var(--ink);}
+  .mr-learn-btn:focus-visible{outline:2px solid var(--gold-deep);outline-offset:3px;}
+  .mr-learn-ico{font-size:1rem;line-height:1;transition:transform .3s;}
+  .mr-learn-close{display:none;}
+  .mr-learn[open] .mr-learn-open{display:none;}
+  .mr-learn[open] .mr-learn-close{display:inline;}
+  .mr-learn[open] .mr-learn-ico{transform:rotate(180deg);}
+  .mr-learn-body{padding-top:2.2rem;animation:mrLearn .35s ease;}
+  @keyframes mrLearn{from{opacity:0;transform:translateY(-6px);}to{opacity:1;transform:none;}}
+  @media (prefers-reduced-motion:reduce){ .mr-learn-body{animation:none;} }
+  /* ===== Recupera tu inversión ===== */
+  .mr-roi{margin:0 0 1.6rem;padding:1.6rem 1.4rem 1.3rem;background:#fff;border:1px solid var(--gold-line);border-top:3px solid var(--gold);border-radius:14px;box-shadow:0 10px 30px rgba(20,17,13,0.06);max-width:620px;}
+  .mr-roi-title{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:clamp(1.9rem,4.6vw,2.6rem);line-height:1.1;color:var(--ink);margin:0 0 .6rem;}
+  .mr-roi-title em{font-style:italic;font-weight:600;color:var(--gold-deep);background:linear-gradient(transparent 62%,rgba(201,168,76,.32) 62%);padding:0 .12em;white-space:nowrap;}
+  .mr-roi-sub{font-size:.95rem;color:var(--ink-soft);line-height:1.6;margin:0 0 1.1rem;}
+  .mr-roi-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;margin-bottom:1.1rem;}
+  .mr-roi-card{background:var(--paper-2);border:1px solid var(--line);border-top:2px solid var(--gold);border-radius:10px;padding:1rem .9rem;display:flex;flex-direction:column;gap:.35rem;}
+  .mr-roi-card strong{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.65rem;font-weight:600;line-height:1.05;color:var(--ink);}
+  .mr-roi-card span{font-size:.8rem;line-height:1.5;color:var(--ink-soft);}
+  .mr-roi-key{background:var(--ink);border-color:var(--ink);border-top-color:var(--gold);}
+  .mr-roi-key strong{color:var(--gold);font-size:1.85rem;}
+  .mr-roi-key span{color:rgba(255,255,255,.86);}
+  .mr-roi-close{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:1.2rem;line-height:1.45;color:var(--ink);margin:0 0 1.1rem;}
+  .mr-roi-btn{display:block;text-align:center;}
+  .mr-roi-note{font-size:.7rem;line-height:1.55;color:#8a8478;margin:.9rem 0 0;}
+  @media (max-width:640px){
+    .mr-roi{padding:1.3rem 1rem 1.1rem;}
+    .mr-roi-cards{grid-template-columns:1fr;}
+    .mr-roi-card{padding:.95rem 1rem;}
+    .mr-roi-card strong{font-size:1.9rem;}
+    .mr-roi-key strong{font-size:2.3rem;}
+    .mr-roi-card span{font-size:.86rem;}
+  }
+  /* ===== Video de la técnica ===== */
+  .mr-video{background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .mr-video-grid{display:grid;grid-template-columns:minmax(0,380px) 1fr;gap:3.5rem;align-items:center;}
+  .mr-video-frame{margin:0;position:relative;border-radius:16px;overflow:hidden;box-shadow:0 18px 44px rgba(20,17,13,0.16);border:1px solid var(--gold-line);background:#000;aspect-ratio:9/16;}
+  .mr-video-frame video{display:block;width:100%;height:100%;object-fit:cover;}
+  .mr-sound{position:absolute;left:50%;top:1rem;transform:translateX(-50%);z-index:2;display:inline-flex;align-items:center;gap:.4rem;white-space:nowrap;
+    background:rgba(20,17,13,.78);color:#fff;border:1px solid var(--gold);border-radius:999px;padding:.7rem 1.1rem;min-height:44px;
+    font-family:'Montserrat',sans-serif;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;font-weight:600;cursor:pointer;
+    backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);box-shadow:0 8px 22px rgba(0,0,0,.35);animation:mrPulse 2.4s ease-in-out infinite;}
+  .mr-sound:hover{background:var(--gold);color:var(--ink);}
+  .mr-sound[hidden]{display:none;}
+  @keyframes mrPulse{0%,100%{box-shadow:0 8px 22px rgba(0,0,0,.35),0 0 0 0 rgba(201,168,76,.5);}50%{box-shadow:0 8px 22px rgba(0,0,0,.35),0 0 0 8px rgba(201,168,76,0);}}
+  @media (prefers-reduced-motion:reduce){ .mr-sound{animation:none;} }
+  .mr-video-text h2{font-size:clamp(2rem,4.2vw,3.2rem);margin:.8rem 0 0;}
+  .mr-video-text .rule{margin:1.3rem 0 1.4rem;}
+  .mr-video-text p{font-size:.95rem;color:var(--ink-soft);line-height:1.85;margin:0 0 1.2rem;max-width:46ch;}
+  @media (max-width:860px){
+    .mr-video-grid{grid-template-columns:1fr;gap:2rem;}
+    .mr-video-frame{max-width:340px;margin:0 auto;width:100%;}
+    .mr-video-text{text-align:center;}
+    .mr-video-text .rule{margin:1.3rem auto 1.4rem;}
+    .mr-video-text p{margin-left:auto;margin-right:auto;}
+  }
+
+  /* ===== Resultados (galería de trabajos) ===== */
+  .mr-results{background:var(--paper);}
+  .mr-res-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem;}
+  .mr-res{margin:0;}
+  .mr-res-btn{display:block;width:100%;padding:0;border:1px solid var(--gold-line);border-radius:14px;overflow:hidden;background:#000;cursor:zoom-in;box-shadow:0 12px 30px rgba(20,17,13,0.12);transition:transform .3s,box-shadow .3s;}
+  .mr-res-btn:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(20,17,13,0.18);}
+  .mr-res-btn img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;}
+  .mr-res-hint{display:none;text-align:center;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-deep);margin:1rem 0 0;}
+  @media (max-width:1000px){ .mr-res-grid{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:640px){
+    .mr-res-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:.8rem;margin:0 -1.25rem;padding:0 1.25rem .4rem;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
+    .mr-res-grid::-webkit-scrollbar{display:none;}
+    .mr-res{flex:0 0 84%;scroll-snap-align:center;}
+    .mr-res-hint{display:block;}
+  }
+  .mr-lb{position:fixed;inset:0;z-index:300;background:rgba(10,8,6,.92);display:flex;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));}
+  .mr-lb[hidden]{display:none;}
+  .mr-lb img{max-width:min(100%,720px);max-height:100%;width:auto;height:auto;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.5);}
+  .mr-lb-close{position:absolute;top:max(12px,env(safe-area-inset-top));right:14px;width:46px;height:46px;border-radius:50%;border:1px solid rgba(201,168,76,.6);background:rgba(0,0,0,.5);color:#fff;font-size:1.8rem;line-height:1;cursor:pointer;}
+  /* ===== Beneficios ===== */
+  .mr-ben-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem;margin-bottom:2.4rem;}
+  .mr-ben{background:#fff;border:1px solid var(--line);border-top:2px solid var(--gold);border-radius:12px;padding:1.8rem 1.7rem;}
+  .mr-ben-pro{background:var(--ink);border-color:var(--ink);border-top-color:var(--gold);}
+  .mr-ben h3{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.7rem;font-weight:600;color:var(--ink);margin:0 0 1rem;}
+  .mr-ben-pro h3{color:var(--gold);}
+  .mr-ben-list{list-style:none;margin:0;padding:0;}
+  .mr-ben-list li{position:relative;padding:.7rem 0 .7rem 1.5rem;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:.15rem;}
+  .mr-ben-list li:last-child{border-bottom:0;}
+  .mr-ben-list li::before{content:"";position:absolute;left:0;top:1.15rem;width:7px;height:7px;background:var(--gold);transform:rotate(45deg);}
+  .mr-ben-list strong{font-size:.95rem;font-weight:600;color:var(--ink);}
+  .mr-ben-list span{font-size:.86rem;line-height:1.6;color:var(--ink-soft);}
+  .mr-ben-pro .mr-ben-list li{border-bottom-color:rgba(255,255,255,.12);}
+  .mr-ben-pro .mr-ben-list strong{color:#fff;}
+  .mr-ben-pro .mr-ben-list span{color:rgba(255,255,255,.78);}
+  @media (max-width:860px){ .mr-ben-grid{grid-template-columns:1fr;} .mr-ben{padding:1.4rem 1.2rem;} }
   @media (max-width:768px){ .bf-sticky .bf-sticky-txt{white-space:normal;min-width:0;font-size:.88rem;line-height:1.3;} .bf-sticky .bf-sticky-btn{flex:none;} }
 </style>
 <link rel="stylesheet" href="/typography.css?v=2"/>
@@ -359,6 +459,20 @@ fbq('track','ViewContent',{content_name:'Manicura Rusa Pro',content_category:'Cu
       <p class="bf-format">3 clases · 1 día por semana · 5 horas por día<br/><strong>+ 1 día extra de práctica en la academia con tu modelo</strong></p>
       <div class="bf-price"><span class="bf-new">$1,100</span></div>
       <p class="bf-deposit" data-en="💳 Save your spot with &lt;strong&gt;$200&lt;/strong&gt;. Pay the rest no later than your second class.">💳 Separa tu cupo con <strong>$200</strong>. El resto lo pagas a más tardar en tu segunda clase.</p>
+
+      <!-- RECUPERA TU INVERSIÓN -->
+      <div class="mr-roi" id="inversion">
+        <h2 class="mr-roi-title" data-en="Earn back your investment with &lt;em&gt;10 to 15 clients&lt;/em&gt;">Recupera tu inversión con <em>10 a 15 clientas</em></h2>
+        <p class="mr-roi-sub" data-en="A Russian manicure goes for $75–$110 in the Bay Area. Do the math:">Una manicura rusa se cobra entre $75 y $110 en el Bay Area. Haz la cuenta:</p>
+        <div class="mr-roi-cards">
+          <div class="mr-roi-card"><strong>$1,100</strong><span data-en="Your course investment (professional kit included)">Inversión en tu curso (kit profesional incluido)</span></div>
+          <div class="mr-roi-card"><strong>$75 – $110</strong><span data-en="What you charge per Russian manicure">Lo que cobras por cada manicura rusa</span></div>
+          <div class="mr-roi-card mr-roi-key"><strong data-en="10 – 15 clients">10 – 15 clientas</strong><span data-en="And you&#x27;ve earned back what you paid. From there, it&#x27;s all profit.">Y ya recuperaste lo que pagaste. Desde ahí, todo es ganancia.</span></div>
+        </div>
+        <p class="mr-roi-close" data-en="With 3 or 4 clients a week, you earn back your investment in about a month.">Con 3 o 4 clientas por semana, recuperas tu inversión en aproximadamente un mes.</p>
+        <a class="btn btn-gold mr-roi-btn" href="https://wa.me/19253908288?text=Hola%2C%20quiero%20reservar%20mi%20lugar%20en%20Manicura%20Rusa%20Pro" target="_blank" rel="noopener" data-en="Reserve your spot with $200">Aparta tu lugar con $200</a>
+        <p class="mr-roi-note" data-en="*Approximate estimate based on average Bay Area prices. Results depend on your practice and number of clients. The course certificate does not replace a California State Board license.">*Cálculo aproximado según precios promedio del Bay Area. Los resultados dependen de tu práctica y del número de clientas. El certificado del curso no reemplaza la licencia del State Board de California.</p>
+      </div>
       <div class="bf-flex">
         <div class="bf-flex-items"><span>📅 Tú eliges cuándo empezar</span><span>👩‍🏫 Clase personalizada o grupal</span></div>
         <p>El curso comienza cuando tú te inscribas. Elige tu día de clase y lo ajustamos a tu horario, en clase personalizada o en grupo.</p>
@@ -380,18 +494,25 @@ fbq('track','ViewContent',{content_name:'Manicura Rusa Pro',content_category:'Cu
       <div class="rule"></div>
       <p class="bf-intro">Perfecciona la técnica de Manicura Rusa más solicitada del momento, ideal tanto para quienes comienzan como para profesionales que buscan refinar su trabajo. Aprenderás preparación impecable de la uña, uso experto del torno, nivelación con gel y aplicación bajo cutícula con resultados de salón. Una formación práctica para elevar la calidad y la precisión de tu trabajo.</p>
     </div>
-    <div class="bf-flex bf-flex-center reveal">
+    <details class="mr-learn" id="temario">
+      <summary class="mr-learn-btn">
+        <span class="mr-learn-open" data-en="See the full syllabus and what is included">Ver el temario completo y lo que incluye</span>
+        <span class="mr-learn-close" data-en="Hide the syllabus">Ocultar el temario</span>
+        <span class="mr-learn-ico" aria-hidden="true">▾</span>
+      </summary>
+      <div class="mr-learn-body">
+    <div class="bf-flex bf-flex-center">
         <div class="bf-flex-items"><span>📅 Tú eliges cuándo empezar</span><span>👩‍🏫 Clase personalizada o grupal</span></div>
         <p>El curso comienza cuando tú te inscribas. Elige tu día de clase y lo ajustamos a tu horario, en clase personalizada o en grupo.</p>
       </div>
-    <div class="bf-hours reveal"><strong>⏱️ 20 horas de formación:</strong> 3 clases de 5 horas + 1 día extra de práctica con tu modelo</div>
-    <div class="bf-format-cards reveal">
+    <div class="bf-hours"><strong>⏱️ 20 horas de formación:</strong> 3 clases de 5 horas + 1 día extra de práctica con tu modelo</div>
+    <div class="bf-format-cards">
       <div class="bf-fc"><strong>3 clases</strong><span>Una por semana, 5 horas cada una</span></div>
       <div class="bf-fc"><strong>Día de práctica</strong><span>En la academia, con una modelo que tú traes</span></div>
       <div class="bf-fc"><strong>Kit profesional incluido (valor $125)</strong><span>+ certificado de participación</span></div>
       <div class="bf-fc"><strong>Inicio flexible</strong><span>Tú eliges cuándo empezar, en clase personalizada o grupal</span></div>
     </div>
-    <div class="bf-cols reveal">
+    <div class="bf-cols">
       <div class="bf-col">
         <h3>Temario</h3>
         <h4 class="bf-day">📅 Día 1</h4>
@@ -438,12 +559,116 @@ fbq('track','ViewContent',{content_name:'Manicura Rusa Pro',content_category:'Cu
         </ul>
       </div>
     </div>
+      </div>
+    </details>
     <div class="bf-bottom reveal">
       <div class="bf-ctas bf-center">
         <a class="btn btn-gold" href="https://wa.me/19253908288?text=Hola%2C%20quiero%20reservar%20mi%20lugar%20en%20Manicura%20Rusa%20Pro" target="_blank" rel="noopener">Reservar por WhatsApp</a>
         <a class="btn btn-ghost" href="sms:+19253908288">Enviar texto · (925) 390-8288</a>
       </div>
       <a class="bf-all" href="/cursos/">Ver todos los cursos →</a>
+    </div>
+  </div>
+</section>
+
+<!-- LA TÉCNICA EN ACCIÓN: video del proceso -->
+<section id="video" class="mr-video">
+  <div class="wrap mr-video-grid">
+    <figure class="mr-video-frame reveal">
+      <video controls muted loop playsinline preload="none" poster="/img/manicura-rusa-proceso.jpg?v=2" data-src="/media/manicura-rusa-proceso.mp4?v=2" aria-label="Video del proceso de manicura rusa en IL Beauty Academy"></video>
+      <button type="button" class="mr-sound" data-en="🔊 Listen with sound">🔊 Escuchar con sonido</button>
+    </figure>
+    <div class="mr-video-text reveal">
+      <span class="eyebrow" data-en="See the technique">Mira la técnica</span>
+      <h2 class="display" data-en="Russian manicure, &lt;em&gt;step by step&lt;/em&gt;">La manicura rusa, <em>paso a paso</em></h2>
+      <div class="rule"></div>
+      <p data-en="Prep with the e-file, a clean cuticle, color applied under the cuticle and a leveled builder gel finish. This is exactly what you will practice in class, with your instructor by your side.">Preparación con torno, cutícula limpia, color aplicado bajo la cutícula y un acabado nivelado con builder gel. Esto es exactamente lo que vas a practicar en clase, con tu instructora a tu lado.</p>
+      <a class="btn btn-gold" href="https://wa.me/19253908288?text=Hola%2C%20quiero%20reservar%20mi%20lugar%20en%20Manicura%20Rusa%20Pro" target="_blank" rel="noopener" data-en="I want to learn it">Quiero aprenderla</a>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTADOS: trabajos reales de manicura rusa -->
+<section id="resultados" class="mr-results">
+  <div class="wrap">
+    <div class="head center reveal">
+      <span class="eyebrow" data-en="Real results">Resultados reales</span>
+      <h2 class="display" data-en="Nails that &lt;em&gt;speak for you&lt;/em&gt;">Uñas que <em>hablan de ti</em></h2>
+      <div class="rule"></div>
+      <p class="bf-intro" data-en="This is what a well-done Russian manicure looks like: clean cuticles, color from the base and a flawless finish. It is the level of work you will learn to deliver.">Así se ve una manicura rusa bien hecha: cutículas limpias, color desde la base y un acabado impecable. Es el nivel de trabajo que vas a aprender a entregar.</p>
+    </div>
+    <div class="mr-res-grid reveal">
+      <figure class="mr-res">
+        <button type="button" class="mr-res-btn" data-full="/img/manicura-rusa/resultado-1.jpg" aria-label="Manicura rusa en tono verde con cutículas impecables y acabado perfecto" data-en-label="Russian manicure in green with flawless cuticles and a perfect finish">
+          <img loading="lazy" src="/img/manicura-rusa/resultado-1.jpg" alt="Manicura rusa en tono verde con cutículas impecables y acabado perfecto" width="900" height="1125"/>
+        </button>
+      </figure>
+      <figure class="mr-res">
+        <button type="button" class="mr-res-btn" data-full="/img/manicura-rusa/resultado-2.jpg" aria-label="Manicura rusa con diseños creativos en amarillo y rosa, nivelación perfecta" data-en-label="Russian manicure with creative yellow and pink designs and perfect leveling">
+          <img loading="lazy" src="/img/manicura-rusa/resultado-2.jpg" alt="Manicura rusa con diseños creativos en amarillo y rosa, nivelación perfecta" width="900" height="1125"/>
+        </button>
+      </figure>
+      <figure class="mr-res">
+        <button type="button" class="mr-res-btn" data-full="/img/manicura-rusa/resultado-3.jpg" aria-label="Manicura rusa en rojo con brillo duradero y uñas más fuertes" data-en-label="Russian manicure in red with long-lasting shine and stronger nails">
+          <img loading="lazy" src="/img/manicura-rusa/resultado-3.jpg" alt="Manicura rusa en rojo con brillo duradero y uñas más fuertes" width="900" height="1125"/>
+        </button>
+      </figure>
+      <figure class="mr-res">
+        <button type="button" class="mr-res-btn" data-full="/img/manicura-rusa/resultado-4.jpg" aria-label="Manicura rusa en blanco suave, delicada y elegante" data-en-label="Soft white Russian manicure, delicate and elegant">
+          <img loading="lazy" src="/img/manicura-rusa/resultado-4.jpg" alt="Manicura rusa en blanco suave, delicada y elegante" width="900" height="1125"/>
+        </button>
+      </figure>
+    </div>
+    <p class="mr-res-hint" aria-hidden="true" data-en="Swipe to see more · tap to enlarge →">Desliza para ver más · toca para ampliar →</p>
+  </div>
+</section>
+<div class="mr-lb" id="mr-lb" hidden role="dialog" aria-modal="true" aria-label="Imagen ampliada">
+  <button type="button" class="mr-lb-close" aria-label="Cerrar">×</button>
+  <img alt=""/>
+</div>
+
+<!-- BENEFICIOS DE LA MANICURA RUSA -->
+<section id="beneficios" class="mr-benefits">
+  <div class="wrap">
+    <div class="head center reveal">
+      <span class="eyebrow" data-en="Why learn it">Por qué aprenderla</span>
+      <h2 class="display" data-en="Why &lt;em&gt;Russian manicure&lt;/em&gt;?">¿Por qué la <em>manicura rusa</em>?</h2>
+      <div class="rule"></div>
+      <p class="bf-intro" data-en="It is one of the most requested techniques in salons today: a clean, elegant, long-lasting result that clients love and are willing to pay more for.">Es una de las técnicas más pedidas hoy en los salones: un resultado limpio, elegante y duradero que las clientas aman y por el que están dispuestas a pagar más.</p>
+    </div>
+    <details class="mr-learn mr-ben-toggle" id="ver-beneficios">
+      <summary class="mr-learn-btn">
+        <span class="mr-learn-open" data-en="See all the benefits">Ver todos los beneficios</span>
+        <span class="mr-learn-close" data-en="Hide the benefits">Ocultar los beneficios</span>
+        <span class="mr-learn-ico" aria-hidden="true">▾</span>
+      </summary>
+      <div class="mr-learn-body">
+    <div class="mr-ben-grid">
+      <div class="mr-ben">
+        <h3 data-en="For your clients">Para tus clientas</h3>
+        <ul class="mr-ben-list">
+          <li><strong data-en="Flawless cuticles">Cutícula impecable</strong><span data-en="Done with an e-file and bits, precisely and without harsh cutting.">Se trabaja con torno y fresas, con precisión y sin cortes agresivos.</span></li>
+          <li><strong data-en="Color from the very base">Color desde la base</strong><span data-en="Under-cuticle application makes the color look natural and elegant.">El esmaltado bajo la cutícula hace que el color se vea natural y elegante.</span></li>
+          <li><strong data-en="Longer-lasting">Más duración</strong><span data-en="With properly leveled builder gel, the result stays flawless for weeks.">Con builder gel bien nivelado, el resultado luce impecable por semanas.</span></li>
+          <li><strong data-en="Stronger nails">Uñas más fuertes</strong><span data-en="The gel adds structure and protects the natural nail as it grows.">El gel da estructura y protege la uña natural mientras crece.</span></li>
+          <li><strong data-en="Grows out discreetly">Crecimiento más discreto</strong><span data-en="Because the work starts at the base, regrowth shows less between visits.">Al trabajar desde la base, el crecimiento se nota menos entre citas.</span></li>
+        </ul>
+      </div>
+      <div class="mr-ben mr-ben-pro">
+        <h3 data-en="For you as a professional">Para ti como profesional</h3>
+        <ul class="mr-ben-list">
+          <li><strong data-en="A premium service">Un servicio premium</strong><span data-en="It goes for $75–$110 in the Bay Area: more income per client.">Se cobra entre $75 y $110 en el Bay Area: más ingreso por cada clienta.</span></li>
+          <li><strong data-en="Clients who come back">Clientas que regresan</strong><span data-en="Regular maintenance every few weeks builds loyal clients.">El mantenimiento cada pocas semanas crea clientas fijas.</span></li>
+          <li><strong data-en="Work that shines online">Trabajo que luce en redes</strong><span data-en="Flawless photos attract new clients on Instagram and Facebook.">Fotos impecables atraen nuevas clientas por Instagram y Facebook.</span></li>
+          <li><strong data-en="High-level technique">Técnica de alto nivel</strong><span data-en="The precision you learn raises the quality of all your services.">La precisión que aprendes eleva la calidad de todos tus servicios.</span></li>
+          <li><strong data-en="Start whenever you want">Empiezas cuando quieras</strong><span data-en="Private or group class, professional kit included.">Clase personalizada o grupal, con kit profesional incluido.</span></li>
+        </ul>
+      </div>
+    </div>
+      </div>
+    </details>
+    <div class="bf-ctas bf-center reveal">
+      <a class="btn btn-gold" href="https://wa.me/19253908288?text=Hola%2C%20quiero%20reservar%20mi%20lugar%20en%20Manicura%20Rusa%20Pro" target="_blank" rel="noopener" data-en="Reserve your spot with $200">Aparta tu lugar con $200</a>
     </div>
   </div>
 </section>
@@ -561,7 +786,27 @@ document.querySelectorAll('.nav-links a').forEach(function(a){a.addEventListener
   new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)start();else if(v.src)v.pause();});},{threshold:.25}).observe(v);
 })();
 </script>
-<script src="/lang.js?v=16"></script>
+<script>
+(function(){var v=document.querySelector('.mr-video-frame video');if(!v)return;
+  function load(){if(!v.src){v.src=v.getAttribute('data-src');}}
+  function start(){load();var p=v.play();if(p&&p.catch)p.catch(function(){});}
+  var b=document.querySelector('.mr-sound');
+  function sound(){load();v.muted=false;v.currentTime=0;var p=v.play();if(p&&p.catch)p.catch(function(){});if(b)b.hidden=true;}
+  if(b)b.addEventListener('click',sound);
+  v.addEventListener('volumechange',function(){if(b)b.hidden=!v.muted;});
+  if(!('IntersectionObserver' in window)){load();return;}
+  new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)start();else if(v.src)v.pause();});},{threshold:.35}).observe(v);
+})();
+</script>
+<script>
+(function(){var lb=document.getElementById('mr-lb');if(!lb)return;var im=lb.querySelector('img'),last=null;
+  function close(){lb.hidden=true;document.body.style.overflow='';if(last)last.focus();}
+  document.querySelectorAll('.mr-res-btn').forEach(function(b){b.addEventListener('click',function(){last=b;im.src=b.getAttribute('data-full');im.alt=b.querySelector('img').alt;lb.hidden=false;document.body.style.overflow='hidden';lb.querySelector('.mr-lb-close').focus();});});
+  lb.addEventListener('click',function(e){if(e.target!==im)close();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!lb.hidden)close();});
+})();
+</script>
+<script src="/lang.js?v=17"></script>
 <script src="/reviews-live.js?v=1"></script>
 <script>
 document.addEventListener('click', function (e) {
