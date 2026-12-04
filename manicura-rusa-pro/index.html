@@ -356,7 +356,6 @@
   .mr-video-text h2{font-size:clamp(2rem,4.2vw,3.2rem);margin:.8rem 0 0;}
   .mr-video-text .rule{margin:1.3rem 0 1.4rem;}
   .mr-video-text p{font-size:.95rem;color:var(--ink-soft);line-height:1.85;margin:0 0 1.2rem;max-width:46ch;}
-  .mr-video-text .mr-video-hint{font-size:.8rem;color:var(--gold-deep);}
   @media (max-width:860px){
     .mr-video-grid{grid-template-columns:1fr;gap:2rem;}
     .mr-video-frame{max-width:340px;margin:0 auto;width:100%;}
@@ -568,14 +567,13 @@ fbq('track','ViewContent',{content_name:'Manicura Rusa Pro',content_category:'Cu
 <section id="video" class="mr-video">
   <div class="wrap mr-video-grid">
     <figure class="mr-video-frame reveal">
-      <video controls muted loop playsinline preload="none" poster="/img/manicura-rusa-proceso.jpg" data-src="/media/manicura-rusa-proceso.mp4" aria-label="Video del proceso de manicura rusa en IL Beauty Academy"></video>
+      <video controls muted autoplay loop playsinline preload="none" poster="/img/manicura-rusa-proceso.jpg" data-src="/media/manicura-rusa-proceso.mp4" aria-label="Video del proceso de manicura rusa en IL Beauty Academy"></video>
     </figure>
     <div class="mr-video-text reveal">
       <span class="eyebrow" data-en="See the technique">Mira la técnica</span>
       <h2 class="display" data-en="Russian manicure, &lt;em&gt;step by step&lt;/em&gt;">La manicura rusa, <em>paso a paso</em></h2>
       <div class="rule"></div>
       <p data-en="Prep with the e-file, a clean cuticle, color applied under the cuticle and a leveled builder gel finish. This is exactly what you will practice in class, with your instructor by your side.">Preparación con torno, cutícula limpia, color aplicado bajo la cutícula y un acabado nivelado con builder gel. Esto es exactamente lo que vas a practicar en clase, con tu instructora a tu lado.</p>
-      <p class="mr-video-hint" data-en="🔊 Tap the video to turn on the sound.">🔊 Toca el video para activar el sonido.</p>
       <a class="btn btn-gold" href="https://wa.me/19253908288?text=Hola%2C%20quiero%20reservar%20mi%20lugar%20en%20Manicura%20Rusa%20Pro" target="_blank" rel="noopener" data-en="I want to learn it">Quiero aprenderla</a>
     </div>
   </div>
@@ -629,7 +627,14 @@ fbq('track','ViewContent',{content_name:'Manicura Rusa Pro',content_category:'Cu
       <div class="rule"></div>
       <p class="bf-intro" data-en="It is one of the most requested techniques in salons today: a clean, elegant, long-lasting result that clients love and are willing to pay more for.">Es una de las técnicas más pedidas hoy en los salones: un resultado limpio, elegante y duradero que las clientas aman y por el que están dispuestas a pagar más.</p>
     </div>
-    <div class="mr-ben-grid reveal">
+    <details class="mr-learn mr-ben-toggle" id="ver-beneficios">
+      <summary class="mr-learn-btn">
+        <span class="mr-learn-open" data-en="See all the benefits">Ver todos los beneficios</span>
+        <span class="mr-learn-close" data-en="Hide the benefits">Ocultar los beneficios</span>
+        <span class="mr-learn-ico" aria-hidden="true">▾</span>
+      </summary>
+      <div class="mr-learn-body">
+    <div class="mr-ben-grid">
       <div class="mr-ben">
         <h3 data-en="For your clients">Para tus clientas</h3>
         <ul class="mr-ben-list">
@@ -651,6 +656,8 @@ fbq('track','ViewContent',{content_name:'Manicura Rusa Pro',content_category:'Cu
         </ul>
       </div>
     </div>
+      </div>
+    </details>
     <div class="bf-ctas bf-center reveal">
       <a class="btn btn-gold" href="https://wa.me/19253908288?text=Hola%2C%20quiero%20reservar%20mi%20lugar%20en%20Manicura%20Rusa%20Pro" target="_blank" rel="noopener" data-en="Reserve your spot with $200">Aparta tu lugar con $200</a>
     </div>
@@ -774,7 +781,6 @@ document.querySelectorAll('.nav-links a').forEach(function(a){a.addEventListener
 (function(){var v=document.querySelector('.mr-video-frame video');if(!v)return;
   function load(){if(!v.src){v.src=v.getAttribute('data-src');}}
   function start(){load();var p=v.play();if(p&&p.catch)p.catch(function(){});}
-  v.addEventListener('click',function(){if(v.muted){v.muted=false;load();var p=v.play();if(p&&p.catch)p.catch(function(){});}});
   if(!('IntersectionObserver' in window)){load();return;}
   new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)start();else if(v.src)v.pause();});},{threshold:.35}).observe(v);
 })();
