@@ -310,6 +310,11 @@
 
 
 
+  /* ===== Portada en computadora: foto arriba y fija mientras se lee la columna derecha ===== */
+  @media (min-width:861px){
+    .bf-hero .bf-grid{align-items:start;}
+    .bf-hero .bf-photo{position:sticky;top:110px;}
+  }
   /* ===== Pro o Completa ===== */
   .mr-cmp{background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
   .cmp-cards{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;max-width:860px;margin:0 auto 2rem;}
