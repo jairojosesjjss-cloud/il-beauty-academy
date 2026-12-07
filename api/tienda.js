@@ -18,6 +18,13 @@ module.exports = async (req, res) => {
   }
 
   try {
+    if (req.method === 'GET' && H.query(req).foto) {
+      const ph = (await d.query('SELECT data, mime, updated_at FROM product_photos WHERE product_id = $1', [String(H.query(req).foto)])).rows[0];
+      if (!ph) { res.statusCode = 404; return res.end(); }
+      res.setHeader('Content-Type', ph.mime);
+      res.setHeader('Cache-Control', 'public, max-age=31536000, immutable'); // la URL lleva ?v= con la fecha
+      return res.end(Buffer.from(ph.data));
+    }
     if (req.method === 'GET') {
       const [settings, catalog] = await Promise.all([S.getSettings(d), S.getCatalog(d)]);
       const E = settings.entrega || {};

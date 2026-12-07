@@ -29,6 +29,14 @@ CREATE TABLE IF NOT EXISTS products (
   updated_at timestamptz NOT NULL DEFAULT now()
 );
 
+-- Fotos de productos (WebP cuadrada, ~800 px) guardadas en la base: sin servicios extra
+CREATE TABLE IF NOT EXISTS product_photos (
+  product_id text PRIMARY KEY REFERENCES products(id) ON DELETE CASCADE,
+  data bytea NOT NULL,
+  mime text NOT NULL,
+  updated_at timestamptz NOT NULL DEFAULT now()
+);
+
 -- Existencias por producto y variante ('' = sin variante).
 -- track = false: no se lleva control (no se inventan cantidades); true: se controla stock.
 CREATE TABLE IF NOT EXISTS inventory (
