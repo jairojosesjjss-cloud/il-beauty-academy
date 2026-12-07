@@ -201,6 +201,55 @@
   @media (max-width:360px){
     .p-grid,.p-grid.p-3{grid-template-columns:1fr;}
   }
+
+  /* ---------- CARRITO ---------- */
+  .p-add{display:block;width:100%;text-align:center;background:var(--ink);color:#fff;border:0;font:700 .82rem/1.2 'Montserrat',sans-serif;padding:.85rem .6rem;border-radius:6px;cursor:pointer;margin-top:.3rem;transition:background .2s;}
+  .p-add:hover{background:var(--gold-deep);}
+  .p-add.added{background:var(--gold-deep);}
+  .p-card .p-btn.p-btn-2{background:#fff;color:var(--wa);border:1.5px solid var(--wa);padding:.65rem .6rem;}
+  .p-card .p-btn.p-btn-2:hover{background:#f0f8f3;}
+  .p-only{font-size:.7rem;color:var(--gray);text-align:center;}
+  .pay-note{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem .9rem;margin-top:1rem;font-size:.78rem;color:var(--ink-soft);}
+  .t-banner{position:relative;z-index:5;max-width:760px;margin:7.2rem auto -6rem;padding:1rem 1.2rem;border-radius:10px;font-size:.95rem;line-height:1.55;text-align:center;}
+  .t-banner.ok{background:#ecf7ef;border:1px solid #9fd3ae;color:#14532d;}
+  .t-banner.warn{background:#fff8e6;border:1px solid var(--gold-line);color:var(--ink);}
+  .cart-fab{position:fixed;right:1.2rem;bottom:1.2rem;z-index:180;display:flex;align-items:center;gap:.55rem;background:var(--ink);color:#fff;border:0;border-radius:999px;padding:.85rem 1.2rem;font:700 .88rem/1 'Montserrat',sans-serif;box-shadow:0 12px 30px rgba(20,17,13,.28);cursor:pointer;}
+  .cart-fab[hidden]{display:none;}
+  .cart-fab b{background:var(--gold);color:var(--ink);border-radius:999px;min-width:1.5rem;height:1.5rem;display:inline-flex;align-items:center;justify-content:center;font-size:.78rem;}
+  .cart[hidden]{display:none;}
+  .cart{position:fixed;inset:0;z-index:300;}
+  .cart-bg{position:absolute;inset:0;background:rgba(20,17,13,.45);}
+  .cart-panel{position:absolute;top:0;right:0;bottom:0;width:min(420px,100%);background:#fff;display:flex;flex-direction:column;box-shadow:-12px 0 40px rgba(20,17,13,.2);}
+  .cart-head{display:flex;align-items:center;justify-content:space-between;padding:1.1rem 1.2rem;border-bottom:1px solid var(--line);}
+  .cart-head h2{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:1.7rem;}
+  .cart-x{background:none;border:0;font-size:2rem;line-height:1;cursor:pointer;color:var(--ink);width:44px;height:44px;}
+  .cart-body{flex:1;overflow:auto;padding:.6rem 1.2rem;}
+  .cart-empty{padding:2rem 0;text-align:center;color:var(--ink-soft);}
+  .c-line{display:grid;grid-template-columns:1fr auto;gap:.3rem .8rem;padding:.9rem 0;border-bottom:1px solid var(--line);}
+  .c-name{font-weight:600;font-size:.9rem;line-height:1.35;}
+  .c-sum{font-weight:700;font-size:.95rem;text-align:right;}
+  .c-qty{display:flex;align-items:center;gap:.4rem;}
+  .c-qty button{width:34px;height:34px;border:1px solid var(--line);background:#fff;border-radius:6px;font-size:1.05rem;cursor:pointer;}
+  .c-qty span{min-width:1.4rem;text-align:center;font-weight:600;}
+  .c-del{background:none;border:0;color:var(--gray);font-size:.75rem;text-decoration:underline;cursor:pointer;justify-self:end;align-self:center;}
+  .cart-foot{border-top:1px solid var(--line);padding:1rem 1.2rem calc(1rem + env(safe-area-inset-bottom));background:var(--paper-2);}
+  .c-row{display:flex;justify-content:space-between;font-size:.95rem;margin-bottom:.7rem;}
+  .c-row strong{font-size:1.1rem;}
+  .c-opt{display:flex;gap:.6rem;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:8px;padding:.65rem .75rem;margin-bottom:.5rem;font-size:.85rem;line-height:1.4;cursor:pointer;}
+  .c-opt input{margin-top:.2rem;accent-color:var(--gold-deep);}
+  .c-opt small{display:block;color:var(--ink-soft);font-size:.75rem;}
+  .c-opt.off{opacity:.55;cursor:not-allowed;}
+  .c-zip{width:100%;margin:.1rem 0 .6rem;padding:.7rem .8rem;border:1px solid var(--line);border-radius:8px;font:500 1rem 'Montserrat',sans-serif;}
+  .c-note{font-size:.72rem;color:var(--gray);margin:.2rem 0 .7rem;line-height:1.5;}
+  .c-err{font-size:.82rem;color:#a3361b;margin:0 0 .6rem;line-height:1.45;}
+  .c-pay{display:block;width:100%;background:var(--gold);color:var(--ink);border:0;font:700 .78rem/1 'Montserrat',sans-serif;letter-spacing:.16em;text-transform:uppercase;padding:1.1rem;cursor:pointer;}
+  .c-pay:hover{background:var(--gold-deep);color:#fff;}
+  .c-pay[disabled]{opacity:.6;cursor:wait;}
+  .c-wa{display:block;text-align:center;margin-top:.7rem;font-size:.82rem;color:var(--wa);font-weight:700;}
+  @media (max-width:768px){
+    .cart-fab{bottom:5.2rem;right:.9rem;}
+    .t-banner{margin:6rem 1rem -4.5rem;}
+  }
 </style>
 <link rel="stylesheet" href="/typography.css?v=2"/>
 <link rel="stylesheet" href="/site.css?v=20"/>
@@ -236,6 +285,7 @@ fbq('track','PageView');
 </nav>
 
 <main>
+<div class="t-banner" id="pay-banner" hidden></div>
 
 <!-- 1. PORTADA -->
 <header class="t-hero">
@@ -248,6 +298,7 @@ fbq('track','PageView');
       <span data-en="📍 Pick up in Antioch">📍 Recoge en Antioch</span>
       <span data-en="🚗 Home delivery on orders of $50+ (up to Concord)">🚗 Te lo llevamos en compras desde $50 (hasta Concord)</span>
       <span data-en="🎓 10% off for IL Beauty students">🎓 10% para alumnas IL Beauty</span>
+      <span data-en="💳 Pay online or on WhatsApp">💳 Paga en línea o por WhatsApp</span>
     </div>
     <div class="t-ctas">
       <a class="btn btn-wa js-wa" href="https://wa.me/19253908288" target="_blank" rel="noopener" data-wa-es="Hola Lorena 👋 Quiero pedir productos Legacy Nails. ¿Me ayudas?" data-wa-en="Hi Lorena 👋 I'd like to order Legacy Nails products. Can you help me?" data-en="Order on WhatsApp">Pedir por WhatsApp</a>
@@ -331,9 +382,9 @@ fbq('track','PageView');
       <div class="rule"></div>
     </div>
     <ol class="steps">
-      <li><b>1</b><span data-en="Tap &lt;strong&gt;“Order on WhatsApp”&lt;/strong&gt; on the product you want. The message is already written for you.">Toca <strong>“Pedir por WhatsApp”</strong> en el producto que quieres. El mensaje ya va escrito.</span></li>
-      <li><b>2</b><span data-en="We confirm &lt;strong&gt;availability and your total&lt;/strong&gt;.">Te confirmamos <strong>existencia y total</strong>.</span></li>
-      <li><b>3</b><span data-en="Pay and pick up at &lt;strong&gt;5065 Deer Valley Rd, Suite 205, Antioch, CA 94531&lt;/strong&gt; (cash, card or Zelle).">Paga y recoge en <strong>5065 Deer Valley Rd, Suite 205, Antioch, CA 94531</strong> (efectivo, tarjeta o Zelle).</span></li>
+      <li><b>1</b><span data-en="Tap &lt;strong&gt;“Add to cart”&lt;/strong&gt; and pay online with card, Apple Pay or Google Pay. Or tap &lt;strong&gt;“Order on WhatsApp”&lt;/strong&gt;: the message is already written.">Toca <strong>“Agregar al carrito”</strong> y paga en línea con tarjeta, Apple Pay o Google Pay. O toca <strong>“Pedir por WhatsApp”</strong>: el mensaje ya va escrito.</span></li>
+      <li><b>2</b><span data-en="We message you to confirm &lt;strong&gt;your order&lt;/strong&gt; (on WhatsApp we also confirm availability and total).">Te escribimos para confirmar <strong>tu pedido</strong> (por WhatsApp también te confirmamos existencia y total).</span></li>
+      <li><b>3</b><span data-en="Pick up at &lt;strong&gt;5065 Deer Valley Rd, Suite 205, Antioch, CA 94531&lt;/strong&gt;. If you ordered on WhatsApp, pay there (cash, card or Zelle).">Recoge en <strong>5065 Deer Valley Rd, Suite 205, Antioch, CA 94531</strong>. Si pediste por WhatsApp, pagas ahí (efectivo, tarjeta o Zelle).</span></li>
     </ol>
     <p class="deliv" data-en="🚗 &lt;strong&gt;Spending $50 or more?&lt;/strong&gt; We deliver to your home, from Antioch up to Concord.">🚗 <strong>¿Tu compra es de $50 o más?</strong> Te lo llevamos a domicilio, desde Antioch hasta Concord.</p>
   </div>
@@ -352,6 +403,7 @@ fbq('track','PageView');
       <details class="faq"><summary><span data-en="Are they authentic?">¿Son originales?</span> <span class="plus">+</span></summary><div class="ans" data-en="Yes, they are Legacy Nails products, the same professional brand we use in the salon and at the academy.">Sí, productos Legacy Nails, la misma marca profesional que usamos en el salón y en la academia.</div></details>
       <details class="faq"><summary><span data-en="How do I get the student discount?">¿Cómo obtengo el descuento de alumna?</span> <span class="plus">+</span></summary><div class="ans" data-en="Send us your name and the course you took.">Escríbenos tu nombre y el curso que tomaste.</div></details>
       <details class="faq"><summary><span data-en="Can I order something that isn't listed here?">¿Puedo pedir algo que no está aquí?</span> <span class="plus">+</span></summary><div class="ans" data-en="Yes, we place special orders from the Legacy Nails line.">Sí, hacemos pedidos especiales de la línea Legacy Nails.</div></details>
+      <details class="faq"><summary><span data-en="Can I pay online?">¿Puedo pagar en línea?</span> <span class="plus">+</span></summary><div class="ans" data-en="Yes. Add products to the cart and pay with card, Apple Pay or Google Pay on Stripe’s secure page. Student kits and special-order items are ordered on WhatsApp.">Sí. Agrega los productos al carrito y paga con tarjeta, Apple Pay o Google Pay en la página segura de Stripe. Los kits de alumna y los productos por encargo se piden por WhatsApp.</div></details>
       <details class="faq"><summary><span data-en="Do prices include tax?">¿Los precios incluyen impuestos?</span> <span class="plus">+</span></summary><div class="ans" data-en="Prices do not include sales tax.">Los precios no incluyen sales tax.</div></details>
     </div>
   </div>
@@ -376,6 +428,16 @@ fbq('track','PageView');
   <a class="bf-sticky-btn js-wa" href="https://wa.me/19253908288" target="_blank" rel="noopener" data-wa-es="Hola Lorena 👋 Quiero pedir productos Legacy Nails. ¿Me ayudas?" data-wa-en="Hi Lorena 👋 I'd like to order Legacy Nails products. Can you help me?" data-en="Order on WhatsApp">Pedir por WhatsApp</a>
 </div>
 
+<button type="button" class="cart-fab" id="cart-fab" hidden aria-haspopup="dialog"><span aria-hidden="true">🛒</span><span id="cart-fab-t">Carrito</span><b id="cart-count">0</b></button>
+<div class="cart" id="cart" hidden role="dialog" aria-modal="true" aria-labelledby="cart-title">
+  <div class="cart-bg" data-close></div>
+  <aside class="cart-panel">
+    <div class="cart-head"><h2 id="cart-title">Tu carrito</h2><button type="button" class="cart-x" data-close aria-label="Cerrar">×</button></div>
+    <div class="cart-body" id="cart-items"></div>
+    <div class="cart-foot" id="cart-foot"></div>
+  </aside>
+</div>
+
 <footer>
   <div class="foot-in">
     <div class="foot-logo">IL Beauty Academy</div>
@@ -386,60 +448,10 @@ fbq('track','PageView');
   </div>
 </footer>
 
-<!-- =====================================================================
-     LISTA DE PRODUCTOS — aquí se cambian precios, fotos y disponibilidad.
-     Campos de cada producto:
-       cat        : "navidad" | "kit" | "alumna" | "encargo" | "clienta"
-       nombre / name_en         : nombre en español / inglés
-       desc / desc_en           : descripción de 1 línea
-       precio     : precio normal (número)
-       alumna     : precio alumna (solo kits; si no hay, se deja null)
-       curso      : curso del kit, para el mensaje de WhatsApp
-       foto       : ruta de la foto, p. ej. "/img/tienda/builder-gel.jpg" ("" = sin foto)
-       disponible : true / false  (false muestra "Agotado – pregúntanos")
-     ===================================================================== -->
+<!-- La lista de productos, precios y entrega está en /tienda/productos.js -->
+<script src="/tienda/productos.js?v=1"></script>
 <script>
-var MOSTRAR_NAVIDAD = true;   // cambia a false después de Navidad para ocultar los sets de regalo
-
-var PRODUCTOS = [
-  // ---- Sets de regalo de Navidad ----
-  {cat:"navidad", nombre:"Set Mini Spa", name_en:"Mini Spa Set", desc:"Cuticle Serum + Hydrating Cream", desc_en:"Cuticle Serum + Hydrating Cream", precio:25, foto:"", disponible:true},
-  {cat:"navidad", nombre:"Set Uñas Fuertes", name_en:"Strong Nails Set", desc:"FORTIGROW + Cuticle Serum + Mineral Sea Salt Soak", desc_en:"FORTIGROW + Cuticle Serum + Mineral Sea Salt Soak", precio:30, foto:"", disponible:true},
-  {cat:"navidad", nombre:"Set Navidad Deluxe", name_en:"Christmas Deluxe Set", desc:"Hydrating Cream + Exfoliating Sugar Scrub + Aceite de cutícula", desc_en:"Hydrating Cream + Exfoliating Sugar Scrub + Cuticle Oil", precio:35, foto:"", disponible:true},
-
-  // ---- Kits para alumnas (precio normal tachado + precio alumna) ----
-  {cat:"kit", nombre:"Kit Reposición Manicura Rusa", name_en:"Russian Manicure Restock Kit", desc:"Smart Builder Gel + Rubber Base + Brilliant Finish Gel + set de 6 fresas de manicura rusa + 2 limas", desc_en:"Smart Builder Gel + Rubber Base + Brilliant Finish Gel + 6-piece Russian manicure bit set + 2 files", precio:71.45, alumna:60, curso:"Manicura Rusa", curso_en:"Russian Manicure", foto:"", disponible:true},
-  {cat:"kit", nombre:"Kit Reposición Acrílico", name_en:"Acrylic Restock Kit", desc:"Monómero 4 oz + polvo acrílico Clear 2 oz + 2 limas", desc_en:"4 oz Monomer + 2 oz Clear acrylic powder + 2 files", precio:28.74, alumna:24, curso:"Acrílico", curso_en:"Acrylic", foto:"", disponible:true},
-  {cat:"kit", nombre:"Kit Herramientas", name_en:"Tool Kit", desc:"Alicate + empujador de cutícula", desc_en:"Nipper + cuticle pusher", precio:18, alumna:15, curso:"IL Beauty Academy", curso_en:"IL Beauty Academy", foto:"", disponible:true},
-
-  // ---- Productos sueltos para alumnas ----
-  {cat:"alumna", nombre:"Smart Builder Gel 1 oz", name_en:"Smart Builder Gel 1 oz", desc:"Colores: Clear, Nude, Light Blush", desc_en:"Colors: Clear, Nude, Light Blush", precio:15.00, foto:"", disponible:true},
-  {cat:"alumna", nombre:"Rubber Gel Base Coat 0.5 oz", name_en:"Rubber Gel Base Coat 0.5 oz", desc:"Colores: Clear, Nude, Rose", desc_en:"Colors: Clear, Nude, Rose", precio:11.25, foto:"", disponible:true},
-  {cat:"alumna", nombre:"Brilliant Finish Gel 0.5 oz", name_en:"Brilliant Finish Gel 0.5 oz", desc:"Top coat de gel con brillo intenso", desc_en:"High-shine gel top coat", precio:12.00, foto:"", disponible:true},
-  {cat:"alumna", nombre:"Set de fresas de manicura rusa", name_en:"Russian manicure bit set", desc:"6 piezas para preparar cutícula y uña", desc_en:"6 pieces to prep cuticle and nail", precio:30.00, foto:"", disponible:true},
-  {cat:"alumna", nombre:"Precision Cuticle Bit", name_en:"Precision Cuticle Bit", desc:"Fresa de cutícula para un acabado limpio", desc_en:"Cuticle bit for a clean finish", precio:19.95, foto:"", disponible:true},
-  {cat:"alumna", nombre:"Alicate de cutícula profesional", name_en:"Professional cuticle nipper", desc:"Corte preciso y cómodo", desc_en:"Precise, comfortable cut", precio:10.00, foto:"", disponible:true},
-  {cat:"alumna", nombre:"Empujador de cutícula 2 en 1", name_en:"2-in-1 cuticle pusher", desc:"Empuja y limpia la cutícula", desc_en:"Pushes back and cleans the cuticle", precio:8.00, foto:"", disponible:true},
-  {cat:"alumna", nombre:"Lima Zebra 150/180", name_en:"Zebra file 150/180", desc:"Lima de doble grano para dar forma", desc_en:"Double-grit file for shaping", precio:1.60, foto:"", disponible:true},
-  {cat:"alumna", nombre:"Monómero 4 oz", name_en:"Monomer 4 oz", desc:"Líquido para sistema acrílico", desc_en:"Liquid for the acrylic system", precio:13.78, foto:"", disponible:true},
-  {cat:"alumna", nombre:"Polvo acrílico Clear 2 oz", name_en:"Clear acrylic powder 2 oz", desc:"Polvo transparente para estructuras", desc_en:"Clear powder for structures", precio:11.76, foto:"", disponible:true},
-
-  // ---- Por encargo ----
-  {cat:"encargo", nombre:"Smart Nail Drill (torno)", name_en:"Smart Nail Drill", desc:"Torno profesional para manicura rusa", desc_en:"Professional e-file for Russian manicure", precio:120, foto:"", disponible:true},
-  {cat:"encargo", nombre:"Lámpara UV/LED 54W", name_en:"UV/LED Lamp 54W", desc:"Para curar geles y rubber base", desc_en:"For curing gels and rubber base", precio:89.95, foto:"", disponible:true},
-
-  // ---- Para clientas: cuidado en casa ----
-  {cat:"clienta", nombre:"Cuticle Serum", name_en:"Cuticle Serum", desc:"Hidrata cutículas y hace que tu manicura luzca más tiempo.", desc_en:"Hydrates cuticles and helps your manicure look great for longer.", precio:9.99, foto:"", disponible:true},
-  {cat:"clienta", nombre:"Aceite de cutícula 1 oz", name_en:"Cuticle oil 1 oz", desc:"Cutículas suaves y uñas con brillo natural.", desc_en:"Soft cuticles and naturally shiny nails.", precio:6.75, foto:"", disponible:true},
-  {cat:"clienta", nombre:"FORTIGROW", name_en:"FORTIGROW", desc:"Aceite para uñas más fuertes.", desc_en:"Oil for stronger-looking nails.", precio:9.95, foto:"", disponible:true},
-  {cat:"clienta", nombre:"Hydrating Cream 8 oz", name_en:"Hydrating Cream 8 oz", desc:"Crema hidratante para manos y pies.", desc_en:"Moisturizing cream for hands and feet.", precio:14.95, foto:"", disponible:true},
-  {cat:"clienta", nombre:"Exfoliating Sugar Scrub 8 oz", name_en:"Exfoliating Sugar Scrub 8 oz", desc:"Exfoliante de azúcar para una piel más suave.", desc_en:"Sugar scrub for softer-feeling skin.", precio:15.95, foto:"", disponible:true},
-  {cat:"clienta", nombre:"Mineral Sea Salt Soak 8 oz", name_en:"Mineral Sea Salt Soak 8 oz", desc:"Sales minerales para un remojo relajante.", desc_en:"Mineral salts for a relaxing soak.", precio:14.50, foto:"", disponible:true}
-];
-</script>
-
-<!-- Dibuja las tarjetas a partir de la lista (no hace falta tocar esto para cambiar precios) -->
-<script>
+/* Dibuja las tarjetas a partir de /tienda/productos.js (no hace falta tocar esto para cambiar precios) */
 (function(){
   var WA = 'https://wa.me/19253908288?text=';
   function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
@@ -454,6 +466,7 @@ var PRODUCTOS = [
   }
   function card(p){
     var m = msg(p), isKit = p.cat === 'kit', isEnc = p.cat === 'encargo';
+    var online = p.disponible && p.enLinea !== false;
     var img = p.foto ? '<img src="' + esc(p.foto) + '" alt="' + esc(p.nombre) + '" loading="lazy"/>'
                      : '<div class="p-ph"><small>Legacy Nails</small><b data-en="' + esc(esc(p.name_en)) + '">' + esc(p.nombre) + '</b></div>';
     var flag = isKit ? '<span class="p-flag" data-en="Student price">Precio alumna</span>' : (isEnc ? '<span class="p-flag" data-en="Special order">Por encargo</span>' : '');
@@ -462,21 +475,23 @@ var PRODUCTOS = [
     else if (isKit && p.alumna != null) price = '<s>' + money(p.precio) + '</s><strong>' + money(p.alumna) + '</strong><span class="p-tag" data-en="student">alumna</span>';
     else price = '<strong>' + money(p.precio) + '</strong>';
     var btn = isEnc ? ['Encargar por WhatsApp', 'Order on WhatsApp'] : ['Pedir por WhatsApp', 'Order on WhatsApp'];
+    var add = online ? '<button type="button" class="p-add" data-add="' + esc(p.id) + '" data-en="Add to cart">Agregar al carrito</button>' : '';
     return '<article class="p-card">' +
       '<div class="p-img">' + img + flag + '</div>' +
       '<div class="p-body">' +
         '<h3 data-en="' + esc(esc(p.name_en)) + '">' + esc(p.nombre) + '</h3>' +
         '<p class="p-desc" data-en="' + esc(esc(p.desc_en)) + '">' + esc(p.desc) + '</p>' +
-        '<div class="p-price">' + price + '</div>' +
-        '<a class="p-btn js-wa" href="' + WA + encodeURIComponent(m[0]) + '" target="_blank" rel="noopener" data-wa-es="' + esc(m[0]) + '" data-wa-en="' + esc(m[1]) + '" data-en="' + esc(btn[1]) + '">' + btn[0] + '</a>' +
+        '<div class="p-price">' + price + '</div>' + add +
+        '<a class="p-btn js-wa' + (online ? ' p-btn-2' : '') + '" href="' + WA + encodeURIComponent(m[0]) + '" target="_blank" rel="noopener" data-wa-es="' + esc(m[0]) + '" data-wa-en="' + esc(m[1]) + '" data-en="' + esc(btn[1]) + '">' + btn[0] + '</a>' +
         '<span class="p-sms" data-en="or &lt;a href=&quot;sms:+19253908288&quot;&gt;send a text&lt;/a&gt;">o <a href="sms:+19253908288">envía un texto</a></span>' +
       '</div></article>';
   }
+  var T = window.TIENDA;
   var grids = {navidad:'grid-navidad', kit:'grid-kits', alumna:'grid-alumna', encargo:'grid-encargo', clienta:'grid-clienta'};
   var html = {};
-  PRODUCTOS.forEach(function(p){ html[p.cat] = (html[p.cat] || '') + card(p); });
+  T.PRODUCTOS.forEach(function(p){ html[p.cat] = (html[p.cat] || '') + card(p); });
   Object.keys(grids).forEach(function(c){ var el = document.getElementById(grids[c]); if (el) el.innerHTML = html[c] || ''; });
-  if (!MOSTRAR_NAVIDAD) { var x = document.getElementById('regalos'); if (x) x.remove(); }
+  if (!T.MOSTRAR_NAVIDAD) { var x = document.getElementById('regalos'); if (x) x.remove(); }
 })();
 </script>
 <script>
@@ -484,6 +499,133 @@ var PRODUCTOS = [
 document.querySelectorAll('.nav-links a').forEach(function(a){a.addEventListener('click',function(){document.getElementById('navtog').checked=false;});});
 </script>
 <script src="/lang.js?v=16"></script>
+<script>
+/* Carrito y pago en línea con Stripe */
+(function(){
+  var T = window.TIENDA, E = T.ENTREGA, KEY = 'il-cart';
+  var byId = {}; T.PRODUCTOS.forEach(function(p){ byId[p.id] = p; });
+  function en(){ return document.documentElement.lang === 'en'; }
+  function t(es, eng){ return en() ? eng : es; }
+  function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+  function money(c){ return '$' + (c / 100).toFixed(2); }
+  function okItem(p){ return p && p.disponible && p.enLinea !== false && !(p.cat === 'navidad' && !T.MOSTRAR_NAVIDAD); }
+
+  var cart = [], entrega = 'recoger', zip = '', busy = false, err = '';
+  try { var raw = JSON.parse(localStorage.getItem(KEY) || '[]'); if (Array.isArray(raw)) cart = raw.filter(function(x){ return x && okItem(byId[x.id]) && x.qty > 0; }).map(function(x){ return {id:x.id, qty:Math.min(20, Math.floor(x.qty))}; }); } catch(e) {}
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(cart)); } catch(e) {} }
+  function count(){ return cart.reduce(function(a, x){ return a + x.qty; }, 0); }
+  function subtotal(){ return cart.reduce(function(a, x){ return a + Math.round(byId[x.id].precio * 100) * x.qty; }, 0); }
+  function name(p){ return en() ? p.name_en : p.nombre; }
+
+  var fab = document.getElementById('cart-fab'), box = document.getElementById('cart'),
+      items = document.getElementById('cart-items'), foot = document.getElementById('cart-foot');
+
+  function waOrder(){
+    var lines = cart.map(function(x){ var p = byId[x.id]; return '• ' + x.qty + ' × ' + (en() ? p.name_en : p.nombre) + ' (' + money(Math.round(p.precio*100)) + ')'; }).join('\n');
+    var how = entrega === 'domicilio' ? t('Entrega a domicilio, código postal ' + zip, 'Home delivery, ZIP ' + zip) : t('Recoger en el salón', 'Pickup at the salon');
+    var txt = t('Hola Lorena 👋 Quiero pedir:\n', "Hi Lorena 👋 I'd like to order:\n") + lines + '\n' + t('Total: ', 'Total: ') + money(subtotal()) + '\n' + how;
+    return 'https://wa.me/19253908288?text=' + encodeURIComponent(txt);
+  }
+
+  function render(){
+    var n = count();
+    fab.hidden = n === 0;
+    document.getElementById('cart-count').textContent = n;
+    document.getElementById('cart-fab-t').textContent = t('Carrito', 'Cart');
+    document.getElementById('cart-title').textContent = t('Tu carrito', 'Your cart');
+    if (!n) {
+      items.innerHTML = '<p class="cart-empty">' + t('Tu carrito está vacío.', 'Your cart is empty.') + '</p>';
+      foot.innerHTML = ''; return;
+    }
+    items.innerHTML = cart.map(function(x){
+      var p = byId[x.id];
+      return '<div class="c-line"><div class="c-name">' + esc(name(p)) + '</div><div class="c-sum">' + money(Math.round(p.precio*100) * x.qty) + '</div>' +
+        '<div class="c-qty"><button type="button" data-dec="' + p.id + '" aria-label="' + t('Quitar uno', 'Remove one') + '">−</button><span>' + x.qty + '</span><button type="button" data-inc="' + p.id + '" aria-label="' + t('Agregar uno', 'Add one') + '">+</button></div>' +
+        '<button type="button" class="c-del" data-del="' + p.id + '">' + t('Quitar', 'Remove') + '</button></div>';
+    }).join('');
+    var sub = subtotal(), min = Math.round(E.minimo * 100), canDeliver = sub >= min;
+    if (!canDeliver && entrega === 'domicilio') entrega = 'recoger';
+    var faltan = canDeliver ? '' : t('Te faltan ' + money(min - sub) + ' para entrega a domicilio.', money(min - sub) + ' more for home delivery.');
+    foot.innerHTML =
+      '<div class="c-row"><span>Subtotal</span><strong>' + money(sub) + '</strong></div>' +
+      '<label class="c-opt"><input type="radio" name="entrega" value="recoger"' + (entrega === 'recoger' ? ' checked' : '') + '/><span>' + t('Recoger en el salón', 'Pick up at the salon') + '<small>5065 Deer Valley Rd, Suite 205, Antioch · ' + t('gratis', 'free') + '</small></span></label>' +
+      '<label class="c-opt' + (canDeliver ? '' : ' off') + '"><input type="radio" name="entrega" value="domicilio"' + (entrega === 'domicilio' ? ' checked' : '') + (canDeliver ? '' : ' disabled') + '/><span>' + t('Entrega a domicilio', 'Home delivery') +
+        '<small>' + t('Desde ' + money(min) + ' · ' + E.zonas, 'From ' + money(min) + ' · ' + E.zonas) + (E.costo ? ' · ' + money(Math.round(E.costo*100)) : ' · ' + t('gratis', 'free')) + (faltan ? '<br/>' + faltan : '') + '</small></span></label>' +
+      (entrega === 'domicilio' ? '<input class="c-zip" id="c-zip" inputmode="numeric" maxlength="5" autocomplete="postal-code" placeholder="' + t('Tu código postal', 'Your ZIP code') + '" value="' + esc(zip) + '"/>' : '') +
+      '<p class="c-note">' + t('Los precios no incluyen sales tax. Pago seguro con Stripe: tarjeta, Apple Pay o Google Pay.', 'Prices do not include sales tax. Secure payment with Stripe: card, Apple Pay or Google Pay.') + '</p>' +
+      (err ? '<p class="c-err" role="alert">' + err + '</p>' : '') +
+      '<button type="button" class="c-pay" id="c-pay"' + (busy ? ' disabled' : '') + '>' + (busy ? t('Abriendo pago…', 'Opening checkout…') : t('Pagar ', 'Pay ') + money(sub)) + '</button>' +
+      '<a class="c-wa" href="' + waOrder() + '" target="_blank" rel="noopener">' + t('o envía este pedido por WhatsApp', 'or send this order on WhatsApp') + '</a>';
+  }
+
+  function open(){ box.hidden = false; document.body.style.overflow = 'hidden'; var x = box.querySelector('.cart-x'); if (x) x.focus(); }
+  function close(){ box.hidden = true; document.body.style.overflow = ''; }
+  function add(id){
+    var p = byId[id]; if (!okItem(p)) return;
+    var line = cart.filter(function(x){ return x.id === id; })[0];
+    if (line) line.qty = Math.min(20, line.qty + 1); else cart.push({id:id, qty:1});
+    err = ''; save(); render();
+  }
+
+  document.addEventListener('click', function(e){
+    var a = e.target.closest('[data-add]');
+    if (a) {
+      add(a.getAttribute('data-add'));
+      a.classList.add('added'); a.textContent = t('✓ Agregado', '✓ Added');
+      setTimeout(function(){ a.classList.remove('added'); a.textContent = t('Agregar al carrito', 'Add to cart'); }, 1400);
+      return;
+    }
+    if (e.target.closest('#cart-fab')) { open(); return; }
+    if (e.target.closest('[data-close]')) { close(); return; }
+    var b;
+    if ((b = e.target.closest('[data-inc]'))) { cart.forEach(function(x){ if (x.id === b.getAttribute('data-inc')) x.qty = Math.min(20, x.qty + 1); }); save(); render(); return; }
+    if ((b = e.target.closest('[data-dec]'))) { cart.forEach(function(x){ if (x.id === b.getAttribute('data-dec')) x.qty -= 1; }); cart = cart.filter(function(x){ return x.qty > 0; }); save(); render(); return; }
+    if ((b = e.target.closest('[data-del]'))) { cart = cart.filter(function(x){ return x.id !== b.getAttribute('data-del'); }); save(); render(); return; }
+    if (e.target.closest('#c-pay')) { pay(); }
+  });
+  document.addEventListener('change', function(e){
+    if (e.target.name === 'entrega') { entrega = e.target.value; err = ''; render(); }
+  });
+  document.addEventListener('input', function(e){
+    if (e.target.id === 'c-zip') zip = e.target.value.replace(/\D/g, '').slice(0, 5);
+  });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !box.hidden) close(); });
+
+  function pay(){
+    if (busy || !cart.length) return;
+    if (entrega === 'domicilio' && E.zips.indexOf(zip) < 0) {
+      err = t('Por ahora solo entregamos en ' + E.zonas + '. Revisa tu código postal o elige recoger en el salón.', 'For now we only deliver in ' + E.zonas + '. Check your ZIP code or choose pickup.');
+      render(); return;
+    }
+    busy = true; err = ''; render();
+    fetch('/api/checkout', {method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({items: cart, entrega: entrega, zip: zip, lang: en() ? 'en' : 'es'})})
+      .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ return {ok: r.ok, status: r.status, j: j}; }); })
+      .then(function(x){
+        if (x.ok && x.j.url) { location.href = x.j.url; return; }
+        busy = false;
+        if (x.j.error === 'not_configured') err = t('El pago en línea estará disponible muy pronto. Mientras tanto, envía tu pedido por WhatsApp aquí abajo.', 'Online payment is coming soon. In the meantime, send your order on WhatsApp below.');
+        else if (x.j.error === 'zip') err = t('Ese código postal está fuera de nuestra zona de entrega.', 'That ZIP code is outside our delivery area.');
+        else if (x.j.error === 'min_delivery') err = t('La entrega a domicilio es para compras desde ' + money(Math.round(E.minimo*100)) + '.', 'Home delivery is for orders of ' + money(Math.round(E.minimo*100)) + ' or more.');
+        else err = t('No pudimos abrir el pago. Intenta de nuevo o envía tu pedido por WhatsApp.', "We couldn't open checkout. Try again or send your order on WhatsApp.");
+        render();
+      })
+      .catch(function(){ busy = false; err = t('Sin conexión. Intenta de nuevo o envía tu pedido por WhatsApp.', 'No connection. Try again or send your order on WhatsApp.'); render(); });
+  }
+
+  /* Regreso desde Stripe */
+  var q = new URLSearchParams(location.search).get('pago'), banner = document.getElementById('pay-banner');
+  function showBanner(){
+    if (q === 'ok') { banner.className = 't-banner ok'; banner.textContent = t('¡Gracias por tu compra! 💛 Recibirás tu recibo por correo y te escribiremos para coordinar la entrega o recogida.', 'Thank you for your purchase! 💛 You will get your receipt by email and we will message you to arrange pickup or delivery.'); banner.hidden = false; }
+    else if (q === 'cancelado') { banner.className = 't-banner warn'; banner.textContent = t('El pago no se completó. Tu carrito sigue guardado.', 'Payment was not completed. Your cart is still saved.'); banner.hidden = false; }
+  }
+  if (q === 'ok') { cart = []; save(); }
+  if (q === 'ok' || q === 'cancelado') { try { var u = new URL(location.href); u.searchParams.delete('pago'); u.searchParams.delete('session_id'); history.replaceState(null, '', u); } catch(e) {} }
+  showBanner();
+  render();
+  document.querySelectorAll('.lang-switch button').forEach(function(b){ b.addEventListener('click', function(){ setTimeout(function(){ render(); showBanner(); }, 0); }); });
+})();
+</script>
 <script>
 /* Mensajes de WhatsApp en el idioma elegido */
 (function(){
