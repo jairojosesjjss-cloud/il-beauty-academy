@@ -265,5 +265,29 @@ CREATE TABLE IF NOT EXISTS enrollments (
   updated_at timestamptz NOT NULL DEFAULT now()
 );
 CREATE INDEX IF NOT EXISTS enroll_session_idx ON enrollments (session_id, status);
+-- Etapa 4 (academia): columnas nuevas, sin tocar datos existentes
+ALTER TABLE enrollments ADD COLUMN IF NOT EXISTS source text NOT NULL DEFAULT 'online';     -- online | presencial | whatsapp
+ALTER TABLE enrollments ADD COLUMN IF NOT EXISTS stripe_payment_intent text;
+ALTER TABLE enrollments ADD COLUMN IF NOT EXISTS politica_hash text;                        -- política aceptada antes de pagar
+ALTER TABLE enrollments ADD COLUMN IF NOT EXISTS politica_at timestamptz;
+ALTER TABLE enrollments ADD COLUMN IF NOT EXISTS review_reason text;
+ALTER TABLE enrollments ADD COLUMN IF NOT EXISTS student_id bigint;
+ALTER TABLE enrollments ADD COLUMN IF NOT EXISTS confirmed_at timestamptz;
+CREATE INDEX IF NOT EXISTS enroll_email_idx ON enrollments (lower(email));
+ALTER TABLE course_sessions ADD COLUMN IF NOT EXISTS notas text;
+ALTER TABLE course_sessions ADD COLUMN IF NOT EXISTS updated_at timestamptz NOT NULL DEFAULT now();
+-- Links de pago del saldo (Stripe Checkout, válidos hasta 24 h)
+CREATE TABLE IF NOT EXISTS enrollment_links (
+  id bigserial PRIMARY KEY,
+  enrollment_id bigint NOT NULL REFERENCES enrollments(id),
+  stripe_session_id text UNIQUE,
+  url text,
+  amount_cents integer NOT NULL,
+  status text NOT NULL DEFAULT 'open',              -- open | paid | expired | cancelled
+  actor text,
+  expires_at timestamptz,
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS payments_enroll_idx ON payments (enrollment_id);
 `;
 module.exports = { SQL };

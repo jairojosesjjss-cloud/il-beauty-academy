@@ -385,7 +385,8 @@ module.exports = async (req, res) => {
       }
       default: {
         if (String(b.action || '').startsWith('ac_')) {
-          const r = await require('./_lib/academy').adminAction(d, user, b);
+          if (['ac_link', 'ac_refund'].indexOf(b.action) >= 0 && !H.stripeKeyAllowed()) return H.send(res, 503, { error: 'stripe_disabled' });
+          const r = await require('./_lib/academy').adminAction(d, user, b, { studentSave, base: H.origin(req) });
           return H.send(res, r && r.error ? 400 : 200, r);
         }
         return H.send(res, 400, { error: 'action' });

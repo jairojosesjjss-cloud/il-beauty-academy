@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="color-scheme" content="light only"/>
+<meta name="robots" content="noindex"/>
+<title>Inscripción | IL Beauty Academy</title>
+<link rel="icon" type="image/png" sizes="32x32" href="/img/icon-32.png?v=3"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+  :root{color-scheme:light;--paper:#fff;--paper-2:#faf7f1;--ink:#14110d;--ink-soft:#4a4438;--gray:#8a8378;--gold:#C9A84C;--gold-deep:#9c7823;--line:rgba(20,17,13,.12);--wa:#15803d;}
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--paper-2);color:var(--ink);font-family:'Montserrat',sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column;}
+  a{color:inherit;}
+  header{background:#fff;border-bottom:1px solid var(--line);padding:1.1rem 1.5rem;display:flex;justify-content:center;}
+  .logo{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-deep);text-decoration:none;}
+  main{flex:1;display:flex;align-items:flex-start;justify-content:center;padding:3rem 1rem 4rem;}
+  .card{background:#fff;border:1px solid var(--line);max-width:560px;width:100%;padding:2.4rem 2rem;text-align:center;}
+  .eyebrow{font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-deep);font-weight:600;}
+  h1{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(2rem,6vw,2.7rem);line-height:1.08;margin:.6rem 0 .8rem;}
+  h1 em{font-style:italic;color:var(--gold-deep);}
+  p{color:var(--ink-soft);font-size:.92rem;}
+  .num{font-weight:700;color:var(--ink);}
+  .sum{text-align:left;background:var(--paper-2);padding:1.1rem 1.2rem;margin:1.4rem 0 1rem;font-size:.88rem;}
+  .sum div{display:flex;justify-content:space-between;gap:1rem;padding:.25rem 0;}
+  .sum div span:last-child{text-align:right;font-weight:500;}
+  .sum .t{font-weight:700;border-top:1px solid var(--line);margin-top:.4rem;padding-top:.6rem;}
+  .btns{display:grid;gap:.7rem;margin-top:1.4rem;}
+  .btn{display:block;text-decoration:none;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;font-weight:600;padding:1.05rem 1.4rem;text-align:center;}
+  .btn-dark{background:var(--ink);color:#fff;}
+  .btn-wa{background:var(--wa);color:#fff;}
+  .spin{width:34px;height:34px;border:3px solid #e6dfd0;border-top-color:var(--gold-deep);border-radius:50%;margin:1rem auto;animation:s 1s linear infinite;}
+  @keyframes s{to{transform:rotate(360deg)}}
+  footer{text-align:center;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gray);padding:1.6rem 1rem;}
+  @media (max-width:600px){.card{padding:1.8rem 1.2rem;}}
+</style>
+</head>
+<body>
+<header><a class="logo" href="/">IL Beauty Academy</a></header>
+<main><div class="card" id="out" aria-live="polite"><div class="spin"></div><p id="wait">Confirmando tu pago…</p></div></main>
+<footer>5065 Deer Valley Rd, Suite 205 · Antioch, CA 94531</footer>
+<script>
+(function(){
+  var q=new URLSearchParams(location.search), id=q.get('session_id')||'';
+  var en=q.get('lang')==='en';
+  try{ if(!q.get('lang')) en=localStorage.getItem('il-lang')==='en'||localStorage.getItem('il-course-language')==='en'; }catch(e){}
+  document.documentElement.lang=en?'en':'es';
+  var L=function(es,x){return en?x:es;};
+  var out=document.getElementById('out');
+  document.getElementById('wait').textContent=L('Confirmando tu pago…','Confirming your payment…');
+  var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});};
+  var money=function(c){var n=c/100;return '$'+n.toLocaleString('en-US',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});};
+  var WA='https://wa.me/19253908288?text='+encodeURIComponent(L('Hola, tengo una pregunta sobre mi inscripción','Hi, I have a question about my enrollment'));
+  var tries=0;
+  function show(h){out.innerHTML=h;}
+  function check(){
+    if(!/^cs_(test|live)_/.test(id)){ show('<span class="eyebrow">IL Beauty Academy</span><h1>'+L('No encontramos tu pago','We could not find your payment')+'</h1><p>'+L('Si pagaste, escríbenos por WhatsApp y te ayudamos.','If you paid, message us on WhatsApp and we will help you.')+'</p><div class="btns"><a class="btn btn-wa" href="'+WA+'">WhatsApp</a><a class="btn btn-dark" href="/cursos/">'+L('Ver cursos','View courses')+'</a></div>'); return; }
+    fetch('/api/academia?session_id='+encodeURIComponent(id),{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){
+      if(d.error){ throw d; }
+      var confirmed=d.status==='reserved'||d.status==='paid';
+      if(!confirmed && (d.status==='confirming'||d.status==='pending_payment') && tries++<10){ setTimeout(check,2000); return; }
+      var sum='<div class="sum"><div><span>'+L('Curso','Course')+'</span><span>'+esc(d.curso)+'</span></div><div><span>'+L('Grupo','Group')+'</span><span>'+esc(d.grupo)+'</span></div><div><span>'+L('Fechas','Dates')+'</span><span>'+esc(d.fechas)+'</span></div>'+(d.horario?'<div><span>'+L('Horario','Schedule')+'</span><span>'+esc(d.horario)+'</span></div>':'')+
+        '<div><span>'+L('Total del curso','Course total')+'</span><span>'+money(d.precio_cents)+'</span></div><div><span>'+L('Pagado','Paid')+'</span><span>'+money(d.pagado_cents)+'</span></div><div class="t"><span>'+L('Saldo pendiente','Remaining balance')+'</span><span>'+money(d.saldo_cents)+'</span></div></div>';
+      if(confirmed){
+        var full=d.saldo_cents<=0;
+        show('<span class="eyebrow">'+L('Inscripción','Enrollment')+' <span class="num">'+esc(d.number)+'</span></span><h1>'+(d.balance?L('¡Gracias, recibimos <em>tu pago</em>!','Thank you, we received <em>your payment</em>!'):(full?L('¡Tu inscripción está <em>completa</em>!','Your enrollment is <em>complete</em>!'):L('¡Tu lugar está <em>apartado</em>!','Your spot is <em>reserved</em>!')))+'</h1>'+
+          '<p>'+L('Te enviamos la confirmación a tu correo. Te escribiremos por WhatsApp antes de tu primera clase.','We emailed you a confirmation. We will message you on WhatsApp before your first class.')+'</p>'+sum+
+          '<div class="btns"><a class="btn btn-wa" href="'+WA+'">'+L('Escríbenos por WhatsApp','Message us on WhatsApp')+'</a><a class="btn btn-dark" href="/">'+L('Volver al inicio','Back to home')+'</a></div>');
+      } else if(d.status==='processing_payment'||d.status==='confirming'){
+        show('<span class="eyebrow">'+L('Inscripción','Enrollment')+' <span class="num">'+esc(d.number)+'</span></span><h1>'+L('Tu pago está <em>en proceso</em>','Your payment is <em>processing</em>')+'</h1><p>'+L('Algunos métodos de pago tardan en confirmarse. Te avisaremos por correo cuando se complete; tu cupo queda apartado mientras tanto.','Some payment methods take time to confirm. We will email you once it completes; your spot is held in the meantime.')+'</p>'+sum+'<div class="btns"><a class="btn btn-wa" href="'+WA+'">WhatsApp</a></div>');
+      } else {
+        show('<span class="eyebrow">IL Beauty Academy</span><h1>'+L('El pago no se completó','The payment was not completed')+'</h1><p>'+L('No se realizó ningún cobro. Puedes intentarlo de nuevo desde la página del curso.','You were not charged. You can try again from the course page.')+'</p><div class="btns"><a class="btn btn-dark" href="/cursos/">'+L('Ver cursos','View courses')+'</a><a class="btn btn-wa" href="'+WA+'">WhatsApp</a></div>');
+      }
+    }).catch(function(){ if(tries++<3){setTimeout(check,2000);return;} show('<span class="eyebrow">IL Beauty Academy</span><h1>'+L('Estamos confirmando tu pago','We are confirming your payment')+'</h1><p>'+L('Si ya pagaste, recibirás la confirmación por correo. Si tienes dudas, escríbenos por WhatsApp.','If you already paid, you will get an email confirmation. Questions? Message us on WhatsApp.')+'</p><div class="btns"><a class="btn btn-wa" href="'+WA+'">WhatsApp</a></div>'); });
+  }
+  check();
+})();
+</script>
+</body>
+</html>

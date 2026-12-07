@@ -142,3 +142,4 @@ textarea.in{min-height:90px;resize:vertical;}
   .fab{display:none;}
   .top .back{display:none;}
 }
+.lines .ln .badge{flex:none;align-self:center;}
