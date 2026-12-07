@@ -83,7 +83,7 @@ async function orderManual(d, user, b) {
       [source, student ? student.id : null, customerId, email, str(b.nombre, 120) || null, str(b.telefono, 40) || null, modo, str(b.zip, 10) || null,
         q.subtotal_cents, q.discount_cents, delivery, tax, q.subtotal_cents + delivery + tax, method, str(b.notes, 1000) || null])).rows[0];
     await tq('UPDATE orders SET number = $2 WHERE id = $1', [o.id, S.orderNumber(o.id)]);
-    for (const l of q.lines) await tq('INSERT INTO order_items (order_id, product_id, variant, nombre, qty, regular_cents, unit_cents, rule) VALUES ($1,$2,$3,$4,$5,$6,$7,$8)', [o.id, l.id, l.v, l.nombre, l.qty, l.regular_cents, l.unit_cents, l.rule]);
+    for (const l of q.lines) await tq('INSERT INTO order_items (order_id, product_id, variant, nombre, qty, regular_cents, unit_cents, rule, costo_cents) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9)', [o.id, l.id, l.v, l.nombre, l.qty, l.regular_cents, l.unit_cents, l.rule, l.costo_cents]);
     const inv = await S.commitInventory(tq, o.id, user.username);
     if (inv.short) await tq(`UPDATE orders SET review_reason = 'Inventario quedó en negativo; revisa existencias' WHERE id = $1`, [o.id]);
     await tq(`INSERT INTO payments (order_id, kind, amount_cents, method, actor) VALUES ($1,'tienda',$2,$3,$4)`, [o.id, q.subtotal_cents + delivery + tax, method, user.username]);
@@ -135,6 +135,13 @@ async function productSave(d, user, b) {
   if (!Number.isFinite(precio) || precio <= 0) return { error: 'precio' };
   const alumna = p.alumna === '' || p.alumna == null ? null : centsOf(p.alumna);
   if (alumna !== null && (!Number.isFinite(alumna) || alumna > precio)) return { error: 'alumna' };
+  const costo = p.costo === '' || p.costo == null ? null : centsOf(p.costo);
+  if (costo !== null && !Number.isFinite(costo)) return { error: 'costo' };
+  const sku = str(p.sku, 40) || null, barcode = str(p.barcode, 14) || null;
+  if (sku && !SKU_RE.test(sku)) return { error: 'sku' };
+  if (barcode && !BAR_RE.test(barcode)) return { error: 'barcode' };
+  if (sku && (await codeTaken(d, 'sku', sku, id, null))) return { error: 'sku_exists' };
+  if (barcode && (await codeTaken(d, 'barcode', barcode, id, null))) return { error: 'barcode_exists' };
   const variantes = (Array.isArray(p.variantes) ? p.variantes : String(p.variantes || '').split(',')).map((v) => str(v, 40)).filter(Boolean);
   if (new Set(variantes).size !== variantes.length || variantes.length > 20) return { error: 'variantes' };
   const before = (await d.query('SELECT * FROM products WHERE id = $1', [id])).rows[0];
@@ -147,37 +154,148 @@ async function productSave(d, user, b) {
         encargo=$12, disponible=$14, activo=$15, updated_at=now()`,
     [id, p.categoria, str(p.nombre, 120), str(p.name_en, 120) || null, str(p.desc, 300) || null, str(p.desc_en, 300) || null, precio, alumna,
       str(p.curso, 80) || null, str(p.curso_en, 80) || null, JSON.stringify(variantes), !!p.encargo, before ? null : '', p.disponible !== false, p.activo !== false, before ? before.orden : null]);
+    await tq('UPDATE products SET costo_cents = $2, sku = $3, barcode = $4 WHERE id = $1', [id, costo, sku, barcode]);
     const keys = variantes.length ? variantes : [''];
     for (const v of keys) await tq('INSERT INTO inventory (product_id, variant) VALUES ($1,$2) ON CONFLICT DO NOTHING', [id, v]);
     // Variantes eliminadas: solo si no tienen unidades apartadas
     await tq(`DELETE FROM inventory WHERE product_id = $1 AND NOT (variant = ANY($2::text[])) AND reserved = 0`, [id, keys]);
     const changes = {};
     if (before) {
-      [['precio_cents', precio], ['alumna_cents', alumna], ['nombre', str(p.nombre, 120)], ['disponible', p.disponible !== false], ['activo', p.activo !== false]].forEach(([k, v]) => { if (before[k] !== v) changes[k] = [before[k], v]; });
+      [['precio_cents', precio], ['alumna_cents', alumna], ['costo_cents', costo], ['sku', sku], ['barcode', barcode], ['nombre', str(p.nombre, 120)], ['disponible', p.disponible !== false], ['activo', p.activo !== false], ['encargo', !!p.encargo]].forEach(([k, v]) => { if (before[k] !== v) changes[k] = [before[k], v]; });
     }
     await tq('INSERT INTO audit_log (actor, action, entity, entity_id, data) VALUES ($1,$2,$3,$4,$5)', [user.username, before ? 'producto_editado' : 'producto_creado', 'product', id, JSON.stringify(before ? changes : { precio })]);
   });
   return { ok: true, id };
 }
 
-async function photoSave(d, user, b) {
-  const id = str(b.id, 60);
-  if (!(await d.query('SELECT 1 FROM products WHERE id = $1', [id])).rows.length) return { error: 'not_found' };
-  if (b.remove) {
-    await d.query('DELETE FROM product_photos WHERE product_id = $1', [id]);
-    await d.query(`UPDATE products SET foto = '', updated_at = now() WHERE id = $1`, [id]);
-    await A.audit(d, user.username, 'foto_eliminada', 'product', id);
-    return { ok: true, foto: '' };
-  }
-  const m = String(b.data || '').match(/^data:(image\/(?:webp|jpeg|png));base64,([A-Za-z0-9+/=]+)$/);
+const SKU_RE = /^[A-Za-z0-9._-]{1,40}$/;
+const BAR_RE = /^[0-9]{8,14}$/; // UPC / EAN / GTIN
+// Un SKU o código de barras no puede repetirse en otro producto ni en otra variante
+async function codeTaken(q, col, value, productId, variant) {
+  const v = String(value).toLowerCase();
+  const a = await q.query(`SELECT 1 FROM products WHERE lower(${col}) = $1 AND id <> $2 LIMIT 1`, [v, productId]);
+  if (a.rows.length) return true;
+  const b = await q.query(`SELECT 1 FROM inventory WHERE lower(${col}) = $1 AND NOT (product_id = $2 AND ($3::text IS NULL OR variant = $3)) LIMIT 1`, [v, productId, variant == null ? null : variant]);
+  return b.rows.length > 0;
+}
+
+const MAX_IMAGES = 15;
+function parseImage(dataUrl, maxBytes) {
+  const m = String(dataUrl || '').match(/^data:(image\/(?:webp|jpeg|png));base64,([A-Za-z0-9+/=]+)$/);
   if (!m) return { error: 'format' };
   const buf = Buffer.from(m[2], 'base64');
-  if (buf.length > 600 * 1024) return { error: 'too_big' };
-  await d.query(`INSERT INTO product_photos (product_id, data, mime) VALUES ($1,$2,$3) ON CONFLICT (product_id) DO UPDATE SET data = $2, mime = $3, updated_at = now()`, [id, buf, m[1]]);
-  const foto = '/api/tienda?foto=' + encodeURIComponent(id) + '&v=' + Date.now();
-  await d.query('UPDATE products SET foto = $2, updated_at = now() WHERE id = $1', [id, foto]);
-  await A.audit(d, user.username, 'foto_actualizada', 'product', id, { bytes: buf.length });
-  return { ok: true, foto };
+  if (!buf.length || buf.length > maxBytes) return { error: 'too_big' };
+  return { mime: m[1], buf };
+}
+// La foto principal (la primera de la galería) también queda en products.foto
+async function syncMainPhoto(q, id) {
+  const first = (await q('SELECT id FROM product_images WHERE product_id = $1 ORDER BY orden, id LIMIT 1', [id])).rows[0];
+  await q('UPDATE products SET foto = $2, updated_at = now() WHERE id = $1', [id, first ? S.imgUrl(first.id) : '']);
+}
+async function imageAdd(d, user, b) {
+  const id = str(b.id, 60);
+  const prod = (await d.query('SELECT variantes FROM products WHERE id = $1', [id])).rows[0];
+  if (!prod) return { error: 'not_found' };
+  const main = parseImage(b.data, 700 * 1024);
+  if (main.error) return main;
+  const th = b.thumb ? parseImage(b.thumb, 150 * 1024) : null;
+  if (th && th.error) return th;
+  const vars = typeof prod.variantes === 'string' ? JSON.parse(prod.variantes) : (prod.variantes || []);
+  const variant = b.variant ? str(b.variant, 40) : null;
+  if (variant && vars.indexOf(variant) < 0) return { error: 'variant' };
+  return d.tx(async (tq) => {
+    await tq('SELECT 1 FROM products WHERE id = $1 FOR UPDATE', [id]);
+    const n = (await tq('SELECT count(*)::int AS n, COALESCE(max(orden), -1)::int AS m FROM product_images WHERE product_id = $1', [id])).rows[0];
+    if (n.n >= MAX_IMAGES) return { error: 'max_images', max: MAX_IMAGES };
+    const r = (await tq('INSERT INTO product_images (product_id, variant, data, thumb, mime, bytes, orden, actor) VALUES ($1,$2,$3,$4,$5,$6,$7,$8) RETURNING id',
+      [id, variant, main.buf, th ? th.buf : null, main.mime, main.buf.length + (th ? th.buf.length : 0), n.m + 1, user.username])).rows[0];
+    await syncMainPhoto(tq, id);
+    await tq('INSERT INTO audit_log (actor, action, entity, entity_id, data) VALUES ($1,$2,$3,$4,$5)', [user.username, 'foto_agregada', 'product', id, JSON.stringify({ foto: Number(r.id), variante: variant, kb: Math.round(main.buf.length / 1024) })]);
+    return { ok: true, image_id: Number(r.id) };
+  });
+}
+async function imageDelete(d, user, b) {
+  const img = (await d.query('SELECT id, product_id, variant FROM product_images WHERE id = $1', [int(b.image_id)])).rows[0];
+  if (!img) return { error: 'not_found' };
+  await d.tx(async (tq) => {
+    await tq('DELETE FROM product_images WHERE id = $1', [img.id]);
+    await syncMainPhoto(tq, img.product_id);
+    await tq('INSERT INTO audit_log (actor, action, entity, entity_id, data) VALUES ($1,$2,$3,$4,$5)', [user.username, 'foto_eliminada', 'product', img.product_id, JSON.stringify({ foto: Number(img.id), variante: img.variant })]);
+  });
+  return { ok: true };
+}
+async function imageOrder(d, user, b) {
+  const id = str(b.id, 60);
+  const order = Array.isArray(b.order) ? b.order.map(int) : [];
+  const cur = (await d.query('SELECT id FROM product_images WHERE product_id = $1', [id])).rows.map((r) => Number(r.id));
+  if (order.length !== cur.length || cur.some((x) => order.indexOf(x) < 0)) return { error: 'order' };
+  await d.tx(async (tq) => {
+    for (let i = 0; i < order.length; i++) await tq('UPDATE product_images SET orden = $3 WHERE id = $1 AND product_id = $2', [order[i], id, i]);
+    await syncMainPhoto(tq, id);
+    await tq('INSERT INTO audit_log (actor, action, entity, entity_id, data) VALUES ($1,$2,$3,$4,$5)', [user.username, 'fotos_ordenadas', 'product', id, JSON.stringify({ principal: order[0] })]);
+  });
+  return { ok: true };
+}
+async function imageVariant(d, user, b) {
+  const img = (await d.query('SELECT i.id, i.product_id, p.variantes FROM product_images i JOIN products p ON p.id = i.product_id WHERE i.id = $1', [int(b.image_id)])).rows[0];
+  if (!img) return { error: 'not_found' };
+  const vars = typeof img.variantes === 'string' ? JSON.parse(img.variantes) : (img.variantes || []);
+  const variant = b.variant ? str(b.variant, 40) : null;
+  if (variant && vars.indexOf(variant) < 0) return { error: 'variant' };
+  await d.query('UPDATE product_images SET variant = $2 WHERE id = $1', [img.id, variant]);
+  await A.audit(d, user.username, 'foto_variante', 'product', img.product_id, { foto: Number(img.id), variante: variant });
+  return { ok: true };
+}
+
+// Guarda todas las variantes de un producto: existencias, alerta, costo, SKU y código de barras
+async function variantsSave(d, user, b) {
+  const id = str(b.id, 60);
+  const rows = Array.isArray(b.variants) ? b.variants : [];
+  const prod = (await d.query('SELECT id FROM products WHERE id = $1', [id])).rows[0];
+  if (!prod) return { error: 'not_found' };
+  const seen = { sku: {}, barcode: {} };
+  const clean = [];
+  for (const r of rows) {
+    const v = str(r.variant, 40);
+    const track = r.track === true;
+    const stock = track ? int(r.stock) : null;
+    const low = int(r.low_threshold == null || r.low_threshold === '' ? 2 : r.low_threshold);
+    if ((track && (!Number.isInteger(stock) || stock < 0 || stock > 100000)) || !Number.isInteger(low) || low < 0 || low > 10000) return { error: 'number', variant: v };
+    const costo = r.costo === '' || r.costo == null ? null : centsOf(r.costo);
+    if (costo !== null && !Number.isFinite(costo)) return { error: 'costo', variant: v };
+    const sku = str(r.sku, 40) || null, barcode = str(r.barcode, 14) || null;
+    if (sku && !SKU_RE.test(sku)) return { error: 'sku', variant: v };
+    if (barcode && !BAR_RE.test(barcode)) return { error: 'barcode', variant: v };
+    for (const [k, val] of [['sku', sku], ['barcode', barcode]]) {
+      if (!val) continue;
+      if (seen[k][val.toLowerCase()]) return { error: k + '_exists', variant: v };
+      seen[k][val.toLowerCase()] = true;
+      if (await codeTaken(d, k, val, id, v)) return { error: k + '_exists', variant: v };
+    }
+    clean.push({ v, track, stock, low, costo, sku, barcode });
+  }
+  return d.tx(async (tq) => {
+    const changes = [];
+    for (const r of clean) {
+      const cur = (await tq('SELECT * FROM inventory WHERE product_id = $1 AND variant = $2 FOR UPDATE', [id, r.v])).rows[0];
+      // Lanzar (no devolver) para que la transacción se deshaga completa
+      if (!cur) throw { ret: { error: 'variant', variant: r.v } };
+      const stock = r.track ? r.stock : cur.stock;
+      if (r.track && stock < cur.reserved) throw { ret: { error: 'below_reserved', reserved: cur.reserved, variant: r.v } };
+      await tq('UPDATE inventory SET track = $3, stock = $4, low_threshold = $5, costo_cents = $6, sku = $7, barcode = $8, updated_at = now() WHERE product_id = $1 AND variant = $2',
+        [id, r.v, r.track, stock, r.low, r.costo, r.sku, r.barcode]);
+      if (stock !== cur.stock) await tq('INSERT INTO inventory_moves (product_id, variant, delta, reason, actor) VALUES ($1,$2,$3,$4,$5)', [id, r.v, stock - cur.stock, str(b.reason, 80) || 'ajuste', user.username]);
+      const ch = {};
+      if (cur.track !== r.track) ch.control = [cur.track, r.track];
+      if (stock !== cur.stock) ch.existencias = [cur.stock, stock];
+      if (cur.costo_cents !== r.costo) ch.costo = [cur.costo_cents, r.costo];
+      if ((cur.sku || null) !== r.sku) ch.sku = [cur.sku, r.sku];
+      if ((cur.barcode || null) !== r.barcode) ch.codigo_barras = [cur.barcode, r.barcode];
+      if (Object.keys(ch).length) changes.push({ variante: r.v || '(única)', ...ch });
+    }
+    if (changes.length) await tq('INSERT INTO audit_log (actor, action, entity, entity_id, data) VALUES ($1,$2,$3,$4,$5)', [user.username, 'variantes', 'product', id, JSON.stringify({ cambios: changes })]);
+    return { ok: true };
+  }).catch((e) => { if (e && e.ret) return e.ret; throw e; });
 }
 
 async function inventorySet(d, user, b) {
@@ -241,7 +359,8 @@ async function reports(d, b) {
   const tz = "AT TIME ZONE 'America/Los_Angeles'";
   const byDay = await d.query(`SELECT to_char((paid_at ${tz})::date, 'YYYY-MM-DD') AS dia, sum(total_cents)::int AS total, count(*)::int AS pedidos
     FROM orders WHERE paid_at > now() - make_interval(days => $1) AND status <> 'refunded' GROUP BY 1 ORDER BY 1`, [days]);
-  const top = await d.query(`SELECT oi.product_id, oi.nombre, sum(oi.qty)::int AS unidades, sum(oi.qty * oi.unit_cents)::int AS total
+  const top = await d.query(`SELECT oi.product_id, oi.nombre, sum(oi.qty)::int AS unidades, sum(oi.qty * oi.unit_cents)::int AS total,
+      sum(oi.qty * (oi.unit_cents - oi.costo_cents)) FILTER (WHERE oi.costo_cents IS NOT NULL)::int AS ganancia
     FROM order_items oi JOIN orders o ON o.id = oi.order_id WHERE o.paid_at > now() - make_interval(days => $1) AND o.status <> 'refunded'
     GROUP BY 1,2 ORDER BY total DESC LIMIT 10`, [days]);
   const bySource = await d.query(`SELECT source, payment_method, count(*)::int AS pedidos, sum(total_cents)::int AS total FROM orders
@@ -249,7 +368,10 @@ async function reports(d, b) {
   const sums = await d.query(`SELECT COALESCE(sum(total_cents),0)::int AS total, COALESCE(sum(tax_cents),0)::int AS tax, COALESCE(sum(discount_cents),0)::int AS descuentos, count(*)::int AS pedidos
     FROM orders WHERE paid_at > now() - make_interval(days => $1) AND status <> 'refunded'`, [days]);
   const refunds = await d.query(`SELECT COALESCE(-sum(amount_cents),0)::int AS r FROM payments WHERE kind = 'reembolso' AND at > now() - make_interval(days => $1)`, [days]);
-  return { days, by_day: byDay.rows, top: top.rows, by_source: bySource.rows, totals: { ...sums.rows[0], reembolsos: refunds.rows[0].r } };
+  const prof = await d.query(`SELECT COALESCE(sum(oi.qty * (oi.unit_cents - oi.costo_cents)) FILTER (WHERE oi.costo_cents IS NOT NULL),0)::int AS ganancia,
+      COALESCE(sum(oi.qty * oi.unit_cents) FILTER (WHERE oi.costo_cents IS NOT NULL),0)::int AS ventas_con_costo, COALESCE(sum(oi.qty * oi.unit_cents),0)::int AS ventas_productos
+    FROM order_items oi JOIN orders o ON o.id = oi.order_id WHERE o.paid_at > now() - make_interval(days => $1) AND o.status <> 'refunded'`, [days]);
+  return { days, by_day: byDay.rows, top: top.rows, by_source: bySource.rows, totals: { ...sums.rows[0], reembolsos: refunds.rows[0].r }, ganancia: prof.rows[0] };
 }
 
 /* ---------- Ajustes ---------- */
@@ -339,10 +461,18 @@ module.exports = async (req, res) => {
       }
       case 'products': {
         const catalog = await S.getCatalog(d, { all: true });
-        return H.send(res, 200, { products: catalog.map((p) => ({ ...p, precio: p.precio_cents / 100, alumna: p.alumna_cents == null ? null : p.alumna_cents / 100 })) });
+        const settings = await S.getSettings(d);
+        return H.send(res, 200, {
+          products: catalog.map((p) => ({ ...p, precio: p.precio_cents / 100, alumna: p.alumna_cents == null ? null : p.alumna_cents / 100, costo: p.costo_cents == null ? null : p.costo_cents / 100, publico: S.publicProduct(p) })),
+          mostrar_navidad: settings.mostrar_navidad !== false
+        });
       }
       case 'product_save': { const r = await productSave(d, user, b); return H.send(res, r.error ? 400 : 200, r); }
-      case 'product_photo': { const r = await photoSave(d, user, b); return H.send(res, r.error ? 400 : 200, r); }
+      case 'image_add': { const r = await imageAdd(d, user, b); return H.send(res, r.error ? 400 : 200, r); }
+      case 'image_delete': { const r = await imageDelete(d, user, b); return H.send(res, r.error ? 400 : 200, r); }
+      case 'image_order': { const r = await imageOrder(d, user, b); return H.send(res, r.error ? 400 : 200, r); }
+      case 'image_variant': { const r = await imageVariant(d, user, b); return H.send(res, r.error ? 400 : 200, r); }
+      case 'variants_save': { const r = await variantsSave(d, user, b); return H.send(res, r.error ? 400 : 200, r); }
       case 'inventory_set': { const r = await inventorySet(d, user, b); return H.send(res, r.error ? 400 : 200, r); }
       case 'inventory_moves': {
         const r = await d.query('SELECT * FROM inventory_moves WHERE product_id = $1 ORDER BY at DESC LIMIT 50', [str(b.id, 60)]);

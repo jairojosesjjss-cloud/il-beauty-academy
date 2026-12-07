@@ -54,8 +54,8 @@ async function createCheckout(db, stripe, input) {
         [attempt, student ? student.id : null, modo, modo === 'entrega' ? String(input.zip) : null, q.subtotal_cents, q.discount_cents, d.delivery_cents, q.subtotal_cents + d.delivery_cents, lang, minutes])).rows[0];
       await tq('UPDATE orders SET number = $2 WHERE id = $1', [o.id, S.orderNumber(o.id)]);
       for (const l of q.lines) {
-        await tq('INSERT INTO order_items (order_id, product_id, variant, nombre, qty, regular_cents, unit_cents, rule) VALUES ($1,$2,$3,$4,$5,$6,$7,$8)',
-          [o.id, l.id, l.v, l.nombre, l.qty, l.regular_cents, l.unit_cents, l.rule]);
+        await tq('INSERT INTO order_items (order_id, product_id, variant, nombre, qty, regular_cents, unit_cents, rule, costo_cents) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9)',
+          [o.id, l.id, l.v, l.nombre, l.qty, l.regular_cents, l.unit_cents, l.rule, l.costo_cents]);
       }
       const any = await S.reserve(tq, o.id, q.lines);
       if (any) await tq(`UPDATE orders SET inventory_state = 'reserved' WHERE id = $1`, [o.id]);

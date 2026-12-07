@@ -50,6 +50,12 @@ const { Readable } = require('stream');
   [c, r] = await call(academia, 'GET', null, '/?curso=acrilico-basico');
   assert.equal(r.pagos, true); assert.equal(r.sesiones[0].disponibles, 2);
   const pol = r.politica_hash;
+  await adm({ action: 'ac_session_save', session: { id: sid, course_id: 'acrilico-basico', nombre: 'Grupo prueba', nombre_en: 'Test group', fechas: 'Fechas de prueba', horario: '9:00–2:00', capacidad: 2 } });
+  [c, r] = await call(academia, 'GET', null, '/?curso=acrilico-basico&lang=en');
+  assert.equal(r.sesiones[0].nombre, 'Test group');
+  [c, r] = await call(academia, 'GET', null, '/?curso=acrilico-basico');
+  assert.equal(r.sesiones[0].nombre, 'Grupo prueba');
+  ok('nombre del grupo en inglés en la versión en inglés');
   ok('grupo creado en el panel: 2 cupos visibles, pago habilitado');
 
   const base = { action: 'create', curso: 'acrilico-basico', session_id: sid, plan: 'deposito', nombre: 'Ana Prueba', email: 'ana@example.com', telefono: '(925) 555-0101', accept_policy: true, politica_hash: pol, expected_cents: 20000 };

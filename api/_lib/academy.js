@@ -57,7 +57,7 @@ async function publicInfo(db, courseId, lang, stripeOk) {
     impuesto: !!settings.cursos_cobrar_impuesto,
     curso: { id: c.id, nombre: lang === 'en' && c.name_en ? c.name_en : c.nombre, precio_cents: c.precio_cents, deposito_cents: c.deposito_cents },
     sesiones: rows.map((s) => ({
-      id: Number(s.id), nombre: s.nombre, fechas: lang === 'en' && s.fechas_en ? s.fechas_en : s.fechas,
+      id: Number(s.id), nombre: lang === 'en' && s.nombre_en ? s.nombre_en : s.nombre, fechas: lang === 'en' && s.fechas_en ? s.fechas_en : s.fechas,
       horario: lang === 'en' && s.horario_en ? s.horario_en : s.horario, inicio: s.inicio,
       disponibles: Math.max(0, s.capacidad - s.usados)
     })),
@@ -258,10 +258,10 @@ async function handleSessionEvent(db, stripe, type, s) {
 }
 
 async function emailData(db, e) {
-  const x = (await db.query(`SELECT c.nombre AS curso, c.name_en, s.nombre AS grupo, s.fechas, s.fechas_en, s.horario, s.horario_en
+  const x = (await db.query(`SELECT c.nombre AS curso, c.name_en, s.nombre AS grupo, s.nombre_en AS grupo_en, s.fechas, s.fechas_en, s.horario, s.horario_en
     FROM course_sessions s JOIN courses c ON c.id = s.course_id WHERE s.id = $1`, [e.session_id])).rows[0] || {};
   const en = e.lang === 'en';
-  return { ...e, curso: en && x.name_en ? x.name_en : x.curso, grupo: x.grupo, fechas: en && x.fechas_en ? x.fechas_en : x.fechas, horario: en && x.horario_en ? x.horario_en : x.horario };
+  return { ...e, curso: en && x.name_en ? x.name_en : x.curso, grupo: en && x.grupo_en ? x.grupo_en : x.grupo, fechas: en && x.fechas_en ? x.fechas_en : x.fechas, horario: en && x.horario_en ? x.horario_en : x.horario };
 }
 async function sendEmails(db, e, ref, kind) {
   const data = await emailData(db, e);
@@ -332,20 +332,20 @@ async function sessionSave(d, user, b) {
   if (!Number.isInteger(cap) || cap < 1 || cap > 100) return { error: 'capacidad' };
   const inicio = s.inicio ? String(s.inicio).slice(0, 10) : null;
   if (inicio && !/^\d{4}-\d{2}-\d{2}$/.test(inicio)) return { error: 'inicio' };
-  const vals = [course.id, nombre, fechas, str(s.fechas_en, 200) || null, str(s.horario, 200) || null, str(s.horario_en, 200) || null, inicio, cap, s.activo !== false, str(s.notas, 500) || null];
+  const vals = [course.id, nombre, fechas, str(s.fechas_en, 200) || null, str(s.horario, 200) || null, str(s.horario_en, 200) || null, inicio, cap, s.activo !== false, str(s.notas, 500) || null, str(s.nombre_en, 80) || null];
   if (s.id) {
     return d.tx(async (tq) => {
       const before = (await tq('SELECT * FROM course_sessions WHERE id = $1 FOR UPDATE', [int(s.id)])).rows[0];
       if (!before) return { error: 'not_found' };
       const used = await seatsUsed(tq, before.id);
       if (cap < used) return { error: 'below_used', used };
-      await tq(`UPDATE course_sessions SET course_id=$2, nombre=$3, fechas=$4, fechas_en=$5, horario=$6, horario_en=$7, inicio=$8, capacidad=$9, activo=$10, notas=$11, updated_at=now() WHERE id=$1`, [before.id].concat(vals));
+      await tq(`UPDATE course_sessions SET course_id=$2, nombre=$3, fechas=$4, fechas_en=$5, horario=$6, horario_en=$7, inicio=$8, capacidad=$9, activo=$10, notas=$11, nombre_en=$12, updated_at=now() WHERE id=$1`, [before.id].concat(vals));
       await tq('INSERT INTO audit_log (actor, action, entity, entity_id, data) VALUES ($1,$2,$3,$4,$5)', [user.username, 'grupo_editado', 'course_session', String(before.id),
-        JSON.stringify({ fechas: [before.fechas, fechas], capacidad: [before.capacidad, cap], activo: [before.activo, s.activo !== false] })]);
+        JSON.stringify({ nombre: [before.nombre, nombre], fechas: [before.fechas, fechas], capacidad: [before.capacidad, cap], activo: [before.activo, s.activo !== false] })]);
       return { ok: true, id: Number(before.id) };
     });
   }
-  const r = await d.query(`INSERT INTO course_sessions (course_id, nombre, fechas, fechas_en, horario, horario_en, inicio, capacidad, activo, notas) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) RETURNING id`, vals);
+  const r = await d.query(`INSERT INTO course_sessions (course_id, nombre, fechas, fechas_en, horario, horario_en, inicio, capacidad, activo, notas, nombre_en) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11) RETURNING id`, vals);
   await A.audit(d, user.username, 'grupo_creado', 'course_session', r.rows[0].id, { course: course.id, fechas, capacidad: cap });
   return { ok: true, id: Number(r.rows[0].id) };
 }

@@ -54,8 +54,9 @@
     var badge = out ? '<span class="pc-badge">' + L('Agotado', 'Sold out') + '</span>'
       : p.alumna ? '<span class="pc-badge gold">' + L('Precio alumna', 'Student price') + '</span>'
       : p.encargo ? '<span class="pc-badge">' + L('Por encargo', 'Special order') + '</span>' : '';
-    var img = p.foto
-      ? '<img src="' + esc(p.foto) + '" alt="' + esc(nm(p)) + '" width="600" height="600" loading="lazy" decoding="async"/>'
+    var src = (picked[p.id] && p.fotos_var && p.fotos_var[picked[p.id]]) || p.foto;
+    var img = src
+      ? '<img src="' + esc(src) + '" alt="' + esc(nm(p)) + '" width="600" height="600" loading="lazy" decoding="async"/>'
       : '<div class="pc-ph">' + icon(c.icono) + '</div>';
     var vars = '';
     if (p.variantes && p.variantes.length && !out) {
@@ -352,6 +353,9 @@
         $$('.pc-var button', el).forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-var') === v)); });
         $('.pc-var', el).classList.remove('need'); $('.pc-hint', el).hidden = true;
         $('[data-add]', el).textContent = L('Agregar al carrito', 'Add to cart');
+        // Foto de la variante elegida (si existe)
+        var pv = prod(id), im = $('.pc-img img', el), vs = pv && pv.fotos_var && pv.fotos_var[v];
+        if (im && (vs || pv.foto)) im.src = vs || pv.foto;
       });
       return;
     }
@@ -426,7 +430,25 @@
   window.addEventListener('resize', navH); navH();
 
   renderLang();
-  refresh();
+  // Vista previa desde el panel (/tienda/?vista=1): muestra el producto en edición tal como se vería, sin carrito ni pagos
+  var VISTA = /[?&]vista=1/.test(location.search) && window.parent !== window;
+  if (VISTA) {
+    T.PAGOS = false; T.MOSTRAR_NAVIDAD = true; save = function () {};
+    var bar = document.createElement('div');
+    bar.style.cssText = 'position:sticky;top:0;z-index:400;background:#14110d;color:#fff;text-align:center;font:600 .78rem Montserrat,sans-serif;padding:.55rem 1rem';
+    bar.textContent = 'Vista previa del panel · el diseño final de la tienda aún no está aprobado';
+    document.body.insertBefore(bar, document.body.firstChild);
+    document.addEventListener('click', function (e) { if (e.target.closest('[data-add], .s-cart, #c-send, .c-pay')) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
+    window.addEventListener('message', function (e) {
+      if (e.origin !== location.origin || !e.data || e.data.type !== 'il-vista' || !e.data.producto) return;
+      T.PRODUCTOS = [e.data.producto];
+      cats = T.CATEGORIAS.slice();
+      renderAll();
+      var el = document.querySelector('#grid .pc') || document.querySelector('.pc');
+      if (el) el.scrollIntoView({ block: 'center' });
+    });
+    window.parent.postMessage({ type: 'il-vista-lista' }, location.origin);
+  } else refresh();
   // Al volver de un pago cancelado: se libera lo apartado y se abre el carrito
   if (/[?&]carrito=1/.test(location.search)) {
     if (st.att) { post({ action: 'cancel', attempt: st.att.id }, '/api/checkout').catch(function () {}); st.att = null; save(); }

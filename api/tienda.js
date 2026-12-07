@@ -18,11 +18,15 @@ module.exports = async (req, res) => {
   }
 
   try {
-    if (req.method === 'GET' && H.query(req).foto) {
-      const ph = (await d.query('SELECT data, mime, updated_at FROM product_photos WHERE product_id = $1', [String(H.query(req).foto)])).rows[0];
+    if (req.method === 'GET' && H.query(req).img) {
+      // Fotos de la galería: la URL de cada foto nunca cambia (al reemplazarla se crea otra id), por eso se guardan en caché un año
+      const id = Number(H.query(req).img);
+      if (!Number.isInteger(id) || id <= 0) { res.statusCode = 404; return res.end(); }
+      const thumb = H.query(req).s === 't';
+      const ph = (await d.query(`SELECT ${thumb ? 'COALESCE(thumb, data)' : 'data'} AS data, mime FROM product_images WHERE id = $1`, [id])).rows[0];
       if (!ph) { res.statusCode = 404; return res.end(); }
       res.setHeader('Content-Type', ph.mime);
-      res.setHeader('Cache-Control', 'public, max-age=31536000, immutable'); // la URL lleva ?v= con la fecha
+      res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
       return res.end(Buffer.from(ph.data));
     }
     if (req.method === 'GET') {
