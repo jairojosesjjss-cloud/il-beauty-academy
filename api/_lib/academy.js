@@ -536,7 +536,7 @@ async function refund(d, stripe, user, b) {
   if (!Number.isFinite(amount) || amount <= 0 || amount > max) return { error: 'amount', max };
   let ref = null;
   if (p.method === 'stripe' && /^pi_/.test(p.stripe_ref || '')) {
-    const r = await stripe.refunds.create({ payment_intent: p.stripe_ref, amount, metadata: { enrollment_id: String(id), by: user.username } }, { idempotencyKey: 'il-crefund-' + p.id + '-' + amount + '-' + prev });
+    const r = await stripe.refunds.create({ payment_intent: p.stripe_ref, amount, metadata: { enrollment_id: String(id), by: user.username } }, { idempotencyKey: 'il-crefund-' + p.stripe_ref + '-' + amount + '-' + prev });
     ref = r.id;
   }
   const method = ref ? 'stripe' : (METHODS.indexOf(b.method) >= 0 ? b.method : p.method === 'stripe' ? 'otro' : p.method);
