@@ -1,0 +1,9 @@
+{
+  "name": "il-beauty-academy",
+  "private": true,
+  "description": "Sitio estático de IL Beauty Academy con funciones de Vercel en /api",
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "stripe": "23.2.0"
+  }
+}
