@@ -2,7 +2,7 @@
 //
 // Primer acceso: en Vercel (solo Preview por ahora) se crean dos variables temporales
 //   ADMIN_PASS_LORENA   contraseña inicial de Lorena (usuario: lorena)
-//   ADMIN_PASS_JAIRO    contraseña inicial de Jairo  (usuario: jairo)
+//   ADMIN_PASS_JAIRO    opcional: contraseña inicial de Jairo (usuario: jairo); sin ella esa cuenta no existe
 // Al entrar por primera vez se guarda solo un hash (scrypt) en la base. Luego cada quien
 // cambia su contraseña en el panel y las variables se pueden borrar.
 'use strict';
@@ -28,7 +28,11 @@ function checkPassword(pw, stored) {
 function safeEq(a, b) { const x = Buffer.from(String(a)), y = Buffer.from(String(b)); return x.length === y.length && crypto.timingSafeEqual(x, y); }
 
 async function ensureUsers(db) {
-  for (const u of USERS) await db.query('INSERT INTO admin_users (username, nombre) VALUES ($1,$2) ON CONFLICT (username) DO NOTHING', [u.username, u.nombre]);
+  // Solo se crea la cuenta cuya contraseña inicial existe en Vercel (la de Jairo es opcional)
+  for (const u of USERS) {
+    if (!process.env[u.env]) continue;
+    await db.query('INSERT INTO admin_users (username, nombre) VALUES ($1,$2) ON CONFLICT (username) DO NOTHING', [u.username, u.nombre]);
+  }
 }
 
 async function login(db, username, password) {

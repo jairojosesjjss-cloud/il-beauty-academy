@@ -113,7 +113,7 @@
   /* ---------- Inicio de sesión ---------- */
   function renderLogin() {
     app.innerHTML = '<div class="login"><div class="brand">IL BEAUTY</div><p>Panel privado · tienda y academia</p>' +
-      '<form class="card" id="lf"><div class="field"><label for="lu">Usuario</label><select id="lu" class="in"><option value="lorena">Lorena</option><option value="jairo">Jairo</option></select></div>' +
+      '<form class="card" id="lf"><div class="field"><label for="lu">Usuario</label><input id="lu" class="in" autocomplete="username" autocapitalize="none" spellcheck="false" required></div>' +
       '<div class="field"><label for="lp">Contraseña</label><input id="lp" class="in" type="password" autocomplete="current-password" required></div>' +
       '<button class="btn block" type="submit">Entrar</button></form></div>';
     $('#lf').onsubmit = function (e) {
