@@ -206,9 +206,10 @@ async function sendOrderEmails(db, order) {
 
 // Procesa eventos de sesiones de Checkout de la tienda (idempotente)
 async function handleSessionEvent(db, stripe, type, s) {
-  const orderId = Number(s.metadata && s.metadata.order_id) ||
-    ((await db.query('SELECT id FROM orders WHERE stripe_session_id = $1', [s.id])).rows[0] || {}).id;
-  if (!orderId) return { ignored: 'no_order' };
+  // La sesión debe ser la que esta base guardó (ignora sesiones de otro entorno con la misma cuenta de Stripe)
+  const orderId = Number(((await db.query('SELECT id FROM orders WHERE stripe_session_id = $1', [s.id])).rows[0] || {}).id);
+  if (!orderId) return { ignored: 'unknown_session' };
+  if (s.metadata && s.metadata.order_id && Number(s.metadata.order_id) !== orderId) return { ignored: 'metadata_mismatch' };
   if (type === 'checkout.session.completed' || type === 'checkout.session.async_payment_succeeded') {
     if (s.payment_status === 'unpaid') {
       await db.query(`UPDATE orders SET status = 'processing_payment', updated_at = now() WHERE id = $1 AND status = 'pending_payment'`, [orderId]);

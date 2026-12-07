@@ -224,9 +224,18 @@ async function applyPayment(tq, enrollmentId, p) {
 
 async function handleSessionEvent(db, stripe, type, s) {
   const md = s.metadata || {};
-  const id = Number(md.enrollment_id) || ((await db.query('SELECT id FROM enrollments WHERE stripe_session_id = $1', [s.id])).rows[0] || {}).id;
-  if (!id) return { ignored: 'no_enrollment' };
   const isBalance = md.pago === 'saldo';
+  // La sesión debe ser la que esta base guardó. Así se ignoran sesiones de otro entorno
+  // (pruebas locales u otro Preview) que comparten la misma cuenta de Stripe.
+  let id, linkId = null;
+  if (isBalance) {
+    const l = (await db.query('SELECT id, enrollment_id FROM enrollment_links WHERE stripe_session_id = $1', [s.id])).rows[0];
+    if (l) { id = Number(l.enrollment_id); linkId = Number(l.id); }
+  } else {
+    id = Number(((await db.query('SELECT id FROM enrollments WHERE stripe_session_id = $1', [s.id])).rows[0] || {}).id);
+  }
+  if (!id) return { ignored: 'unknown_session' };
+  if (md.enrollment_id && Number(md.enrollment_id) !== id) return { ignored: 'metadata_mismatch' };
   if (type === 'checkout.session.completed' || type === 'checkout.session.async_payment_succeeded') {
     if (s.payment_status === 'unpaid') {
       if (!isBalance) await db.query(`UPDATE enrollments SET status = 'processing_payment', updated_at = now() WHERE id = $1 AND status = 'pending_payment'`, [id]);
@@ -238,7 +247,7 @@ async function handleSessionEvent(db, stripe, type, s) {
     const amount = s.amount_subtotal != null ? s.amount_subtotal : (s.amount_total || 0) - tax;
     const r = await db.tx(async (tq) => {
       const out = await applyPayment(tq, id, { kind: isBalance ? 'saldo' : (md.pago === 'deposito' ? 'deposito' : 'completo'), amount, method: 'stripe', ref: pi || s.id, pi, telefono: cd.phone, note: tax ? 'Impuesto ' + money(tax) : null });
-      if (isBalance && md.link_id) await tq(`UPDATE enrollment_links SET status = 'paid' WHERE id = $1`, [Number(md.link_id)]);
+      if (linkId) await tq(`UPDATE enrollment_links SET status = 'paid' WHERE id = $1`, [linkId]);
       return out;
     });
     if (r && !r.already) await sendEmails(db, r.enrollment, r.paymentId, isBalance ? 'saldo' : 'inscripcion');
