@@ -516,6 +516,7 @@ fbq('track','PageView');
           <h3>Curso Profesional de Pedicura en Seco</h3>
           <div class="course-sub">3 días seguidos o 1 por semana · 5 horas por día · Inicia el 11 de enero · Grupos de 4 · Cupos limitados</div>
           <div class="course-price">$1,250</div>
+          <div class="ins" id="inscripcion" data-curso="pedicura-en-seco" hidden></div>
           <p class="course-short">Aprende la pedicura en seco, la técnica moderna que hoy piden las clientas más exigentes. Apta para principiantes y profesionales, dominarás bioseguridad, exfoliación, corrección de errores y acabados de larga duración con máxima higiene. Perfecciona tu técnica con los más altos estándares de higiene.</p>
           <input type="checkbox" id="pedicura-toggle" class="curriculum-check"/>
           <label for="pedicura-toggle" class="curriculum-btn">
@@ -736,6 +737,7 @@ document.querySelectorAll('.nav-links a').forEach(function(a){a.addEventListener
 })();
 </script>
 <script src="/lang.js?v=16"></script>
+<script src="/cursos/inscripcion.js?v=1"></script>
 <script>
 document.addEventListener('click', function (e) {
   var a = e.target.closest('a[href*="wa.me"], a[href*="whatsapp.com"], a[href^="sms:"]');

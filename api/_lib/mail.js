@@ -78,8 +78,10 @@ ${itemsTable(items, en)}${totals(o, en)}
     const L = (es, x) => en ? x : es;
     const saldo = e.precio_cents - e.pagado_cents;
     return {
-      subject: L(`Inscripción confirmada · ${e.curso} · IL Beauty Academy`, `Enrollment confirmed · ${e.curso} · IL Beauty Academy`),
-      html: layout(L('¡Tu lugar está apartado!', 'Your spot is reserved!'), `
+      subject: e.tipo === 'saldo'
+        ? L(`Pago recibido · ${e.curso} · IL Beauty Academy`, `Payment received · ${e.curso} · IL Beauty Academy`)
+        : L(`Inscripción confirmada · ${e.curso} · IL Beauty Academy`, `Enrollment confirmed · ${e.curso} · IL Beauty Academy`),
+      html: layout(e.tipo === 'saldo' ? L('Recibimos tu pago', 'We received your payment') : (saldo > 0 ? L('¡Tu lugar está apartado!', 'Your spot is reserved!') : L('¡Tu inscripción está completa!', 'Your enrollment is complete!')), `
 <p style="font-size:14px;line-height:1.7">${L('Hola', 'Hi')} ${esc(e.nombre.split(' ')[0])}, ${L('confirmamos tu inscripción', 'we confirmed your enrollment')} <b>${esc(e.number)}</b>.</p>
 <p style="font-size:14px;line-height:1.7"><b>${esc(e.curso)}</b><br>${esc(e.grupo)} · ${esc(e.fechas)}${e.horario ? '<br>' + esc(e.horario) : ''}</p>
 <p style="font-size:14px;line-height:1.7">${L('Pagado', 'Paid')}: <b>${money(e.pagado_cents)}</b> ${L('de', 'of')} ${money(e.precio_cents)}${saldo > 0 ? '<br>' + L('Saldo pendiente', 'Remaining balance') + ': <b>' + money(saldo) + '</b>' : ''}</p>
@@ -88,7 +90,7 @@ ${itemsTable(items, en)}${totals(o, en)}
   },
   enrollment_owner(e) {
     return {
-      subject: `Nueva inscripción ${e.number} · ${e.curso} · ${money(e.pagado_cents)}`,
+      subject: (e.tipo === 'saldo' ? 'Pago de curso ' : e.tipo === 'reenvio' ? 'Inscripción (reenvío) ' : 'Nueva inscripción ') + `${e.number} · ${e.curso} · pagado ${money(e.pagado_cents)}`,
       html: layout('Nueva inscripción pagada', `<p style="font-size:14px;line-height:1.7"><b>${esc(e.number)}</b> · ${esc(e.curso)} · ${esc(e.grupo)} (${esc(e.fechas)})<br>${esc(e.nombre)} · ${esc(e.email)} · ${esc(e.telefono || '')}<br>Pagado ${money(e.pagado_cents)} de ${money(e.precio_cents)} · Saldo ${money(e.precio_cents - e.pagado_cents)}</p>`)
     };
   }
