@@ -143,3 +143,29 @@ textarea.in{min-height:90px;resize:vertical;}
   .top .back{display:none;}
 }
 .lines .ln .badge{flex:none;align-self:center;}
+/* Etapa 5: ficha de producto */
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;}
+.kpis.prof{margin:.2rem 0 .8rem;}
+.kpis.prof .kpi b{font-size:1.35rem;}
+.stu-box{border:1px solid var(--line);border-radius:12px;padding:.8rem .9rem;background:#faf8f3;margin-top:.4rem;}
+.stu-h{display:flex;justify-content:space-between;align-items:center;font-size:.85rem;font-weight:600;}
+.stu-box input[type=range]{width:100%;accent-color:var(--ink);margin:.5rem 0;min-height:32px;}
+.stu-box input[type=range]:disabled{opacity:.4;}
+.ln2{display:flex;justify-content:space-between;gap:.6rem;font-size:.88rem;padding:.3rem 0;}
+.stu-box small{display:block;color:var(--gray);font-size:.75rem;margin-top:.3rem;}
+.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;margin-top:.6rem;}
+.gal-it{border:1px solid var(--line);border-radius:12px;padding:.45rem;background:#fff;display:flex;flex-direction:column;gap:.4rem;}
+.gal-ph{position:relative;aspect-ratio:1/1;border-radius:8px;overflow:hidden;background:#f1ece1;}
+.gal-ph img{width:100%;height:100%;object-fit:cover;display:block;}
+.gal-main{position:absolute;top:6px;left:6px;}
+.gal-var{min-height:38px;font-size:.85rem;padding:.3rem .5rem;}
+.gal-btns{display:flex;gap:.3rem;}
+.gal-btns .btn{flex:1;min-width:0;padding:.35rem 0;min-height:38px;}
+.gal-kb{font-size:.7rem;color:var(--gray);text-align:right;}
+.gal-add{aspect-ratio:1/1;border:1px dashed #cfc7b6;border-radius:12px;background:#faf8f3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4rem;color:var(--gray);font-size:.8rem;cursor:pointer;}
+.var-row{border-top:1px solid var(--line);padding:.8rem 0 .3rem;}
+.var-row:first-of-type{border-top:0;}
+.var-h{display:flex;align-items:center;gap:.5rem;margin-bottom:.4rem;flex-wrap:wrap;}
+.var-h small{color:var(--warn);font-size:.75rem;}
+.var-m{margin-left:auto;}
+@media (min-width:700px){.gal{grid-template-columns:repeat(3,minmax(0,1fr));}}

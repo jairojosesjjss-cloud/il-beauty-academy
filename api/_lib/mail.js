@@ -11,6 +11,8 @@ function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, (c) => (
 
 function configured() { return !!process.env.RESEND_API_KEY; }
 function from() { return process.env.MAIL_FROM || 'IL Beauty Academy <onboarding@resend.dev>'; }
+// Las respuestas de las clientas llegan al Gmail de la academia (pedidos@ solo envía)
+function replyTo() { return process.env.MAIL_REPLY_TO || 'ilbeautyacademy.com@gmail.com'; }
 
 function layout(title, body) {
   return `<!doctype html><html><body style="margin:0;background:#F8F5EF;font-family:Helvetica,Arial,sans-serif;color:#171510">
@@ -113,7 +115,7 @@ async function sendOnce(db, kind, ref, to, payload) {
     const r = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: { Authorization: 'Bearer ' + process.env.RESEND_API_KEY, 'Content-Type': 'application/json', 'Idempotency-Key': (kind + '-' + ref + '-' + to).slice(0, 256) },
-      body: JSON.stringify({ from: from(), to: [to], subject: payload.subject, html: payload.html })
+      body: JSON.stringify({ from: from(), to: [to], reply_to: replyTo(), subject: payload.subject, html: payload.html })
     });
     if (!r.ok) { const t = await r.text(); await mark('error', ('HTTP ' + r.status + ' ' + t).slice(0, 500)); return 'error'; }
     await mark('sent');
@@ -131,7 +133,7 @@ async function sendDirect(to, payload) {
     const r = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: { Authorization: 'Bearer ' + process.env.RESEND_API_KEY, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ from: from(), to: [to], subject: payload.subject, html: payload.html })
+      body: JSON.stringify({ from: from(), to: [to], reply_to: replyTo(), subject: payload.subject, html: payload.html })
     });
     return r.ok ? 'sent' : 'error';
   } catch (e) { return 'error'; }

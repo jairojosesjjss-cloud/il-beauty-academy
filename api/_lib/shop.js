@@ -20,26 +20,38 @@ async function getCatalog(db, opts) {
   const all = opts && opts.all;
   const p = await db.query(`SELECT * FROM products ${all ? '' : 'WHERE activo'} ORDER BY orden, id`);
   const inv = await db.query('SELECT * FROM inventory');
-  const byP = {};
+  const imgs = await db.query('SELECT id, product_id, variant, orden, bytes FROM product_images ORDER BY product_id, orden, id');
+  const byP = {}, imP = {};
   inv.rows.forEach((i) => { (byP[i.product_id] = byP[i.product_id] || []).push(i); });
+  imgs.rows.forEach((i) => { (imP[i.product_id] = imP[i.product_id] || []).push({ id: Number(i.id), variant: i.variant || null, orden: i.orden, bytes: i.bytes }); });
   return p.rows.map((row) => {
     const variantes = typeof row.variantes === 'string' ? JSON.parse(row.variantes) : (row.variantes || []);
     const stock = {};
     (byP[row.id] || []).forEach((i) => {
-      stock[i.variant] = i.track ? { track: true, available: Math.max(0, i.stock - i.reserved), stock: i.stock, reserved: i.reserved, low: i.low_threshold } : { track: false };
+      // costo/sku/barcode son internos: publicProduct no los incluye
+      const extra = { costo: i.costo_cents, sku: i.sku, barcode: i.barcode };
+      stock[i.variant] = i.track ? { track: true, available: Math.max(0, i.stock - i.reserved), stock: i.stock, reserved: i.reserved, low: i.low_threshold, ...extra } : { track: false, low: i.low_threshold, ...extra };
     });
-    return { ...row, variantes, stock };
+    return { ...row, variantes, stock, images: imP[row.id] || [] };
   });
 }
+
+const imgUrl = (id, thumb) => '/api/tienda?img=' + id + (thumb ? '&s=t' : '');
 
 // Versión pública (sin datos internos de inventario)
 function publicProduct(p) {
   const st = {};
   Object.entries(p.stock || {}).forEach(([v, s]) => { st[v] = s.track ? { available: s.available } : null; });
+  const images = p.images || [];
+  const fotosVar = {};
+  images.forEach((i) => { if (i.variant && !fotosVar[i.variant]) fotosVar[i.variant] = imgUrl(i.id); });
   return {
     id: p.id, categoria: p.categoria, nombre: p.nombre, name_en: p.name_en, desc: p.descr, desc_en: p.descr_en,
     precio: p.precio_cents / 100, alumna: p.alumna_cents != null ? p.alumna_cents / 100 : undefined,
-    curso: p.curso, curso_en: p.curso_en, variantes: p.variantes, encargo: p.encargo, foto: p.foto,
+    curso: p.curso, curso_en: p.curso_en, variantes: p.variantes, encargo: p.encargo,
+    foto: images.length ? imgUrl(images[0].id) : p.foto,
+    fotos: images.map((i) => ({ src: imgUrl(i.id), thumb: imgUrl(i.id, true), v: i.variant || undefined })),
+    fotos_var: fotosVar,
     disponible: p.disponible, stock: st
   };
 }
@@ -123,7 +135,9 @@ function quote(catalog, items, student, settings, opts) {
     }
     subtotal += unit * qty;
     regularTotal += regular * qty;
-    lines.push({ id: p.id, v, qty, regular_cents: regular, unit_cents: unit, rule, nombre: p.nombre, name_en: p.name_en, encargo: p.encargo, alumna_cents: p.alumna_cents });
+    const vc = p.stock && p.stock[v] && p.stock[v].costo;
+    lines.push({ id: p.id, v, qty, regular_cents: regular, unit_cents: unit, rule, nombre: p.nombre, name_en: p.name_en, encargo: p.encargo, alumna_cents: p.alumna_cents,
+      costo_cents: vc != null ? vc : (p.costo_cents != null ? p.costo_cents : null) });
   }
   return { lines, subtotal_cents: subtotal, discount_cents: regularTotal - subtotal, regular_cents: regularTotal };
 }
@@ -194,7 +208,7 @@ async function commitInventory(q, orderId, actor) {
 function orderNumber(id) { return 'IL-' + (1000 + Number(id)); }
 
 module.exports = {
-  getSettings, getCatalog, publicProduct, quote, deliveryCheck,
+  imgUrl, getSettings, getCatalog, publicProduct, quote, deliveryCheck,
   studentByToken, startStudentVerification, finishStudentVerification, normEmail, normCode,
   reserve, release, commitInventory, orderNumber, MAX_QTY
 };

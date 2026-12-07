@@ -289,5 +289,35 @@ CREATE TABLE IF NOT EXISTS enrollment_links (
   created_at timestamptz NOT NULL DEFAULT now()
 );
 CREATE INDEX IF NOT EXISTS payments_enroll_idx ON payments (enrollment_id);
+-- Etapa 5 (catálogo): costo, SKU, código de barras, galería y fotos por variante. Solo agrega; no borra datos.
+ALTER TABLE products ADD COLUMN IF NOT EXISTS costo_cents integer CHECK (costo_cents >= 0);   -- privado: nunca sale en /api/tienda
+ALTER TABLE products ADD COLUMN IF NOT EXISTS sku text;
+ALTER TABLE products ADD COLUMN IF NOT EXISTS barcode text;
+ALTER TABLE inventory ADD COLUMN IF NOT EXISTS costo_cents integer CHECK (costo_cents >= 0);  -- null = usa el costo del producto
+ALTER TABLE inventory ADD COLUMN IF NOT EXISTS sku text;
+ALTER TABLE inventory ADD COLUMN IF NOT EXISTS barcode text;
+ALTER TABLE order_items ADD COLUMN IF NOT EXISTS costo_cents integer;                          -- costo al momento de la venta (reportes)
+CREATE TABLE IF NOT EXISTS product_images (
+  id bigserial PRIMARY KEY,
+  product_id text NOT NULL REFERENCES products(id) ON DELETE CASCADE,
+  variant text,                                     -- null = foto general; texto = foto de esa variante
+  data bytea NOT NULL,                              -- WebP hasta 1200 px
+  thumb bytea,                                      -- WebP 400 px para listados
+  mime text NOT NULL,
+  bytes integer NOT NULL DEFAULT 0,
+  orden integer NOT NULL DEFAULT 0,                 -- la primera (orden más bajo) es la principal
+  actor text,
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS product_images_idx ON product_images (product_id, orden, id);
+CREATE INDEX IF NOT EXISTS course_sessions_course_idx ON course_sessions (course_id);
+ALTER TABLE course_sessions ADD COLUMN IF NOT EXISTS nombre_en text;
+-- Fotos de la versión anterior (una por producto) pasan a la galería, una sola vez
+WITH old AS (DELETE FROM product_photos RETURNING product_id, data, mime),
+moved AS (
+  INSERT INTO product_images (product_id, data, mime, bytes, orden, actor)
+  SELECT product_id, data, mime, length(data), 0, 'migración' FROM old RETURNING id, product_id
+)
+UPDATE products p SET foto = '/api/tienda?img=' || m.id FROM moved m WHERE p.id = m.product_id;
 `;
 module.exports = { SQL };

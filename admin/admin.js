@@ -33,7 +33,8 @@
     email_exists: 'Ya existe una alumna con ese correo.', pct: 'El descuento debe estar entre 0 y 50%.', entrega: 'Revisa la configuración de entregas (montos y ZIPs).',
     aviso_email: 'Correo de avisos no válido.', reserva_minutos: 'La reserva debe durar entre 30 y 120 minutos.', weak: 'La contraseña nueva debe tener al menos 10 caracteres.',
     wrong: 'La contraseña actual no es correcta.', not_paid: 'El pedido no está pagado.', db: 'La base de datos no está disponible.', server: 'Error del servidor. Intenta de nuevo.',
-    network: 'Sin conexión. Revisa tu internet.', not_found: 'No encontrado.', academy_pending: 'La sección de academia se activa en la siguiente etapa.'
+    network: 'Sin conexión. Revisa tu internet.', not_found: 'No encontrado.', academy_pending: 'La sección de academia se activa en la siguiente etapa.', costo: 'El costo no es válido.', sku: 'SKU no válido.', barcode: 'Código de barras no válido (8 a 14 dígitos).',
+    sku_exists: 'Ese SKU ya está en uso.', barcode_exists: 'Ese código de barras ya está en uso.', max_images: 'Máximo 15 fotos por producto.', order: 'El orden de las fotos cambió; recarga la página.'
   };
   function errMsg(e) { return ERR[e && e.error] || ERR[e] || ('Error: ' + (e && e.error || e)); }
 
@@ -340,28 +341,72 @@
   };
 
   /* ---------- Productos ---------- */
+  // Existencias resumidas de un producto (para listado y filtros)
+  function stockInfo(p) {
+    var keys = p.variantes && p.variantes.length ? p.variantes : [''];
+    var rows = keys.map(function (v) { var s = p.stock[v] || { track: false }; return { v: v, s: s }; });
+    var tracked = rows.filter(function (r) { return r.s.track; });
+    var total = tracked.reduce(function (a, r) { return a + r.s.available; }, 0);
+    var untracked = rows.length - tracked.length;
+    var low = tracked.some(function (r) { return r.s.available > 0 && r.s.available <= r.s.low; });
+    var zero = tracked.filter(function (r) { return r.s.available === 0; }).length;
+    var out = !p.disponible || (tracked.length > 0 && untracked === 0 && total === 0);
+    var txt = !tracked.length ? 'Sin control de existencias'
+      : (keys.length > 1 ? rows.map(function (r) { return (r.v || 'Única') + ' ' + (r.s.track ? r.s.available : '—'); }).join(' · ') : total + ' disponibles');
+    return { tracked: tracked.length, total: total, low: low, zero: zero, out: out, txt: txt };
+  }
+  function thumbOf(p) { return p.images && p.images.length ? '/api/tienda?img=' + p.images[0].id + '&s=t' : p.foto; }
+  function marginTxt(precioC, costoC) {
+    if (costoC == null || !precioC) return null;
+    var g = precioC - costoC; return { g: g, pct: Math.round(g / precioC * 1000) / 10 };
+  }
+
+  var PFILTERS = [['todos', 'Todos'], ['activos', 'Activos'], ['ocultos', 'Ocultos'], ['agotados', 'Agotados'], ['pocas', 'Pocas existencias'], ['encargo', 'Por encargo'], ['sinfoto', 'Sin foto'], ['sincosto', 'Sin costo']];
+  function pFilter(p, f) {
+    var si = stockInfo(p);
+    if (f === 'activos') return p.activo && !si.out;
+    if (f === 'ocultos') return !p.activo;
+    if (f === 'agotados') return si.out || si.zero > 0;
+    if (f === 'pocas') return si.low;
+    if (f === 'encargo') return p.encargo;
+    if (f === 'sinfoto') return !(p.images && p.images.length) && !p.foto;
+    if (f === 'sincosto') { var vc = Object.keys(p.stock).some(function (k) { return p.stock[k].costo != null; }); return p.costo_cents == null && !vc; }
+    return true;
+  }
+
   VIEWS.productos = function () {
     loading('Productos');
     api('products').then(function (j) {
       CACHE.products = j.products;
-      var cat = CACHE.pcat || '';
+      var f = CACHE.pf || 'todos', cat = CACHE.pcat || '';
       var draw = function () {
         var q = (CACHE.pq || '').toLowerCase();
-        var list = j.products.filter(function (p) { return (!cat || p.categoria === cat) && (!q || (p.nombre + ' ' + p.id).toLowerCase().indexOf(q) >= 0); });
+        var base = j.products.filter(function (p) {
+          if (cat && p.categoria !== cat) return false;
+          if (!q) return true;
+          var codes = [p.sku, p.barcode].concat(Object.keys(p.stock).map(function (k) { return (p.stock[k].sku || '') + ' ' + (p.stock[k].barcode || ''); }));
+          return (p.nombre + ' ' + p.id + ' ' + codes.join(' ')).toLowerCase().indexOf(q) >= 0;
+        });
+        PFILTERS.forEach(function (x) { var b = $('[data-f="' + x[0] + '"]'); if (b) b.querySelector('small').textContent = base.filter(function (p) { return pFilter(p, x[0]); }).length; });
+        var list = base.filter(function (p) { return pFilter(p, f); });
         $('#pl').innerHTML = list.length ? '<ul class="list">' + list.map(function (p) {
-          var tracked = Object.keys(p.stock).map(function (k) { return p.stock[k]; }).filter(function (s) { return s.track; });
-          var total = tracked.reduce(function (a, s) { return a + s.available; }, 0);
-          var stockTxt = tracked.length ? total + ' disponibles' : 'Sin control de inventario';
-          var badge = !p.activo ? '<span class="badge b-off">Oculto</span>' : (!p.disponible ? '<span class="badge b-bad">Agotado</span>' : (tracked.length && total === 0 ? '<span class="badge b-bad">Sin existencias</span>' : '<span class="badge b-ok">Activo</span>'));
-          return '<li><a class="row" href="#/producto/' + encodeURIComponent(p.id) + '"><span class="thumb">' + (p.foto ? '<img loading="lazy" src="' + esc(p.foto) + '" alt="">' : ico('box')) + '</span><span class="grow"><span class="t">' + esc(p.nombre) + '</span><span class="s">' + esc(CATS[p.categoria] || p.categoria) + ' · ' + stockTxt + '</span></span><span class="r">' + money(p.precio * 100) + '<br>' + badge + '</span>' + ico('chev', 'chev') + '</a></li>';
-        }).join('') + '</ul>' : '<div class="empty">No hay productos.</div>';
+          var si = stockInfo(p), m = marginTxt(p.precio_cents, p.costo_cents);
+          var badge = !p.activo ? '<span class="badge b-off">Oculto</span>' : si.out ? '<span class="badge b-bad">Agotado</span>' : si.low || si.zero ? '<span class="badge b-reserved">Pocas existencias</span>' : '<span class="badge b-ok">Activo</span>';
+          var th = thumbOf(p);
+          return '<li><a class="row" href="#/producto/' + encodeURIComponent(p.id) + '"><span class="thumb">' + (th ? '<img loading="lazy" src="' + esc(th) + '" alt="">' : ico('box')) + '</span>' +
+            '<span class="grow"><span class="t">' + esc(p.nombre) + (p.encargo ? ' <small style="color:var(--gray)">· encargo</small>' : '') + '</span><span class="s">' + esc(CATS[p.categoria] || p.categoria) + ' · ' + esc(si.txt) + '</span>' +
+            (p.sku ? '<span class="s mono" style="font-size:.72rem">SKU ' + esc(p.sku) + '</span>' : '') + '</span>' +
+            '<span class="r">' + money(p.precio_cents) + (m ? '<br><small style="color:' + (m.g >= 0 ? 'var(--ok)' : 'var(--bad)') + '">margen ' + m.pct + '%</small>' : '') + '<br>' + badge + '</span>' + ico('chev', 'chev') + '</a></li>';
+        }).join('') + '</ul>' : '<div class="empty">No hay productos con este filtro.</div>';
       };
       shell('Productos <small>' + j.products.length + '</small><span class="spacer"></span><a class="btn small" href="#/producto/nuevo">' + ico('plus') + 'Agregar</a>',
-        '<div class="searchbar">' + ico('search') + '<input id="pq" type="search" placeholder="Buscar producto" value="' + esc(CACHE.pq || '') + '"></div>' +
-        '<div class="tabs"><button data-c="" aria-pressed="' + !cat + '">Todos</button>' + Object.keys(CATS).map(function (c) { return '<button data-c="' + c + '" aria-pressed="' + (cat === c) + '">' + CATS[c] + '</button>'; }).join('') + '</div>' +
+        '<div class="searchbar">' + ico('search') + '<input id="pq" type="search" placeholder="Buscar nombre, SKU o código de barras" value="' + esc(CACHE.pq || '') + '"></div>' +
+        '<div class="tabs">' + PFILTERS.map(function (x) { return '<button data-f="' + x[0] + '" aria-pressed="' + (f === x[0]) + '">' + x[1] + ' <small style="opacity:.7"></small></button>'; }).join('') + '</div>' +
+        '<div class="field" style="max-width:260px"><select id="pcat" class="in" aria-label="Categoría"><option value="">Todas las categorías</option>' + Object.keys(CATS).map(function (c) { return '<option value="' + c + '"' + (cat === c ? ' selected' : '') + '>' + CATS[c] + '</option>'; }).join('') + '</select></div>' +
         '<div class="card flush" id="pl"></div>');
       $('#pq').oninput = function (e) { CACHE.pq = e.target.value; draw(); };
-      $$('[data-c]').forEach(function (b) { b.onclick = function () { cat = CACHE.pcat = b.getAttribute('data-c'); $$('[data-c]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); draw(); }; });
+      $('#pcat').onchange = function (e) { cat = CACHE.pcat = e.target.value; draw(); };
+      $$('[data-f]').forEach(function (b) { b.onclick = function () { f = CACHE.pf = b.getAttribute('data-f'); $$('[data-f]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); draw(); }; });
       draw();
     }).catch(fail);
   };
@@ -370,64 +415,173 @@
     var id = decodeURIComponent(rawId || ''), isNew = id === 'nuevo';
     loading(isNew ? 'Nuevo producto' : 'Producto', 'productos');
     api('products').then(function (j) {
-      var p = isNew ? { id: '', nombre: '', categoria: 'geles', precio: '', alumna: null, variantes: [], stock: {}, disponible: true, activo: true, encargo: false } : j.products.filter(function (x) { return x.id === id; })[0];
+      var p = isNew ? { id: '', nombre: '', categoria: 'geles', precio: '', precio_cents: 0, alumna: null, costo: null, sku: '', barcode: '', variantes: [], stock: {}, images: [], disponible: true, activo: true, encargo: false } : j.products.filter(function (x) { return x.id === id; })[0];
       if (!p) { shell('Producto', '<div class="empty">No encontrado.</div>', { back: 'productos' }); return; }
-      var vars = p.variantes && p.variantes.length ? p.variantes : [''];
-      var inv = isNew ? '' : '<div class="card"><b>Inventario</b><p class="note">Activa el control para descontar existencias con cada venta. Las unidades “apartadas” están en pagos en curso.</p>' + vars.map(function (v, i) {
-        var s = p.stock[v] || { track: false };
-        return '<div class="inv-row" data-v="' + esc(v) + '"><div><span class="lbl">' + esc(v || 'Producto') + '</span><label class="check" style="padding:.3rem 0"><input type="checkbox" data-k="track"' + (s.track ? ' checked' : '') + '> Controlar existencias</label>' + (s.track && s.reserved ? '<small style="color:var(--gray)">' + s.reserved + ' apartada(s)</small>' : '') + '</div>' +
-          '<div class="field" style="margin:0"><label>Existencias</label><input class="in" data-k="stock" inputmode="numeric" value="' + (s.track ? s.stock : '') + '"></div>' +
-          '<div class="field" style="margin:0"><label>Alerta</label><input class="in" data-k="low" inputmode="numeric" value="' + (s.track ? s.low : 3) + '"></div></div>';
-      }).join('') + '<div class="btns"><button class="btn small" id="isv">Guardar inventario</button><button class="btn small alt" id="imv">Ver movimientos</button></div><div id="mvs"></div></div>';
+      var keys = p.variantes && p.variantes.length ? p.variantes : [''];
+      var hasVars = keys[0] !== '';
+      var images = p.images || [];
+      var f2 = function (c) { return c == null ? '' : (c / 100).toFixed(2); };
 
-      shell(isNew ? 'Nuevo producto' : esc(p.nombre),
-        '<div class="cols"><div><div class="card">' +
+      var gallery = isNew ? '' : '<div class="card"><b>Fotografías</b> <small style="color:var(--gray)">(' + images.length + ' de 15)</small>' +
+        '<p class="note">La primera es la foto principal. Usa las flechas para ordenarlas y asigna cada foto a un color o variante si corresponde. Se optimizan automáticamente (WebP, máximo 1200 px).</p>' +
+        '<div class="gal">' + images.map(function (im, i) {
+          return '<div class="gal-it" data-img="' + im.id + '"><div class="gal-ph"><img loading="lazy" src="/api/tienda?img=' + im.id + '&s=t" alt="">' + (i === 0 ? '<span class="badge b-ok gal-main">Principal</span>' : '') + '</div>' +
+            (hasVars ? '<select class="in gal-var" aria-label="Variante de la foto"><option value="">General</option>' + p.variantes.map(function (v) { return '<option' + (im.variant === v ? ' selected' : '') + '>' + esc(v) + '</option>'; }).join('') + '</select>' : '') +
+            '<div class="gal-btns"><button class="btn small alt" data-mv="-1" aria-label="Mover antes"' + (i === 0 ? ' disabled' : '') + '>◀</button>' +
+            (i > 0 ? '<button class="btn small alt" data-main title="Hacer principal">★</button>' : '') +
+            '<button class="btn small alt" data-mv="1" aria-label="Mover después"' + (i === images.length - 1 ? ' disabled' : '') + '>▶</button>' +
+            '<button class="btn small alt" data-del aria-label="Eliminar foto">✕</button></div>' +
+            '<small class="gal-kb">' + Math.round((im.bytes || 0) / 1024) + ' KB</small></div>';
+        }).join('') +
+        (images.length < 15 ? '<label class="gal-add" for="pf">' + ico('camera') + '<span>Agregar fotos</span></label>' : '') + '</div>' +
+        '<input type="file" id="pf" accept="image/*" multiple hidden></div>';
+
+      var variantsCard = isNew ? '' : '<div class="card"><b>' + (hasVars ? 'Variantes e inventario' : 'Inventario y códigos') + '</b>' +
+        '<p class="note">El costo de la variante es opcional; si lo dejas vacío se usa el costo del producto. “Apartadas” son unidades en pagos en curso.</p>' +
+        keys.map(function (v) {
+          var s = p.stock[v] || { track: false, low: 2 };
+          return '<div class="var-row" data-v="' + esc(v) + '"><div class="var-h"><b>' + esc(v || 'Producto') + '</b>' + (s.track && s.reserved ? '<small>' + s.reserved + ' apartada(s)</small>' : '') + '<span class="var-m"></span></div>' +
+            '<div class="grid2"><div class="field"><label>SKU</label><input class="in mono" data-k="sku" maxlength="40" value="' + esc(s.sku || '') + '"></div>' +
+            '<div class="field"><label>Código de barras</label><input class="in mono" data-k="barcode" inputmode="numeric" maxlength="14" placeholder="UPC / EAN" value="' + esc(s.barcode || '') + '"></div></div>' +
+            '<div class="grid3"><div class="field"><label>Costo ($)</label><input class="in" data-k="costo" inputmode="decimal" placeholder="' + (p.costo != null ? Number(p.costo).toFixed(2) : '—') + '" value="' + f2(s.costo) + '"></div>' +
+            '<div class="field"><label>Existencias</label><input class="in" data-k="stock" inputmode="numeric" value="' + (s.track ? s.stock : '') + '"' + (s.track ? '' : ' disabled') + '></div>' +
+            '<div class="field"><label>Alerta en</label><input class="in" data-k="low" inputmode="numeric" value="' + (s.low != null ? s.low : 2) + '"></div></div>' +
+            '<label class="check"><input type="checkbox" data-k="track"' + (s.track ? ' checked' : '') + '> Controlar existencias</label></div>';
+        }).join('') +
+        '<div class="btns"><button class="btn small" id="vsv">Guardar ' + (hasVars ? 'variantes' : 'inventario') + '</button><button class="btn small alt" id="imv">Ver movimientos</button></div><div id="mvs"></div></div>';
+
+      shell((isNew ? 'Nuevo producto' : esc(p.nombre)) + (isNew ? '' : '<span class="spacer"></span><button class="btn small alt" id="pvw">' + ico('doc') + 'Vista previa</button>'),
+        '<div class="cols"><div>' +
+        '<div class="card"><b>Información</b><div style="margin-top:.6rem"></div>' +
         (isNew ? '<div class="field"><label for="pid">Identificador</label><input id="pid" class="in" placeholder="ej. builder-gel-rosa" maxlength="60"><small>Minúsculas, números y guiones. No se puede cambiar después.</small></div>' : '') +
-        '<div class="field"><label for="pn">Nombre</label><input id="pn" class="in" maxlength="120" value="' + esc(p.nombre) + '"></div>' +
-        '<div class="field"><label for="pne">Nombre en inglés</label><input id="pne" class="in" maxlength="120" value="' + esc(p.name_en || '') + '"></div>' +
+        '<div class="grid2"><div class="field"><label for="pn">Nombre</label><input id="pn" class="in" maxlength="120" value="' + esc(p.nombre) + '"></div>' +
+        '<div class="field"><label for="pne">Nombre en inglés</label><input id="pne" class="in" maxlength="120" value="' + esc(p.name_en || '') + '"></div></div>' +
         '<div class="field"><label for="pd">Descripción</label><textarea id="pd" class="in" maxlength="300">' + esc(p.descr || '') + '</textarea></div>' +
         '<div class="field"><label for="pde">Descripción en inglés</label><textarea id="pde" class="in" maxlength="300">' + esc(p.descr_en || '') + '</textarea></div>' +
         '<div class="grid2"><div class="field"><label for="pc">Categoría</label><select id="pc" class="in">' + Object.keys(CATS).map(function (c) { return '<option value="' + c + '"' + (p.categoria === c ? ' selected' : '') + '>' + CATS[c] + '</option>'; }).join('') + '</select></div>' +
-        '<div class="field"><label for="pv">Variantes</label><input id="pv" class="in" placeholder="Separadas por coma" value="' + esc((p.variantes || []).join(', ')) + '"></div></div>' +
-        '<div class="grid2"><div class="field"><label for="pp">Precio ($)</label><input id="pp" class="in" inputmode="decimal" value="' + (p.precio === '' ? '' : Number(p.precio).toFixed(2)) + '"></div>' +
-        '<div class="field"><label for="pa">Precio de alumna ($)</label><input id="pa" class="in" inputmode="decimal" placeholder="Opcional" value="' + (p.alumna == null ? '' : Number(p.alumna).toFixed(2)) + '"><small>Si lo dejas vacío, se aplica el % de descuento de la alumna (excepto kits).</small></div></div>' +
+        '<div class="field"><label for="pv">Variantes</label><input id="pv" class="in" placeholder="Separadas por coma" value="' + esc((p.variantes || []).join(', ')) + '"><small>Ej. Clear, Nude, Light Blush</small></div></div>' +
         '<div class="grid2"><div class="field"><label for="pcu">Curso relacionado</label><input id="pcu" class="in" maxlength="80" value="' + esc(p.curso || '') + '"></div><div class="field"><label for="pcue">Curso (inglés)</label><input id="pcue" class="in" maxlength="80" value="' + esc(p.curso_en || '') + '"></div></div>' +
+        '<div class="grid2"><div class="field"><label for="psk">SKU del producto</label><input id="psk" class="in mono" maxlength="40" value="' + esc(p.sku || '') + '"><small>Si tiene variantes, usa el SKU de cada variante.</small></div>' +
+        '<div class="field"><label for="pbc">Código de barras</label><input id="pbc" class="in mono" inputmode="numeric" maxlength="14" placeholder="UPC / EAN" value="' + esc(p.barcode || '') + '"></div></div></div>' +
+
+        '<div class="card"><b>Precios y rentabilidad</b><div style="margin-top:.6rem"></div>' +
+        '<div class="grid2"><div class="field"><label for="pp">Precio de venta ($)</label><input id="pp" class="in" inputmode="decimal" value="' + (p.precio === '' ? '' : Number(p.precio).toFixed(2)) + '"></div>' +
+        '<div class="field"><label for="pco">Costo de adquisición ($)</label><input id="pco" class="in" inputmode="decimal" placeholder="Privado" value="' + (p.costo == null ? '' : Number(p.costo).toFixed(2)) + '"><small>Solo se ve en este panel.</small></div></div>' +
+        '<div class="kpis prof"><div class="kpi"><span>Ganancia bruta</span><b id="kg">—</b></div><div class="kpi"><span>Margen bruto</span><b id="km">—</b></div></div>' +
+        '<div class="field"><label for="pa">Precio especial de alumna ($)</label><input id="pa" class="in" inputmode="decimal" placeholder="Opcional" value="' + (p.alumna == null ? '' : Number(p.alumna).toFixed(2)) + '"><small>Si lo dejas vacío, se aplica el % de descuento de cada alumna (excepto kits).</small></div>' +
+        '<div class="stu-box"><div class="stu-h"><span>Descuento de alumna</span><b id="spl">10%</b></div><input type="range" id="sp" min="0" max="50" step="1" value="10" aria-label="Descuento de alumna">' +
+        '<div class="ln2"><span>Precio para alumna</span><b id="spp">—</b></div><div class="ln2"><span>Ganancia bruta con descuento</span><b id="spg">—</b></div><small id="spn"></small></div>' +
+        '<small style="display:block;color:var(--gray);margin-top:.5rem">No incluye comisiones de Stripe, impuestos ni otros gastos.</small></div>' +
+
+        '<div class="card"><b>Visibilidad</b>' +
         '<div class="switch"><span>Visible en la tienda<small>Si lo apagas, el producto se oculta.</small></span><input type="checkbox" id="pac"' + (p.activo !== false ? ' checked' : '') + '></div>' +
         '<div class="switch"><span>Disponible<small>Apágalo para mostrarlo como agotado.</small></span><input type="checkbox" id="pdi"' + (p.disponible !== false ? ' checked' : '') + '></div>' +
         '<div class="switch"><span>Por encargo<small>Solo se pide por WhatsApp, no con tarjeta.</small></span><input type="checkbox" id="pen"' + (p.encargo ? ' checked' : '') + '></div>' +
-        '<div class="btns"><button class="btn" id="psv">' + (isNew ? 'Crear producto' : 'Guardar cambios') + '</button></div></div>' + inv + '</div>' +
-        '<div>' + (isNew ? '<div class="note">Podrás subir la foto y configurar el inventario después de crear el producto.</div>' :
-          '<div class="card"><b>Foto</b><div style="margin-top:.6rem"><label class="photo" for="pf">' + (p.foto ? '<img src="' + esc(p.foto) + '" alt="">' : ico('camera') + 'Toca para subir foto') + '</label>' +
-          '<input type="file" id="pf" accept="image/*" hidden></div><div class="btns"><label class="btn small alt" for="pf">' + ico('camera') + 'Cambiar foto</label>' + (p.foto ? '<button class="btn small alt" id="pfr">Quitar</button>' : '') + '</div><small style="color:var(--gray);display:block;margin-top:.5rem">Se recorta a cuadrado y se optimiza automáticamente.</small></div>') + '</div></div>',
+        '<button class="btn block" id="psv" style="margin-top:.6rem">' + (isNew ? 'Crear producto' : 'Guardar producto') + '</button></div>' +
+        '</div><div>' + (isNew ? '<div class="note">Podrás subir fotos y configurar variantes, códigos e inventario después de crear el producto.</div>' : gallery + variantsCard) + '</div></div>',
         { back: 'productos' });
 
+      // Rentabilidad en vivo
+      var cents = function (v) { var n = Number(String(v).replace(',', '.')); return v === '' || !isFinite(n) ? null : Math.round(n * 100); };
+      var setK = function (el, g, pct) { var e = $(el); if (!e) return; e.textContent = g; e.style.color = pct == null ? '' : (pct >= 0 ? 'var(--ok)' : 'var(--bad)'); };
+      var calc = function () {
+        var pr = cents(val('pp')), co = cents(val('pco')), al = cents(val('pa')), pct = Number($('#sp').value);
+        $('#spl').textContent = pct + '%';
+        var m = pr && co != null ? marginTxt(pr, co) : null;
+        setK('#kg', m ? money(m.g) : '—', m ? m.g : null); setK('#km', m ? m.pct + '%' : '—', m ? m.g : null);
+        var stu = null, note = '';
+        if (pr) {
+          if (al != null) { stu = Math.min(pr, al); note = 'Usa el precio especial de alumna (el % no aplica).'; $('#sp').disabled = true; }
+          else if (val('pc') === 'kits') { stu = pr; note = 'Kits: sin % de descuento; usa el precio especial de alumna.'; $('#sp').disabled = true; }
+          else { stu = pr - Math.round(pr * pct / 100); $('#sp').disabled = false; note = 'Las alumnas tienen 10% por defecto; puedes cambiarlo por alumna.'; }
+        }
+        $('#spp').textContent = stu != null ? money(stu) : '—';
+        var sg = stu != null && co != null ? stu - co : null;
+        setK('#spg', sg != null ? money(sg) + ' (' + Math.round(sg / stu * 1000) / 10 + '%)' : '—', sg);
+        $('#spn').textContent = note;
+        // margen por variante
+        $$('.var-row').forEach(function (r) {
+          var vc = cents($('[data-k=costo]', r).value), c2 = vc != null ? vc : co, mm = pr && c2 != null ? marginTxt(pr, c2) : null;
+          $('.var-m', r).innerHTML = mm ? '<span class="badge ' + (mm.g >= 0 ? 'b-ok' : 'b-bad') + '">margen ' + mm.pct + '%</span>' : '';
+        });
+      };
+      ['pp', 'pco', 'pa', 'pc'].forEach(function (x) { $('#' + x).addEventListener('input', calc); $('#' + x).addEventListener('change', calc); });
+      $('#sp').oninput = calc;
+      $$('.var-row [data-k=costo]').forEach(function (i) { i.oninput = calc; });
+      $$('.var-row [data-k=track]').forEach(function (c) { c.onchange = function () { var s = $('[data-k=stock]', c.closest('.var-row')); s.disabled = !c.checked; if (c.checked && s.value === '') s.value = '0'; }; });
+      calc();
+
+      var PERR = { costo: 'El costo no es válido.', sku: 'SKU: solo letras, números, punto, guion y guion bajo (máx. 40).', barcode: 'Código de barras: 8 a 14 dígitos (UPC/EAN).', sku_exists: 'Ese SKU ya está en otro producto o variante.', barcode_exists: 'Ese código de barras ya está en otro producto o variante.', max_images: 'Máximo 15 fotos por producto.' };
+      var pfail = function (e) { if (e && PERR[e.error]) toast(PERR[e.error] + (e.variant ? ' (' + e.variant + ')' : ''), true); else if (e && e.error === 'below_reserved') toast('Hay ' + e.reserved + ' unidad(es) apartadas en ' + (e.variant || 'el producto') + '; no puedes dejar menos.', true); else fail(e); };
+
+      var draft = function () {
+        return { id: isNew ? val('pid') : p.id, nombre: val('pn'), name_en: val('pne'), desc: val('pd'), desc_en: val('pde'), categoria: val('pc'), variantes: val('pv'), precio: val('pp'), alumna: val('pa'), costo: val('pco'), sku: val('psk'), barcode: val('pbc'), curso: val('pcu'), curso_en: val('pcue'), activo: val('pac'), disponible: val('pdi'), encargo: val('pen') };
+      };
       $('#psv').onclick = function () {
-        var btn = this;
-        var prod = { id: isNew ? val('pid') : p.id, nombre: val('pn'), name_en: val('pne'), desc: val('pd'), desc_en: val('pde'), categoria: val('pc'), variantes: val('pv'), precio: val('pp'), alumna: val('pa'), curso: val('pcu'), curso_en: val('pcue'), activo: val('pac'), disponible: val('pdi'), encargo: val('pen') };
+        var btn = this, prod = draft();
         var save = function () {
           btn.disabled = true;
-          api('product_save', { product: prod, create: isNew }).then(function (r) { toast('Producto guardado'); if (isNew) go('producto/' + encodeURIComponent(r.id)); else render(); }).catch(function (e) { btn.disabled = false; fail(e); });
+          api('product_save', { product: prod, create: isNew }).then(function (r) { toast('Producto guardado'); if (isNew) go('producto/' + encodeURIComponent(r.id)); else render(); }).catch(function (e) { btn.disabled = false; pfail(e); });
         };
-        if (!isNew && Number(prod.precio) !== Number(p.precio)) confirmDlg('Cambiar precio', 'El precio cambia de ' + money(p.precio * 100) + ' a ' + money(Number(prod.precio) * 100) + '. Se aplica de inmediato en la tienda y en los pagos con tarjeta.', 'Cambiar precio').then(function (ok) { if (ok) save(); });
+        if (!isNew && cents(prod.precio) !== p.precio_cents) confirmDlg('Cambiar precio', 'El precio cambia de ' + money(p.precio_cents) + ' a ' + money(cents(prod.precio)) + '. Se aplica de inmediato en la tienda y en los pagos con tarjeta.', 'Cambiar precio').then(function (ok) { if (ok) save(); });
         else save();
       };
       if (isNew) return;
-      $('#pf').onchange = function (e) {
-        var f = e.target.files[0]; if (!f) return;
-        toast('Optimizando foto…');
-        resizeImage(f, 800).then(function (data) { return api('product_photo', { id: p.id, data: data }); }).then(function () { toast('Foto actualizada'); render(); }).catch(fail);
+
+      // Vista previa con los datos en edición (aunque no estén guardados)
+      $('#pvw').onclick = function () {
+        var d = draft(), pub = Object.assign({}, p.publico, {
+          nombre: d.nombre, name_en: d.name_en || undefined, desc: d.desc || undefined, desc_en: d.desc_en || undefined, categoria: d.categoria,
+          precio: Number(d.precio) || p.precio, alumna: d.alumna === '' ? undefined : Number(d.alumna), encargo: d.encargo, disponible: d.disponible,
+          variantes: String(d.variantes).split(',').map(function (x) { return x.trim(); }).filter(Boolean), curso: d.curso || undefined, curso_en: d.curso_en || undefined
+        });
+        dialog('<h3>Vista previa en la tienda</h3>' + (!d.activo ? '<p class="note warn">Este producto está oculto. Así se vería al publicarlo.</p>' : '') +
+          '<p class="note">Incluye los cambios sin guardar. El costo y los códigos internos nunca se muestran en la tienda.</p>' +
+          '<iframe id="pvf" title="Vista previa" src="/tienda/?vista=1" style="width:100%;height:68vh;border:1px solid var(--line);border-radius:10px;background:#fff"></iframe>' +
+          '<div class="btns"><button class="btn alt" data-close>Cerrar</button></div>', function (bg, close) {
+          bg.querySelector('.dlg').style.maxWidth = '980px';
+          var fr = bg.querySelector('#pvf');
+          var sendIt = function () { try { fr.contentWindow.postMessage({ type: 'il-vista', producto: pub }, location.origin); } catch (x) { /* nada */ } };
+          var onMsg = function (e) { if (e.origin === location.origin && e.data && e.data.type === 'il-vista-lista') sendIt(); };
+          window.addEventListener('message', onMsg);
+          fr.onload = function () { setTimeout(sendIt, 300); };
+          bg.addEventListener('click', function (e) { if (e.target === bg || e.target.closest('[data-close]')) window.removeEventListener('message', onMsg); });
+        });
       };
-      if ($('#pfr')) $('#pfr').onclick = function () { confirmDlg('Quitar foto', 'El producto se mostrará con el ícono de su categoría.', 'Quitar').then(function (ok) { if (ok) api('product_photo', { id: p.id, remove: true }).then(function () { toast('Foto eliminada'); render(); }).catch(fail); }); };
-      $('#isv').onclick = function () {
-        var rows = $$('.inv-row'), i = 0, btn = this; btn.disabled = true;
+
+      // Galería
+      $('#pf').onchange = function (e) {
+        var files = Array.prototype.slice.call(e.target.files || []).slice(0, 15 - images.length);
+        if (!files.length) return;
+        var i = 0, okN = 0;
         var next = function () {
-          if (i >= rows.length) { toast('Inventario guardado'); render(); return; }
-          var r = rows[i++], track = $('[data-k=track]', r).checked;
-          var st = $('[data-k=stock]', r).value.trim();
-          api('inventory_set', { id: p.id, variant: r.getAttribute('data-v'), track: track, stock: track ? Number(st || 0) : undefined, low_threshold: Number($('[data-k=low]', r).value || 0) }).then(next)
-            .catch(function (e) { btn.disabled = false; if (e && e.error === 'below_reserved') toast('Hay ' + e.reserved + ' unidad(es) apartadas; no puedes dejar menos.', true); else fail(e); });
+          if (i >= files.length) { toast(okN + ' foto(s) agregada(s)'); render(); return; }
+          var file = files[i++];
+          toast('Optimizando foto ' + i + ' de ' + files.length + '…');
+          Promise.all([resizeImage(file, 1200, 0.82), resizeImage(file, 400, 0.8)])
+            .then(function (r) { return api('image_add', { id: p.id, data: r[0], thumb: r[1] }); })
+            .then(function () { okN++; next(); }).catch(function (er) { pfail(er); next(); });
         };
         next();
+      };
+      var ids = images.map(function (im) { return im.id; });
+      var reorder = function (order) { api('image_order', { id: p.id, order: order }).then(function () { toast('Orden guardado'); render(); }).catch(pfail); };
+      $$('.gal-it').forEach(function (el) {
+        var iid = Number(el.getAttribute('data-img')), pos = ids.indexOf(iid);
+        $$('[data-mv]', el).forEach(function (b) { b.onclick = function () { var to = pos + Number(b.getAttribute('data-mv')), o = ids.slice(); o.splice(pos, 1); o.splice(to, 0, iid); reorder(o); }; });
+        var mb = $('[data-main]', el); if (mb) mb.onclick = function () { var o = ids.slice(); o.splice(pos, 1); o.unshift(iid); reorder(o); };
+        $('[data-del]', el).onclick = function () { confirmDlg('Eliminar foto', 'La foto se borra de la tienda y del panel.', 'Eliminar', true).then(function (ok) { if (ok) api('image_delete', { image_id: iid }).then(function () { toast('Foto eliminada'); render(); }).catch(pfail); }); };
+        var sv = $('.gal-var', el); if (sv) sv.onchange = function () { api('image_variant', { image_id: iid, variant: sv.value || null }).then(function () { toast(sv.value ? 'Foto asignada a ' + sv.value : 'Foto general'); }).catch(pfail); };
+      });
+
+      // Variantes
+      $('#vsv').onclick = function () {
+        var btn = this; btn.disabled = true;
+        var rows = $$('.var-row').map(function (r) {
+          return { variant: r.getAttribute('data-v'), track: $('[data-k=track]', r).checked, stock: $('[data-k=stock]', r).value.trim(), low_threshold: $('[data-k=low]', r).value.trim(),
+            costo: $('[data-k=costo]', r).value.trim(), sku: $('[data-k=sku]', r).value.trim(), barcode: $('[data-k=barcode]', r).value.trim() };
+        });
+        api('variants_save', { id: p.id, variants: rows }).then(function () { toast('Guardado'); render(); }).catch(function (e) { btn.disabled = false; pfail(e); });
       };
       $('#imv').onclick = function () {
         api('inventory_moves', { id: p.id }).then(function (r) {
@@ -439,19 +593,22 @@
     }).catch(fail);
   };
 
-  function resizeImage(file, size) {
+  // Recorta al centro en cuadrado y comprime a WebP (JPEG si el navegador no soporta WebP)
+  function resizeImage(file, size, quality) {
     return new Promise(function (res, rej) {
       var img = new Image(), url = URL.createObjectURL(file);
       img.onload = function () {
         var s = Math.min(img.naturalWidth, img.naturalHeight), c = document.createElement('canvas');
         var out = Math.min(size, s); c.width = c.height = out;
-        c.getContext('2d').drawImage(img, (img.naturalWidth - s) / 2, (img.naturalHeight - s) / 2, s, s, 0, 0, out, out);
+        var ctx = c.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, out, out);
+        ctx.imageSmoothingQuality = 'high';
+        ctx.drawImage(img, (img.naturalWidth - s) / 2, (img.naturalHeight - s) / 2, s, s, 0, 0, out, out);
         URL.revokeObjectURL(url);
-        var d = c.toDataURL('image/webp', 0.85);
-        if (d.indexOf('data:image/webp') !== 0) d = c.toDataURL('image/jpeg', 0.85);
+        var d = c.toDataURL('image/webp', quality || 0.82);
+        if (d.indexOf('data:image/webp') !== 0) d = c.toDataURL('image/jpeg', quality || 0.82);
         res(d);
       };
-      img.onerror = function () { rej({ error: 'format' }); };
+      img.onerror = function () { URL.revokeObjectURL(url); rej({ error: 'format' }); };
       img.src = url;
     });
   }
@@ -591,8 +748,14 @@
       var t = r.totals;
       shell('Reportes', '<div class="tabs">' + [7, 30, 90, 365].map(function (n) { return '<button data-d="' + n + '" aria-pressed="' + (n === days) + '">' + (n === 365 ? '12 meses' : n + ' días') + '</button>'; }).join('') + '</div>' +
         '<div class="kpis"><div class="kpi"><span>Ventas</span><b>' + money(t.total) + '</b></div><div class="kpi"><span>Pedidos</span><b>' + t.pedidos + '</b></div><div class="kpi"><span>Ticket promedio</span><b>' + money(t.pedidos ? Math.round(t.total / t.pedidos) : 0) + '</b></div><div class="kpi"><span>Reembolsos</span><b>' + money(t.reembolsos) + '</b></div></div>' +
+        (function () {
+          var g = r.ganancia || {}; if (!g.ventas_productos) return '';
+          var cov = Math.round((g.ventas_con_costo || 0) / g.ventas_productos * 100);
+          return '<div class="card"><b>Ganancia bruta estimada</b><div class="kpis prof" style="margin-top:.6rem"><div class="kpi"><span>Ganancia bruta</span><b>' + money(g.ganancia || 0) + '</b></div><div class="kpi"><span>Margen</span><b>' + (g.ventas_con_costo ? Math.round(g.ganancia / g.ventas_con_costo * 1000) / 10 + '%' : '—') + '</b></div></div>' +
+            '<small style="color:var(--gray)">Calculada sobre ' + money(g.ventas_con_costo || 0) + ' de ' + money(g.ventas_productos) + ' en productos (' + cov + '% con costo registrado). Usa el costo guardado al momento de cada venta. No incluye comisiones de Stripe, impuestos ni otros gastos.</small></div>';
+        })() +
         '<div class="card"><b>Ventas por día</b>' + (r.by_day.length ? '<div class="bars">' + r.by_day.map(function (d) { return '<i style="height:' + Math.max(2, Math.round(d.total / max * 100)) + '%" title="' + esc(d.dia + ': ' + money(d.total)) + '"></i>'; }).join('') + '</div><small style="color:var(--gray)">' + esc(r.by_day[0].dia) + ' – ' + esc(r.by_day[r.by_day.length - 1].dia) + '</small>' : '<div class="empty">Sin ventas en este periodo.</div>') + '</div>' +
-        '<div class="cols"><div class="card"><b>Más vendidos</b><div class="lines" style="margin-top:.4rem">' + (r.top.length ? r.top.map(function (x) { return '<div class="ln"><span>' + esc(x.nombre) + '<small>' + x.unidades + ' unidades</small></span><b>' + money(x.total) + '</b></div>'; }).join('') : '<div class="ln"><span>—</span></div>') + '</div></div>' +
+        '<div class="cols"><div class="card"><b>Más vendidos</b><div class="lines" style="margin-top:.4rem">' + (r.top.length ? r.top.map(function (x) { return '<div class="ln"><span>' + esc(x.nombre) + '<small>' + x.unidades + ' unidades' + (x.ganancia != null ? ' · ganancia ' + money(x.ganancia) : '') + '</small></span><b>' + money(x.total) + '</b></div>'; }).join('') : '<div class="ln"><span>—</span></div>') + '</div></div>' +
         '<div class="card"><b>Por canal y método</b><div class="lines" style="margin-top:.4rem">' + (r.by_source.length ? r.by_source.map(function (x) { return '<div class="ln"><span>' + esc(SRC[x.source] || x.source) + '<small>' + esc(METH[x.payment_method] || x.payment_method || '—') + ' · ' + x.pedidos + ' pedido(s)</small></span><b>' + money(x.total) + '</b></div>'; }).join('') : '<div class="ln"><span>—</span></div>') + '</div>' +
         '<dl class="kv" style="margin-top:.8rem"><dt>Impuestos cobrados</dt><dd>' + money(t.tax) + '</dd><dt>Descuentos de alumnas</dt><dd>' + money(t.descuentos) + '</dd></dl></div></div>');
       $$('[data-d]').forEach(function (b) { b.onclick = function () { go('reportes/' + b.getAttribute('data-d')); }; });

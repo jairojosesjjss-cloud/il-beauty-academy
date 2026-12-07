@@ -80,13 +80,14 @@
     Promise.all([api('ac_overview'), isNew ? Promise.resolve({ enrollments: [] }) : api('ac_enrollments', { session_id: Number(parts[0]), status: '' })]).then(function (r) {
       var d = r[0], s = null, c = null;
       d.courses.forEach(function (x) { x.sesiones.forEach(function (y) { if (String(y.id) === parts[0]) { s = y; c = x; } }); });
-      if (isNew) { c = d.courses.filter(function (x) { return x.id === parts[1]; })[0]; s = { nombre: '', fechas: '', fechas_en: '', horario: '', horario_en: '', inicio: '', capacidad: 4, activo: true, notas: '', usados: 0 }; }
+      if (isNew) { c = d.courses.filter(function (x) { return x.id === parts[1]; })[0]; s = { nombre: '', nombre_en: '', fechas: '', fechas_en: '', horario: '', horario_en: '', inicio: '', capacidad: 4, activo: true, notas: '', usados: 0 }; }
       if (!c || !s) return H.shell('Grupo', '<div class="empty">No encontrado.</div>', { back: 'academia' });
       var list = r[1].enrollments;
       H.shell((isNew ? 'Nuevo grupo' : H.esc(s.nombre)) + ' <small>' + H.esc(c.nombre) + '</small>',
         '<div class="cols"><div><div class="card">' +
-        '<p class="note">Escribe las fechas y horarios tal como están confirmados. Así se muestran a la alumna antes de pagar.</p>' +
-        '<div class="field"><label for="gn">Nombre del grupo</label><input id="gn" class="in" maxlength="80" placeholder="Ej. Grupo 1 · Febrero" value="' + H.esc(s.nombre) + '"></div>' +
+        '<p class="note">Escribe el nombre, las fechas y los horarios tal como están confirmados, en español y en inglés. Así se muestran a la alumna antes de pagar. Si un campo en inglés queda vacío, se muestra el texto en español.</p>' +
+        '<div class="grid2"><div class="field"><label for="gn">Nombre del grupo (español)</label><input id="gn" class="in" maxlength="80" placeholder="Ej. Grupo 1 · Febrero" value="' + H.esc(s.nombre) + '"></div>' +
+        '<div class="field"><label for="gne">Nombre del grupo (inglés)</label><input id="gne" class="in" maxlength="80" placeholder="Ej. Group 1 · February" value="' + H.esc(s.nombre_en || '') + '"></div></div>' +
         '<div class="field"><label for="gf">Fechas (español)</label><input id="gf" class="in" maxlength="200" placeholder="Ej. Lun 15 · Mar 16 · Mié 17 de febrero" value="' + H.esc(s.fechas) + '"></div>' +
         '<div class="field"><label for="gfe">Fechas (inglés)</label><input id="gfe" class="in" maxlength="200" value="' + H.esc(s.fechas_en || '') + '"></div>' +
         '<div class="grid2"><div class="field"><label for="gh">Horario</label><input id="gh" class="in" maxlength="200" value="' + H.esc(s.horario || '') + '"></div><div class="field"><label for="ghe">Horario (inglés)</label><input id="ghe" class="in" maxlength="200" value="' + H.esc(s.horario_en || '') + '"></div></div>' +
@@ -98,7 +99,7 @@
         (isNew ? '' : '<div><h2 class="sec">Alumnas del grupo</h2><div class="card flush">' + (list.length ? '<ul class="list">' + list.map(eRow).join('') + '</ul>' : '<div class="empty">Sin inscripciones.</div>') + '</div>' +
           '<a class="btn alt block" href="#/academia/nueva/' + s.id + '">' + H.ico('plus') + 'Inscribir en este grupo</a></div>') + '</div>', { back: 'academia' });
       H.$('#gs').onclick = function () {
-        var body = { session: { id: isNew ? undefined : s.id, course_id: c.id, nombre: H.val('gn'), fechas: H.val('gf'), fechas_en: H.val('gfe'), horario: H.val('gh'), horario_en: H.val('ghe'), inicio: H.val('gi'), capacidad: Number(H.val('gc')), activo: H.val('ga'), notas: H.val('gno') } };
+        var body = { session: { id: isNew ? undefined : s.id, course_id: c.id, nombre: H.val('gn'), nombre_en: H.val('gne'), fechas: H.val('gf'), fechas_en: H.val('gfe'), horario: H.val('gh'), horario_en: H.val('ghe'), inicio: H.val('gi'), capacidad: Number(H.val('gc')), activo: H.val('ga'), notas: H.val('gno') } };
         api('ac_session_save', body).then(function (x) { H.toast(isNew ? 'Grupo creado' : 'Grupo guardado'); H.go('academia/grupo/' + x.id); }).catch(function (e) { if (e && e.error === 'below_used') H.toast('Hay ' + e.used + ' alumnas inscritas; no puedes dejar menos cupos.', true); else fail(e); });
       };
     }).catch(fail);
