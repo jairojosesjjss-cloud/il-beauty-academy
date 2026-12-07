@@ -220,6 +220,7 @@
   .c-line{display:grid;grid-template-columns:1fr auto;gap:.35rem .8rem;padding:.9rem 0;border-bottom:1px solid var(--line);}
   .c-name{font-weight:600;font-size:.88rem;line-height:1.35;}
   .c-name small{display:block;font-weight:400;color:var(--gray);font-size:.75rem;margin-top:.1rem;}
+  .c-img{float:left;width:48px;height:48px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:6px;margin:0 .65rem .2rem 0;}
   .c-sum{font-weight:700;font-size:.92rem;text-align:right;}
   .c-qty{display:flex;align-items:center;gap:.4rem;}
   .c-qty button{width:34px;height:34px;border:1px solid var(--line);background:#fff;border-radius:999px;font-size:1rem;cursor:pointer;color:var(--ink);}
@@ -562,7 +563,7 @@ fbq('track','PageView');
 document.querySelectorAll('.nav-links a').forEach(function(a){a.addEventListener('click',function(){document.getElementById('navtog').checked=false;});});
 </script>
 <script src="/lang.js?v=16"></script>
-<script src="/tienda/tienda.js?v=4"></script>
+<script src="/tienda/tienda.js?v=5"></script>
 <script>
 document.addEventListener('click', function (e) {
   var a = e.target.closest('a[href*="wa.me"], a[href*="whatsapp.com"], a[href^="sms:"]');

@@ -312,6 +312,8 @@ CREATE TABLE IF NOT EXISTS product_images (
 CREATE INDEX IF NOT EXISTS product_images_idx ON product_images (product_id, orden, id);
 CREATE INDEX IF NOT EXISTS course_sessions_course_idx ON course_sessions (course_id);
 ALTER TABLE course_sessions ADD COLUMN IF NOT EXISTS nombre_en text;
+-- Origen de la foto (p. ej. importación del catálogo oficial) para no importarla dos veces
+ALTER TABLE product_images ADD COLUMN IF NOT EXISTS source text;
 -- Fotos de la versión anterior (una por producto) pasan a la galería, una sola vez
 WITH old AS (DELETE FROM product_photos RETURNING product_id, data, mime),
 moved AS (

@@ -399,7 +399,7 @@
             '<span class="r">' + money(p.precio_cents) + (m ? '<br><small style="color:' + (m.g >= 0 ? 'var(--ok)' : 'var(--bad)') + '">margen ' + m.pct + '%</small>' : '') + '<br>' + badge + '</span>' + ico('chev', 'chev') + '</a></li>';
         }).join('') + '</ul>' : '<div class="empty">No hay productos con este filtro.</div>';
       };
-      shell('Productos <small>' + j.products.length + '</small><span class="spacer"></span><a class="btn small" href="#/producto/nuevo">' + ico('plus') + 'Agregar</a>',
+      shell('Productos <small>' + j.products.length + '</small><span class="spacer"></span><a class="btn small alt" href="#/importar">' + ico('camera') + 'Fotos del catálogo</a> <a class="btn small" href="#/producto/nuevo">' + ico('plus') + 'Agregar</a>',
         '<div class="searchbar">' + ico('search') + '<input id="pq" type="search" placeholder="Buscar nombre, SKU o código de barras" value="' + esc(CACHE.pq || '') + '"></div>' +
         '<div class="tabs">' + PFILTERS.map(function (x) { return '<button data-f="' + x[0] + '" aria-pressed="' + (f === x[0]) + '">' + x[1] + ' <small style="opacity:.7"></small></button>'; }).join('') + '</div>' +
         '<div class="field" style="max-width:260px"><select id="pcat" class="in" aria-label="Categoría"><option value="">Todas las categorías</option>' + Object.keys(CATS).map(function (c) { return '<option value="' + c + '"' + (cat === c ? ' selected' : '') + '>' + CATS[c] + '</option>'; }).join('') + '</select></div>' +
@@ -593,16 +593,18 @@
     }).catch(fail);
   };
 
-  // Recorta al centro en cuadrado y comprime a WebP (JPEG si el navegador no soporta WebP)
+  // Encaja la foto completa en un cuadrado blanco y comprime a WebP (JPEG si el navegador no soporta WebP)
   function resizeImage(file, size, quality) {
     return new Promise(function (res, rej) {
       var img = new Image(), url = URL.createObjectURL(file);
       img.onload = function () {
-        var s = Math.min(img.naturalWidth, img.naturalHeight), c = document.createElement('canvas');
+        // Encaja la foto completa (sin recortar envases ni etiquetas) en un cuadrado blanco
+        var w = img.naturalWidth, h = img.naturalHeight, s = Math.max(w, h), c = document.createElement('canvas');
         var out = Math.min(size, s); c.width = c.height = out;
         var ctx = c.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, out, out);
         ctx.imageSmoothingQuality = 'high';
-        ctx.drawImage(img, (img.naturalWidth - s) / 2, (img.naturalHeight - s) / 2, s, s, 0, 0, out, out);
+        var k = out / s, dw = Math.round(w * k), dh = Math.round(h * k);
+        ctx.drawImage(img, 0, 0, w, h, Math.round((out - dw) / 2), Math.round((out - dh) / 2), dw, dh);
         URL.revokeObjectURL(url);
         var d = c.toDataURL('image/webp', quality || 0.82);
         if (d.indexOf('data:image/webp') !== 0) d = c.toDataURL('image/jpeg', quality || 0.82);
@@ -612,6 +614,69 @@
       img.src = url;
     });
   }
+
+  /* ---------- Importar fotos del catálogo oficial Legacy Nails 2026 ---------- */
+  // ok: coincide producto, tamaño y variante → marcada. Si falta confirmar un dato → sin marcar.
+  var LEGACY_DIR = '/tienda/fotos-legacy-2026/';
+  var LEGACY = [
+    { key: 'monomero-4oz', id: 'monomero', ok: true, nota: 'Nail Liquid Monomer EMA · 4 fl oz (118 ml)' },
+    { key: 'smart-builder-gel-clear', id: 'smart-builder-gel', variant: 'Clear', ok: true, nota: 'Smart Builder Gel Clear · 30 ml / 1 oz → foto de la variante Clear' },
+    { key: 'brilliant-finish-gel', id: 'brilliant-finish', ok: true, nota: 'Brilliant Finish Gel · 0.5 fl oz (15 ml)' },
+    { key: 'rubber-gel-clear', id: 'rubber-base', variant: 'Clear', ok: true, nota: 'Rubber Gel Base Coat Clear · 0.5 oz → foto de la variante Clear' },
+    { key: 'fortigrow', id: 'fortigrow', ok: true, nota: 'FORTIGROW Nail Growth Oil' },
+    { key: 'sugar-gel-scrub-lavender', id: 'sugar-scrub', ok: true, nota: 'Exfoliating Sugar Gel Scrub Lavender · 8 oz' },
+    { key: 'sea-salt-soak-lavender', id: 'sea-salt-soak', ok: true, nota: 'Mineral Sea Salt Soak Lavender · 8 oz' },
+    { key: 'hydrating-cream-lavender', id: 'hydrating-cream', ok: true, nota: 'Hydrating Cream Lavender · 8 oz' },
+    { key: 'acrylic-powder-2oz', id: 'polvo-clear', ok: false, nota: 'Acrylic Nail Powder 2 oz. La etiqueta no indica el color: confirma que es el Clear que vendes.' },
+    { key: 'cuticle-oil-pineapple', id: 'aceite-cuticula', ok: false, nota: 'Cuticle Oil Pineapple 1.18 fl oz (35 ml). En la tienda dice "1 oz" y no indica aroma: confirma que es el que vendes.' }
+  ];
+  VIEWS.importar = function () {
+    loading('Importar fotos', 'productos');
+    api('products').then(function (j) {
+      var byId = {}; j.products.forEach(function (p) { byId[p.id] = p; });
+      var rows = LEGACY.map(function (x) {
+        var p = byId[x.id], done = p && (p.images || []).some(function (im) { return im.source === 'legacy2026:' + x.key; });
+        var varOk = !x.variant || (p && (p.variantes || []).indexOf(x.variant) >= 0);
+        return { x: x, p: p, done: done, bad: !p ? 'El producto no existe en la base.' : !varOk ? 'La variante ' + x.variant + ' ya no existe en el producto.' : '' };
+      });
+      var sinFoto = j.products.filter(function (p) { return !(p.images && p.images.length) && !rows.some(function (r) { return r.p === p && !r.bad && (r.x.ok || r.done); }); });
+      shell('Fotos del catálogo Legacy Nails 2026',
+        '<div class="note">Fotos originales del catálogo oficial, sin recortes ni cambios de color (fondo blanco cuadrado para las fotos transparentes). Cada foto se agrega como <b>principal</b> del producto (o de su variante). No se cambian precios, nombres ni productos. Si una foto ya se importó, no se duplica.</div>' +
+        '<div class="card flush"><ul class="list">' + rows.map(function (r, i) {
+          var st = r.done ? '<span class="badge b-ok">Ya importada</span>' : r.bad ? '<span class="badge b-bad">No disponible</span>' : r.x.ok ? '<span class="badge b-ok">Coincide</span>' : '<span class="badge b-reserved">Confirma</span>';
+          return '<li><label class="row" style="cursor:pointer"><input type="checkbox" data-i="' + i + '" style="width:20px;height:20px;flex:none;accent-color:var(--ink)"' + (r.x.ok && !r.done && !r.bad ? ' checked' : '') + (r.done || r.bad ? ' disabled' : '') + '>' +
+            '<span class="thumb" style="width:64px;height:64px"><img src="' + LEGACY_DIR + r.x.key + '-t.webp" alt=""></span>' +
+            '<span class="grow"><span class="t">' + esc(r.p ? r.p.nombre : r.x.id) + (r.x.variant ? ' · ' + esc(r.x.variant) : '') + '</span><span class="s" style="white-space:normal">' + esc(r.bad || r.x.nota) + '</span></span>' +
+            '<span class="r">' + st + '</span></label></li>';
+        }).join('') + '</ul></div>' +
+        '<div class="btns"><button class="btn" id="imp">Importar fotos marcadas</button><a class="btn alt" href="#/productos">Volver</a></div><div id="impr"></div>' +
+        '<h2 class="sec">Productos que todavía necesitan foto (' + sinFoto.length + ')</h2><div class="card"><div class="lines">' +
+        (sinFoto.length ? sinFoto.map(function (p) { return '<div class="ln"><span>' + esc(p.nombre) + '<small>' + esc(CATS[p.categoria] || p.categoria) + (p.variantes && p.variantes.length ? ' · ' + esc(p.variantes.join(', ')) : '') + '</small></span><a class="btn small alt" href="#/producto/' + encodeURIComponent(p.id) + '">Abrir</a></div>'; }).join('') : '<div class="ln"><span>Todos los productos tienen foto.</span></div>') + '</div></div>',
+        { back: 'productos' });
+      var toData = function (url) {
+        return fetch(url, { cache: 'no-store' }).then(function (r) { if (!r.ok) throw { error: 'format' }; return r.blob(); })
+          .then(function (b) { return new Promise(function (res) { var fr = new FileReader(); fr.onload = function () { res(fr.result); }; fr.readAsDataURL(b); }); });
+      };
+      $('#imp').onclick = function () {
+        var sel = $$('input[data-i]:checked').map(function (c) { return rows[Number(c.getAttribute('data-i'))]; });
+        if (!sel.length) { toast('Marca al menos una foto', true); return; }
+        confirmDlg('Importar ' + sel.length + ' foto(s)', 'Se agregan como foto principal de cada producto (o de su variante). No se modifica nada más.', 'Importar').then(function (go2) {
+          if (!go2) return;
+          $('#imp').disabled = true;
+          var log = [], i = 0;
+          var next = function () {
+            if (i >= sel.length) { $('#impr').innerHTML = '<div class="card"><div class="lines">' + log.join('') + '</div></div>'; toast('Importación terminada'); setTimeout(function () { render(); }, 2500); return; }
+            var r = sel[i++];
+            Promise.all([toData(LEGACY_DIR + r.x.key + '.webp'), toData(LEGACY_DIR + r.x.key + '-t.webp')])
+              .then(function (d) { return api('image_add', { id: r.x.id, data: d[0], thumb: d[1], variant: r.x.variant || null, source: 'legacy2026:' + r.x.key, principal: true }); })
+              .then(function (res) { log.push('<div class="ln"><span>' + esc(r.p.nombre) + (r.x.variant ? ' · ' + esc(r.x.variant) : '') + '</span><b>' + (res.skipped ? 'ya estaba' : 'listo') + '</b></div>'); next(); })
+              .catch(function (e) { log.push('<div class="ln"><span>' + esc(r.p.nombre) + '</span><b style="color:var(--bad)">' + esc(errMsg(e)) + '</b></div>'); next(); });
+          };
+          next();
+        });
+      };
+    }).catch(fail);
+  };
 
   /* ---------- Inventario ---------- */
   VIEWS.inventario = function () {

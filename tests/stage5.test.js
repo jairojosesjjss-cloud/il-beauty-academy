@@ -123,6 +123,37 @@ const { Readable } = require('stream');
   [c, r] = await adm({ action: 'products' });
   assert.equal(r.products.length, totalAntes);
   ok('catálogo existente intacto (' + totalAntes + ' productos)');
+
+  // Importación de fotos del catálogo oficial: principal, sin duplicar, por variante
+  const fs = require('fs');
+  const wb = (k, t) => 'data:image/webp;base64,' + fs.readFileSync(__dirname + '/../tienda/fotos-legacy-2026/' + k + (t ? '-t' : '') + '.webp').toString('base64');
+  const imp = { action: 'image_add', id: conVar.id, data: wb('smart-builder-gel-clear'), thumb: wb('smart-builder-gel-clear', 1), variant: v0, source: 'legacy2026:prueba', principal: true };
+  [c, r] = await adm(imp); assert.equal(c, 200, JSON.stringify(r)); const impId = r.image_id;
+  [c, r] = await adm(imp); assert.equal(r.skipped, true); assert.equal(r.image_id, impId);
+  [c, r] = await adm({ ...imp, source: 'mal origen!' }); assert.equal(r.error, 'source');
+  foto = (await d.query('SELECT foto FROM products WHERE id = $1', [conVar.id])).rows[0].foto;
+  assert.equal(foto, '/api/tienda?img=' + impId, 'la foto importada queda como principal');
+  [c, r] = await adm({ action: 'products' });
+  assert.equal(r.products.find((p) => p.id === conVar.id).images.filter((i) => i.source === 'legacy2026:prueba').length, 1);
+  [c, r] = await call(tienda, 'GET');
+  assert(JSON.stringify(r.productos).indexOf('legacy2026') < 0, 'el origen no se publica');
+  ok('importación del catálogo: queda como principal, no se duplica y el origen no se publica');
+
+  // Foto en el correo: la de la variante comprada o una general, nunca la de otra variante
+  process.env.VERCEL_BRANCH_URL = 'preview.example.com';
+  const O = require('../api/_lib/orders');
+  process.env.RESEND_API_KEY = 're_prueba';
+  const sent = []; const rf = global.fetch;
+  global.fetch = async (u, o) => { if (String(u).indexOf('resend') >= 0) { sent.push(JSON.parse(o.body)); return new Response('{"id":"x"}', { status: 200 }); } return rf(u, o); };
+  const ord = (await d.query(`INSERT INTO orders (attempt_id, status, source, nombre, email, subtotal_cents, total_cents, paid_at, lang) VALUES ('ord-foto-${Date.now()}','paid','online','Prueba Foto','foto@example.com',3000,3000,now(),'es') RETURNING *`)).rows[0];
+  await d.query('INSERT INTO order_items (order_id, product_id, variant, nombre, qty, regular_cents, unit_cents) VALUES ($1,$2,$3,$4,1,1500,1500),($1,$2,$5,$4,1,1500,1500)', [ord.id, conVar.id, v0, conVar.nombre, v1]);
+  await O.sendOrderEmails(d, { ...ord, number: 'P-TEST' });
+  global.fetch = rf;
+  const html = sent.map((m) => m.html).join('');
+  const lines = html.split('</tr>').filter((x) => x.indexOf(conVar.nombre) >= 0 && x.indexOf(' × ') >= 0);
+  assert(lines.some((x) => x.indexOf('(' + v0 + ')') >= 0 && x.indexOf('https://preview.example.com/api/tienda?img=' + impId + '&amp;s=t') >= 0), 'la línea ' + v0 + ' lleva su foto');
+  assert(lines.filter((x) => x.indexOf('(' + v1 + ')') >= 0).every((x) => x.indexOf('img=' + impId) < 0), 'la línea ' + v1 + ' no usa la foto de ' + v0);
+  ok('correo de confirmación: miniatura de la variante comprada; otra variante no usa esa foto');
   console.log('Etapa 5: todo OK');
   process.exit(0);
 })().catch((e) => { console.error(e); process.exit(1); });

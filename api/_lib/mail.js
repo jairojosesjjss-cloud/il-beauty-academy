@@ -25,7 +25,7 @@ function layout(title, body) {
 }
 
 function itemsTable(items, en) {
-  const rows = items.map((i) => `<tr><td style="padding:6px 0;font-size:14px">${i.qty} × ${esc(i.nombre)}${i.variant ? ' (' + esc(i.variant) + ')' : ''}${i.rule ? ' <span style="color:#8f7536;font-size:12px">' + (en ? 'student' : 'alumna') + '</span>' : ''}</td><td align="right" style="padding:6px 0;font-size:14px">${money(i.unit_cents * i.qty)}</td></tr>`).join('');
+  const rows = items.map((i) => `<tr><td style="padding:6px 0;font-size:14px">${i.foto ? '<img src="' + esc(i.foto) + '" width="44" height="44" alt="" style="width:44px;height:44px;border:1px solid #eee6d6;border-radius:6px;vertical-align:middle;margin-right:10px;background:#ffffff">' : ''}${i.qty} × ${esc(i.nombre)}${i.variant ? ' (' + esc(i.variant) + ')' : ''}${i.rule ? ' <span style="color:#8f7536;font-size:12px">' + (en ? 'student' : 'alumna') + '</span>' : ''}</td><td align="right" style="padding:6px 0;font-size:14px">${money(i.unit_cents * i.qty)}</td></tr>`).join('');
   return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid #eee6d6;border-bottom:1px solid #eee6d6;margin:12px 0">${rows}</table>`;
 }
 

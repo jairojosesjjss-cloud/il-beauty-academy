@@ -171,7 +171,11 @@
     foot.hidden = false;
     box.innerHTML = st.items.map(function (it, i) {
       var p = prod(it.id);
-      return '<div class="c-line" data-i="' + i + '"><div class="c-name">' + esc(nm(p)) +
+      // Foto de la línea: la de su variante o una general; nunca la de otra variante
+      var gen = (p.fotos || []).filter(function (f) { return !f.v; })[0];
+      var cf = (it.v && p.fotos_var && p.fotos_var[it.v]) || (gen && gen.src) || (!(p.fotos || []).length ? p.foto : '');
+      if (cf && cf.indexOf('img=') >= 0 && cf.indexOf('&s=t') < 0) cf += '&s=t';
+      return '<div class="c-line" data-i="' + i + '"><div class="c-name">' + (cf ? '<img class="c-img" src="' + esc(cf) + '" alt="" width="48" height="48" loading="lazy">' : '') + esc(nm(p)) +
         '<small>' + (it.v ? esc(it.v) + ' · ' : '') + (unitCents(p) < cents(p.precio) ? '<s>' + money(p.precio) + '</s> ' + money(unitPrice(p)) + ' · ' + L('precio alumna', 'student price') : money(unitPrice(p))) + (p.encargo ? ' · ' + L('por encargo', 'special order') : '') + (availFor(p, it.v) < it.qty ? ' · <b class="c-warn">' + L('solo quedan ', 'only ') + Math.max(0, availFor(p, it.v)) + L('', ' left') + '</b>' : '') + '</small></div>' +
         '<div class="c-sum">' + money(unitPrice(p) * it.qty) + '</div>' +
         '<div class="c-qty"><button type="button" data-q="-1" aria-label="' + L('Quitar uno', 'Remove one') + '">−</button><span>' + it.qty + '</span><button type="button" data-q="1" aria-label="' + L('Agregar uno', 'Add one') + '">+</button></div>' +
