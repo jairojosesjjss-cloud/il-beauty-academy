@@ -349,8 +349,9 @@
 <main class="ty">
   <div class="ty-box">
     <span class="ty-ic"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span>
+    <p class="eyebrow" id="ty-n" hidden></p>
     <h1 class="display" id="ty-h" data-en="Thank you for your order!">¡Gracias por tu compra!</h1>
-    <p id="ty-p" data-en="We received your payment. Stripe will email you a receipt, and we will message you when your order is ready for pickup or to schedule your delivery.">Recibimos tu pago. Stripe te enviará el recibo por correo y te escribimos cuando tu pedido esté listo para recoger o para coordinar la entrega.</p>
+    <p id="ty-p" data-en="We received your payment. We emailed you a confirmation, and we will message you when your order is ready for pickup or to schedule your delivery.">Recibimos tu pago. Te enviamos la confirmación por correo y te escribimos cuando tu pedido esté listo para recoger o para coordinar la entrega.</p>
     <p data-en="Pickup: 5065 Deer Valley Rd, Suite 205, Antioch, CA 94531 · Mon–Sat 9:00 AM – 5:00 PM">Recogida: 5065 Deer Valley Rd, Suite 205, Antioch, CA 94531 · Lun–Sáb 9:00 AM – 5:00 PM</p>
     <div class="hero-btns">
       <a class="btn btn-wa" href="https://wa.me/19253908288" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg><span data-en="Message on WhatsApp">Escribir por WhatsApp</span></a>
@@ -373,8 +374,12 @@
   var id=new URLSearchParams(location.search).get('session_id');
   if(!id)return;
   fetch('/api/checkout?session_id='+encodeURIComponent(id)).then(function(r){return r.json();}).then(function(d){
-    if(d&&d.status==='complete'){try{var c=JSON.parse(localStorage.getItem('il-cart')||'{}');c.items=[];localStorage.setItem('il-cart',JSON.stringify(c));}catch(e){}}
-    else if(d&&d.status==='open'){location.replace('/tienda/?carrito=1');}
+    if(!d||!d.status)return;
+    if(d.status==='open'){location.replace('/tienda/?carrito=1');return;}
+    if(d.status==='expired'||d.status==='payment_failed'||d.status==='cancelled'){location.replace('/tienda/?carrito=1');return;}
+    try{var c=JSON.parse(localStorage.getItem('il-cart')||'{}');c.items=[];c.att=null;localStorage.setItem('il-cart',JSON.stringify(c));}catch(e){}
+    var n=document.getElementById('ty-n');if(n&&d.number){n.textContent=(document.documentElement.lang==='en'?'Order ':'Pedido ')+d.number;n.hidden=false;}
+    if(d.status==='processing_payment'){var p=document.getElementById('ty-p');if(p)p.textContent=document.documentElement.lang==='en'?'Your payment is processing. We will email you as soon as it is confirmed.':'Tu pago se está procesando. Te escribimos por correo en cuanto se confirme.';}
   }).catch(function(){});
 })();
 document.querySelectorAll('.nav-links a').forEach(function(a){a.addEventListener('click',function(){document.getElementById('navtog').checked=false;});});

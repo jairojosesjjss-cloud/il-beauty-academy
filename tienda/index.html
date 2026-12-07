@@ -241,6 +241,20 @@
   .c-stu input{accent-color:var(--ink);width:16px;height:16px;}
   .c-note{font-size:.72rem;color:var(--gray);margin:.2rem 0 .7rem;line-height:1.5;}
   .c-err{font-size:.8rem;color:#a3361b;margin:0 0 .6rem;line-height:1.45;}
+  .c-sv{background:#fff;border:1px solid var(--gold-line);border-radius:8px;padding:.7rem .75rem;margin:0 0 .7rem;display:flex;flex-direction:column;gap:.1rem;}
+  .c-sv.ok{flex-direction:row;align-items:flex-start;gap:.55rem;font-size:.84rem;line-height:1.4;}
+  .c-sv.ok .ico{color:var(--gold-deep);flex:none;margin-top:.1rem;}
+  .c-sv.ok span{flex:1;}
+  .c-sv small{display:block;color:var(--ink-soft);font-size:.74rem;}
+  .c-sv-t{font-size:.78rem;color:var(--ink-soft);margin:0 0 .45rem;line-height:1.45;}
+  .c-sv-btn{min-height:44px;width:100%;border:1px solid var(--ink);background:#fff;color:var(--ink);border-radius:4px;font:600 .82rem 'Montserrat',sans-serif;cursor:pointer;}
+  .c-sv-btn:hover{background:var(--ink);color:#fff;}
+  .c-sv-btn[disabled]{opacity:.55;cursor:wait;}
+  .c-link{background:none;border:0;color:var(--gold-deep);font:600 .76rem 'Montserrat',sans-serif;text-decoration:underline;cursor:pointer;padding:.45rem 0;align-self:flex-start;}
+  .c-disc span:last-child{color:var(--gold-deep);font-weight:600;}
+  .c-warn{color:#a3361b;}
+  .c-secure{display:flex;gap:.4rem;align-items:flex-start;}
+  .c-secure .ico{width:15px;height:15px;flex:none;margin-top:.1rem;color:var(--gold-deep);}
   .c-pay{display:flex;align-items:center;justify-content:center;gap:.5rem;width:100%;min-height:50px;background:var(--ink);color:#fff;border:0;border-radius:4px;font-size:.9rem;font-weight:700;cursor:pointer;margin-bottom:.5rem;}
   .c-pay:hover{background:var(--gold-deep);}
   .c-pay[disabled]{opacity:.6;cursor:wait;}
@@ -341,6 +355,7 @@ fbq('track','PageView');
   <symbol id="i-device" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M10 7h4"/><circle cx="12" cy="15.5" r="1.5"/></symbol>
   <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3.5" y="9" width="17" height="12" rx="1"/><path d="M3.5 13h17M12 9v12"/><path d="M12 9c-2.2 0-4.5-.8-4.5-2.7S10.6 4 12 9c1.4-5 4.5-4.6 4.5-2.7S14.2 9 12 9z"/></symbol>
   <symbol id="i-wa" viewBox="0 0 24 24"><path d="M4 20l1.3-3.8A8 8 0 1 1 8.1 19z"/><path d="M9 9.5c.3 2 2.5 4.3 4.6 4.8l1.2-1.1 1.7.8"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></symbol>
   <symbol id="i-card" viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="2"/><path d="M2.5 10h19M6 15h4"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
@@ -547,7 +562,7 @@ fbq('track','PageView');
 document.querySelectorAll('.nav-links a').forEach(function(a){a.addEventListener('click',function(){document.getElementById('navtog').checked=false;});});
 </script>
 <script src="/lang.js?v=16"></script>
-<script src="/tienda/tienda.js?v=2"></script>
+<script src="/tienda/tienda.js?v=3"></script>
 <script>
 document.addEventListener('click', function (e) {
   var a = e.target.closest('a[href*="wa.me"], a[href*="whatsapp.com"], a[href^="sms:"]');
