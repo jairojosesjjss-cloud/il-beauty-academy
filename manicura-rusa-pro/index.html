@@ -12,13 +12,13 @@
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="IL Beauty Academy"/>
 <meta property="og:title" content="Manicura Rusa Pro · IL Beauty Academy"/>
-<meta property="og:description" content="20 horas de clase y práctica · 3 clases (1 por semana) + 1 día de práctica con tu modelo · Kit profesional incluido."/>
+<meta property="og:description" content="20 horas de clase y práctica · 3 clases en días seguidos + 1 día de práctica con tu modelo · Kit profesional incluido."/>
 <meta property="og:url" content="https://ilbeautyacademy.com/manicura-rusa-pro/"/>
 <meta property="og:image" content="https://www.ilbeautyacademy.com/img/og-manicura-rusa-pro.jpg?v=2"/>
 <meta property="og:image:width" content="1200"/>
 <meta property="og:image:height" content="630"/>
 <meta name="twitter:card" content="summary_large_image"/>
-<meta name="description" content="Curso de Manicura Rusa Pro en Antioch, CA: 20 horas de clase y práctica, 3 clases (1 por semana) + 1 día de práctica con tu modelo. Kit profesional incluido. $1,100."/>
+<meta name="description" content="Curso de Manicura Rusa Pro en Antioch, CA: 20 horas de clase y práctica, 3 clases en días seguidos + 1 día de práctica con tu modelo. Kit profesional incluido. $1,100."/>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
 <style>
   :root{
@@ -309,6 +309,52 @@
   .bf-deposit strong{font-weight:700;}
 
 
+  /* ===== Portada en computadora: una sola foto, fija mientras se lee la columna derecha ===== */
+  @media (min-width:861px){
+    .bf-hero .bf-grid{align-items:start;}
+    .bf-hero .bf-photo{position:sticky;top:110px;}
+  }
+  /* ===== Pro o Completa ===== */
+  .mr-cmp{background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .cmp-cards{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;max-width:860px;margin:0 auto 2rem;}
+  .cmp-card{position:relative;background:#fff;border:1px solid var(--line);border-top:2px solid var(--gold-line);border-radius:14px;padding:1.6rem 1.5rem 1.4rem;display:flex;flex-direction:column;gap:.45rem;}
+  .cmp-card p{font-size:.88rem;line-height:1.6;color:var(--ink-soft);margin:0;}
+  .cmp-card .cmp-ideal{margin-top:.2rem;}
+  .cmp-card .cmp-ideal strong{color:var(--ink);}
+  .cmp-go{margin-top:auto;display:inline-block;align-self:flex-start;background:var(--gold);color:var(--ink);text-decoration:none;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;padding:.75rem 1.1rem;border-radius:999px;}
+  .cmp-go:hover{background:#fff;}
+  .cmp-save{display:inline-block;margin-top:.2rem;font-size:.82rem;color:var(--gold);font-weight:600;}
+  .cmp-here-dim{margin-top:auto;padding-top:.6rem;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--ink-soft);}
+  .cmp-name{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.55rem;font-weight:600;line-height:1.1;color:var(--ink);}
+  .cmp-price{font-size:1.5rem;font-weight:700;color:var(--ink);}
+  .cmp-link{margin-top:auto;padding-top:.6rem;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--gold-deep);text-decoration:none;}
+  .cmp-card-cur{background:var(--ink);border-color:var(--ink);border-top:3px solid var(--gold);box-shadow:0 14px 34px rgba(20,17,13,.18);}
+  .cmp-card-cur .cmp-name{color:var(--gold);} .cmp-card-cur .cmp-price{color:#fff;}
+  .cmp-card-cur p{color:rgba(255,255,255,.82);} .cmp-card-cur .cmp-ideal strong{color:#fff;}
+  .cmp-badge{position:absolute;top:-.8rem;right:1.2rem;background:var(--gold);color:var(--ink);font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;padding:.35rem .75rem;border-radius:999px;}
+  .cmp-here{margin-top:auto;padding-top:.6rem;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--gold);}
+  .cmp-table-wrap{max-width:860px;margin:0 auto 2.2rem;}
+  .cmp-table{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:.88rem;}
+  .cmp-table th,.cmp-table td{padding:.8rem .9rem;border-bottom:1px solid var(--line);text-align:center;vertical-align:middle;}
+  .cmp-table tbody th{text-align:left;font-weight:500;color:var(--ink);}
+  .cmp-table thead th{background:var(--paper-2);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--ink-soft);}
+  .cmp-table thead th:first-child{text-align:left;}
+  .cmp-table thead small{display:block;font-size:.85rem;letter-spacing:0;text-transform:none;color:var(--ink);margin-top:.15rem;}
+  .cmp-table thead th.cmp-cur{background:var(--ink);color:var(--gold);} .cmp-table thead th.cmp-cur small{color:#fff;}
+  .cmp-table td.cmp-cur{background:rgba(201,168,76,.07);}
+  .cmp-table tbody tr:last-child th,.cmp-table tbody tr:last-child td{border-bottom:0;}
+  .cmp-table tr.cmp-new th{font-weight:700;}
+  .cmp-table tr.cmp-new th,.cmp-table tr.cmp-new td{background:rgba(201,168,76,.16);}
+  .cmp-y{color:var(--gold-deep);font-weight:700;font-size:1.05rem;}
+  .cmp-n{color:#b9b2a5;font-size:1.05rem;}
+  .cmp-note{font-size:.74rem;color:#8a8478;margin:.7rem 0 0;text-align:center;}
+  @media (max-width:640px){
+    .cmp-cards{grid-template-columns:1fr;gap:1.4rem;}
+    .cmp-table{font-size:.8rem;}
+    .cmp-table th,.cmp-table td{padding:.65rem .5rem;}
+    .cmp-table thead th{font-size:.58rem;letter-spacing:.08em;}
+    .cmp-table tbody th{padding-left:.75rem;}
+  }
   /* ===== «Lo que vas a aprender» desplegable ===== */
   .mr-learn{margin:0 auto 2.4rem;}
   .mr-learn-btn{list-style:none;display:flex;align-items:center;justify-content:center;gap:.7rem;width:min(100%,460px);margin:0 auto;cursor:pointer;
@@ -326,7 +372,7 @@
   @keyframes mrLearn{from{opacity:0;transform:translateY(-6px);}to{opacity:1;transform:none;}}
   @media (prefers-reduced-motion:reduce){ .mr-learn-body{animation:none;} }
   /* ===== Recupera tu inversión ===== */
-  .mr-roi{margin:0 0 1.6rem;padding:1.6rem 1.4rem 1.3rem;background:#fff;border:1px solid var(--gold-line);border-top:3px solid var(--gold);border-radius:14px;box-shadow:0 10px 30px rgba(20,17,13,0.06);max-width:620px;}
+  .mr-roi{margin:0;padding:1.6rem 1.4rem 1.3rem;background:#fff;border:1px solid var(--gold-line);border-top:3px solid var(--gold);border-radius:14px;box-shadow:0 10px 30px rgba(20,17,13,0.06);max-width:620px;}
   .mr-roi-title{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:clamp(1.9rem,4.6vw,2.6rem);line-height:1.1;color:var(--ink);margin:0 0 .6rem;}
   .mr-roi-title em{font-style:italic;font-weight:600;color:var(--gold-deep);background:linear-gradient(transparent 62%,rgba(201,168,76,.32) 62%);padding:0 .12em;white-space:nowrap;}
   .mr-roi-sub{font-size:.95rem;color:var(--ink-soft);line-height:1.6;margin:0 0 1.1rem;}
@@ -408,6 +454,33 @@
   .mr-ben-pro .mr-ben-list span{color:rgba(255,255,255,.78);}
   @media (max-width:860px){ .mr-ben-grid{grid-template-columns:1fr;} .mr-ben{padding:1.4rem 1.2rem;} }
   @media (max-width:768px){ .bf-sticky .bf-sticky-txt{white-space:normal;min-width:0;font-size:.88rem;line-height:1.3;} .bf-sticky .bf-sticky-btn{flex:none;} }
+
+  /* Horarios (compacto) */
+  .bf-flex.bf-start{padding:.95rem 1.1rem;}
+  .bf-start-top{display:flex;flex-direction:column;gap:.2rem;margin:0 0 .75rem;}
+  .bf-start-top strong{font-size:1.02rem;font-weight:700;color:var(--ink);line-height:1.3;}
+  .bf-start-top span{font-size:.66rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-deep);}
+  .bf-sched{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.5rem;margin:0 0 .75rem;}
+  .bf-sched-opt{background:var(--paper-2,#f7f3ec);border-radius:8px;padding:.5rem .7rem;display:flex;flex-direction:column;gap:.1rem;}
+  .bf-sched-opt strong{font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-deep);}
+  .bf-sched-opt span{font-size:.86rem;white-space:nowrap;font-weight:600;color:var(--ink);line-height:1.35;}
+  .bf-start-notes{list-style:none;margin:0;padding:.6rem 0 0;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:.3rem;}
+  .bf-start-notes li{font-size:.82rem;line-height:1.5;color:var(--ink-soft);}
+  .bf-start-notes strong{color:var(--ink);}
+  .bf-flex-center.bf-start .bf-start-top{align-items:center;}
+  .bf-flex-center .bf-sched,.bf-flex-center .bf-start-notes{max-width:560px;margin-left:auto;margin-right:auto;}
+  @media (max-width:480px){ .bf-flex.bf-start{padding:.85rem .8rem;} .bf-sched{gap:.4rem;} .bf-sched-opt{padding:.45rem .5rem;} .bf-sched-opt span{font-size:.76rem;} .bf-sched-opt strong{font-size:.58rem;letter-spacing:.12em;} }
+  @media (max-width:330px){ .bf-sched{grid-template-columns:1fr;} }
+  /* Recupera tu inversión (sección al final) */
+  .mr-roi-sec{padding:clamp(2.8rem,6vw,4.5rem) 0;background:var(--paper-2,#f7f3ec);}
+  .mr-roi-sec .mr-roi{max-width:940px;margin:0 auto;padding:clamp(1.5rem,4vw,2.6rem) clamp(1.1rem,4vw,2.8rem) 1.4rem;text-align:center;}
+  .mr-roi-sec .mr-roi-sub{max-width:560px;margin-left:auto;margin-right:auto;}
+  .mr-roi-sec .mr-roi-cards{gap:1rem;text-align:left;}
+  .mr-roi-sec .mr-roi-card{padding:1.2rem 1.1rem;}
+  .mr-roi-sec .mr-roi-close{max-width:640px;margin-left:auto;margin-right:auto;}
+  .mr-roi-sec .mr-roi-btn{display:inline-block;min-width:min(100%,340px);}
+  .mr-roi-sec .mr-roi-note{max-width:640px;margin-left:auto;margin-right:auto;}
+  @media (min-width:641px){ .mr-roi-sec .mr-roi-card{align-items:center;text-align:center;} }
 </style>
 <link rel="stylesheet" href="/typography.css?v=2"/>
 <link rel="stylesheet" href="/site.css?v=20"/>
@@ -450,32 +523,26 @@ fbq('track','ViewContent',{content_name:'Manicura Rusa Pro',content_category:'Cu
 <section class="bf-hero">
   <div class="wrap bf-grid">
     <div class="bf-photo">
-      <img src="/img/manicura-rusa.jpg?v=2" alt="Manicura Rusa Pro en IL Beauty Academy" width="600" height="800" fetchpriority="high"/>
+      <img src="/img/curso-manicura-completa.jpg" alt="Manicura Rusa Pro en IL Beauty Academy" width="768" height="1024" fetchpriority="high"/>
     </div>
     <div class="bf-info">
       <span class="eyebrow" data-en="In-person course · Antioch, California">Curso presencial · Antioch, California</span>
       <h1 class="display">Manicura Rusa <em>Pro</em></h1>
       <p class="bf-highlight">20 horas de clase y práctica · Kit profesional incluido (valor $125)</p>
-      <p class="bf-format">3 clases · 1 día por semana · 5 horas por día<br/><strong>+ 1 día extra de práctica en la academia con tu modelo</strong></p>
+      <p class="bf-format" data-en="3 classes on consecutive days (or 1 per week) · 5 hours per day&lt;br/&gt;&lt;strong&gt;+ 1 extra practice day at the academy with your model&lt;/strong&gt;">3 clases en días seguidos (o 1 por semana) · 5 horas por día<br/><strong>+ 1 día extra de práctica en la academia con tu modelo</strong></p>
       <div class="bf-price"><span class="bf-new">$1,100</span></div>
       <p class="bf-deposit" data-en="💳 Save your spot with &lt;strong&gt;$200&lt;/strong&gt;. Pay the rest no later than your second class.">💳 Separa tu cupo con <strong>$200</strong>. El resto lo pagas a más tardar en tu segunda clase.</p>
 
-      <!-- RECUPERA TU INVERSIÓN -->
-      <div class="mr-roi" id="inversion">
-        <h2 class="mr-roi-title" data-en="Earn back your investment with &lt;em&gt;10 to 15 clients&lt;/em&gt;">Recupera tu inversión con <em>10 a 15 clientas</em></h2>
-        <p class="mr-roi-sub" data-en="A Russian manicure goes for $75–$110 in the Bay Area. Do the math:">Una manicura rusa se cobra entre $75 y $110 en el Bay Area. Haz la cuenta:</p>
-        <div class="mr-roi-cards">
-          <div class="mr-roi-card"><strong>$1,100</strong><span data-en="Your course investment (professional kit included)">Inversión en tu curso (kit profesional incluido)</span></div>
-          <div class="mr-roi-card"><strong>$75 – $110</strong><span data-en="What you charge per Russian manicure">Lo que cobras por cada manicura rusa</span></div>
-          <div class="mr-roi-card mr-roi-key"><strong data-en="10 – 15 clients">10 – 15 clientas</strong><span data-en="And you&#x27;ve earned back what you paid. From there, it&#x27;s all profit.">Y ya recuperaste lo que pagaste. Desde ahí, todo es ganancia.</span></div>
+      <div class="bf-flex bf-start">
+        <div class="bf-start-top"><strong data-en="📅 Starts Monday, January 11, 2027">📅 Inicia el lunes 11 de enero de 2027</strong><span data-en="Max. 4 per group · Limited spots">Máx. 4 por grupo · Cupos limitados</span></div>
+        <div class="bf-sched">
+          <div class="bf-sched-opt"><strong data-en="Group 1 · January">Grupo 1 · Enero</strong><span data-en="Mon 11 · Tue 12 · Wed 13">Lun 11 · Mar 12 · Mié 13</span></div>
+          <div class="bf-sched-opt"><strong data-en="Group 2 · January">Grupo 2 · Enero</strong><span data-en="Fri 15 · Sat 16 · Sun 17">Vie 15 · Sáb 16 · Dom 17</span></div>
         </div>
-        <p class="mr-roi-close" data-en="With 3 or 4 clients a week, you earn back your investment in about a month.">Con 3 o 4 clientas por semana, recuperas tu inversión en aproximadamente un mes.</p>
-        <a class="btn btn-gold mr-roi-btn" href="https://wa.me/19253908288?text=Hola%2C%20quiero%20reservar%20mi%20lugar%20en%20Manicura%20Rusa%20Pro" target="_blank" rel="noopener" data-en="Reserve your spot with $200">Aparta tu lugar con $200</a>
-        <p class="mr-roi-note" data-en="*Approximate estimate based on average Bay Area prices. Results depend on your practice and number of clients. The course certificate does not replace a California State Board license.">*Cálculo aproximado según precios promedio del Bay Area. Los resultados dependen de tu práctica y del número de clientas. El certificado del curso no reemplaza la licencia del State Board de California.</p>
-      </div>
-      <div class="bf-flex">
-        <div class="bf-flex-items"><span>📅 Tú eliges cuándo empezar</span><span>👩‍🏫 Clase personalizada o grupal</span></div>
-        <p>El curso comienza cuando tú te inscribas. Elige tu día de clase y lo ajustamos a tu horario, en clase personalizada o en grupo.</p>
+        <ul class="bf-start-notes">
+          <li data-en="🔁 Can’t do 3 days in a row? Take &lt;strong&gt;1 class per week&lt;/strong&gt; (the day depends on course availability).">🔁 ¿No puedes 3 días seguidos? Toma <strong>1 clase por semana</strong> (el día depende de la disponibilidad del curso).</li>
+          <li data-en="💅 Your practice with a model is scheduled around your model, no later than February 7.">💅 Tu práctica con modelo se agenda según tu modelo, a más tardar el 7 de febrero.</li>
+        </ul>
       </div>
       <div class="bf-ctas">
         <a class="btn btn-gold" href="https://wa.me/19253908288?text=Hola%2C%20quiero%20reservar%20mi%20lugar%20en%20Manicura%20Rusa%20Pro" target="_blank" rel="noopener">Reservar por WhatsApp</a>
@@ -501,16 +568,23 @@ fbq('track','ViewContent',{content_name:'Manicura Rusa Pro',content_category:'Cu
         <span class="mr-learn-ico" aria-hidden="true">▾</span>
       </summary>
       <div class="mr-learn-body">
-    <div class="bf-flex bf-flex-center">
-        <div class="bf-flex-items"><span>📅 Tú eliges cuándo empezar</span><span>👩‍🏫 Clase personalizada o grupal</span></div>
-        <p>El curso comienza cuando tú te inscribas. Elige tu día de clase y lo ajustamos a tu horario, en clase personalizada o en grupo.</p>
+    <div class="bf-flex bf-flex-center bf-start">
+        <div class="bf-start-top"><strong data-en="📅 Starts Monday, January 11, 2027">📅 Inicia el lunes 11 de enero de 2027</strong><span data-en="Max. 4 per group · Limited spots">Máx. 4 por grupo · Cupos limitados</span></div>
+        <div class="bf-sched">
+          <div class="bf-sched-opt"><strong data-en="Group 1 · January">Grupo 1 · Enero</strong><span data-en="Mon 11 · Tue 12 · Wed 13">Lun 11 · Mar 12 · Mié 13</span></div>
+          <div class="bf-sched-opt"><strong data-en="Group 2 · January">Grupo 2 · Enero</strong><span data-en="Fri 15 · Sat 16 · Sun 17">Vie 15 · Sáb 16 · Dom 17</span></div>
+        </div>
+        <ul class="bf-start-notes">
+          <li data-en="🔁 Can’t do 3 days in a row? Take &lt;strong&gt;1 class per week&lt;/strong&gt; (the day depends on course availability).">🔁 ¿No puedes 3 días seguidos? Toma <strong>1 clase por semana</strong> (el día depende de la disponibilidad del curso).</li>
+          <li data-en="💅 Your practice with a model is scheduled around your model, no later than February 7.">💅 Tu práctica con modelo se agenda según tu modelo, a más tardar el 7 de febrero.</li>
+        </ul>
       </div>
     <div class="bf-hours"><strong>⏱️ 20 horas de formación:</strong> 3 clases de 5 horas + 1 día extra de práctica con tu modelo</div>
     <div class="bf-format-cards">
-      <div class="bf-fc"><strong>3 clases</strong><span>Una por semana, 5 horas cada una</span></div>
+      <div class="bf-fc"><strong data-en="3 classes">3 clases</strong><span data-en="On consecutive days or 1 per week, 5 hours each">En días seguidos o 1 por semana, 5 horas cada una</span></div>
       <div class="bf-fc"><strong>Día de práctica</strong><span>En la academia, con una modelo que tú traes</span></div>
       <div class="bf-fc"><strong>Kit profesional incluido (valor $125)</strong><span>+ certificado de participación</span></div>
-      <div class="bf-fc"><strong>Inicio flexible</strong><span>Tú eliges cuándo empezar, en clase personalizada o grupal</span></div>
+      <div class="bf-fc"><strong data-en="Starts January 11">Inicia el 11 de enero</strong><span data-en="Groups of up to 4 · limited spots">Grupos de máximo 4 personas · cupos limitados</span></div>
     </div>
     <div class="bf-cols">
       <div class="bf-col">
@@ -567,6 +641,58 @@ fbq('track','ViewContent',{content_name:'Manicura Rusa Pro',content_category:'Cu
         <a class="btn btn-ghost" href="sms:+19253908288">Enviar texto · (925) 390-8288</a>
       </div>
       <a class="bf-all" href="/cursos/">Ver todos los cursos →</a>
+    </div>
+  </div>
+</section>
+
+<!-- PRO O COMPLETA: comparación -->
+<section id="comparar" class="mr-cmp">
+  <div class="wrap">
+    <div class="head center reveal">
+      <span class="eyebrow" data-en="Compare">Compara</span>
+      <h2 class="display" data-en="Pro or Complete: &lt;em&gt;which one is for you?&lt;/em&gt;">Pro o Completa: <em>¿cuál es para ti?</em></h2>
+      <div class="rule"></div>
+      <p class="bf-intro" data-en="Both courses have the same schedule, kit, certificate and bonuses. For just $450 more, Complete adds four techniques so you can offer more services and charge more per client.">Los dos cursos tienen el mismo horario, kit, certificado y bonus. Por solo $450 más, la Completa agrega cuatro técnicas para que ofrezcas más servicios y cobres más por clienta.</p>
+    </div>
+    <div class="cmp-cards reveal">
+      <div class="cmp-card">
+        <span class="cmp-name">Manicura Rusa Pro</span>
+        <span class="cmp-price">$1,100</span>
+        <p data-en="Master the technique: e-file, bits, builder gel and under-cuticle application.">Domina la técnica: torno, fresas, builder gel y aplicación bajo cutícula.</p>
+        <p class="cmp-ideal" data-en="&lt;strong&gt;Ideal if&lt;/strong&gt; you want to specialize in Russian manicure with builder gel."><strong>Ideal si</strong> quieres especializarte en manicura rusa con builder gel.</p>
+        <span class="cmp-here-dim" data-en="You are viewing this course">Estás viendo este curso</span>
+      </div>
+      <div class="cmp-card cmp-card-cur">
+        <span class="cmp-badge" data-en="Recommended">Recomendado</span>
+        <span class="cmp-name">Manicura Rusa Completa</span>
+        <span class="cmp-price">$1,550</span>
+        <p data-en="Everything in Pro + Rubber Base, Polygel, salon structures and nail art.">Todo lo de Pro + Rubber Base, Polygel, estructuras de salón y diseños.</p>
+        <p class="cmp-ideal" data-en="&lt;strong&gt;Ideal if&lt;/strong&gt; you want to offer the full menu of salon services and charge more per client."><strong>Ideal si</strong> quieres ofrecer el menú completo de servicios de salón y cobrar más por clienta.</p>
+        <span class="cmp-save" data-en="Only $450 more than Pro">Solo $450 más que la Pro</span>
+        <a class="cmp-go" href="/manicura-rusa-completa/" data-en="See the Complete course →">Ver la Completa →</a>
+      </div>
+    </div>
+    <div class="cmp-table-wrap reveal">
+      <table class="cmp-table">
+        <thead><tr><th scope="col" data-en="What you learn and get">Qué aprendes y recibes</th><th scope="col">Pro<small>$1,100</small></th><th scope="col" class="cmp-cur" data-en="Complete&lt;small&gt;$1,550&lt;/small&gt;">Completa<small>$1,550</small></th></tr></thead>
+        <tbody>
+          <tr><th scope="row" data-en="Russian manicure with e-file and bits">Manicura rusa con torno y fresas</th><td><span class="cmp-y" aria-label="Incluido">✓</span></td><td class="cmp-cur"><span class="cmp-y" aria-label="Incluido">✓</span></td></tr>
+          <tr><th scope="row" data-en="Builder Gel and leveling">Builder Gel y nivelación</th><td><span class="cmp-y" aria-label="Incluido">✓</span></td><td class="cmp-cur"><span class="cmp-y" aria-label="Incluido">✓</span></td></tr>
+          <tr><th scope="row" data-en="Under-cuticle application">Aplicación bajo cutícula</th><td><span class="cmp-y" aria-label="Incluido">✓</span></td><td class="cmp-cur"><span class="cmp-y" aria-label="Incluido">✓</span></td></tr>
+          <tr class="cmp-new"><th scope="row" data-en="Rubber Base">Rubber Base</th><td><span class="cmp-n" aria-label="No incluido">—</span></td><td class="cmp-cur"><span class="cmp-y" aria-label="Incluido">✓</span></td></tr>
+          <tr class="cmp-new"><th scope="row" data-en="Polygel">Polygel</th><td><span class="cmp-n" aria-label="No incluido">—</span></td><td class="cmp-cur"><span class="cmp-y" aria-label="Incluido">✓</span></td></tr>
+          <tr class="cmp-new"><th scope="row" data-en="Salon structures">Estructuras de salón</th><td><span class="cmp-n" aria-label="No incluido">—</span></td><td class="cmp-cur"><span class="cmp-y" aria-label="Incluido">✓</span></td></tr>
+          <tr class="cmp-new"><th scope="row" data-en="Nail art">Diseños</th><td><span class="cmp-n" aria-label="No incluido">—</span></td><td class="cmp-cur"><span class="cmp-y" aria-label="Incluido">✓</span></td></tr>
+          <tr><th scope="row" data-en="3 classes + 1 practice day with your model (20 h)">3 clases + 1 día de práctica con tu modelo (20 h)</th><td><span class="cmp-y" aria-label="Incluido">✓</span></td><td class="cmp-cur"><span class="cmp-y" aria-label="Incluido">✓</span></td></tr>
+          <tr><th scope="row" data-en="Professional kit, manual and certificate">Kit profesional, manual y certificado</th><td><span class="cmp-y" aria-label="Incluido">✓</span></td><td class="cmp-cur"><span class="cmp-y" aria-label="Incluido">✓</span></td></tr>
+          <tr><th scope="row" data-en="Bonus: photography, editing and your website">Bonus: fotografía, edición y tu página web</th><td><span class="cmp-y" aria-label="Incluido">✓</span></td><td class="cmp-cur"><span class="cmp-y" aria-label="Incluido">✓</span></td></tr>
+        </tbody>
+      </table>
+      <p class="cmp-note" data-en="Highlighted rows: what only Complete includes.">Las filas resaltadas son lo que solo incluye la Completa.</p>
+    </div>
+    <div class="bf-ctas bf-center reveal">
+      <a class="btn btn-gold" href="/manicura-rusa-completa/" data-en="I want Complete →">Quiero la Completa →</a>
+      <a class="btn btn-ghost" href="https://wa.me/19253908288?text=Hola%2C%20quiero%20reservar%20mi%20lugar%20en%20Manicura%20Rusa%20Pro" target="_blank" rel="noopener" data-en="Reserve Pro with $200">Apartar la Pro con $200</a>
     </div>
   </div>
 </section>
@@ -661,7 +787,7 @@ fbq('track','ViewContent',{content_name:'Manicura Rusa Pro',content_category:'Cu
           <li><strong data-en="Clients who come back">Clientas que regresan</strong><span data-en="Regular maintenance every few weeks builds loyal clients.">El mantenimiento cada pocas semanas crea clientas fijas.</span></li>
           <li><strong data-en="Work that shines online">Trabajo que luce en redes</strong><span data-en="Flawless photos attract new clients on Instagram and Facebook.">Fotos impecables atraen nuevas clientas por Instagram y Facebook.</span></li>
           <li><strong data-en="High-level technique">Técnica de alto nivel</strong><span data-en="The precision you learn raises the quality of all your services.">La precisión que aprendes eleva la calidad de todos tus servicios.</span></li>
-          <li><strong data-en="Start whenever you want">Empiezas cuando quieras</strong><span data-en="Private or group class, professional kit included.">Clase personalizada o grupal, con kit profesional incluido.</span></li>
+          <li><strong data-en="Small groups">Grupos pequeños</strong><span data-en="Up to 4 people per group, professional kit included.">Máximo 4 personas por grupo, con kit profesional incluido.</span></li>
         </ul>
       </div>
     </div>
@@ -720,6 +846,24 @@ fbq('track','ViewContent',{content_name:'Manicura Rusa Pro',content_category:'Cu
 </section>
 
 <!-- PREGUNTAS FRECUENTES -->
+<!-- RECUPERA TU INVERSIÓN -->
+<section id="inversion" class="mr-roi-sec">
+  <div class="wrap">
+              <div class="mr-roi reveal">
+          <h2 class="mr-roi-title" data-en="Earn back your investment with &lt;em&gt;10 to 15 clients&lt;/em&gt;">Recupera tu inversión con <em>10 a 15 clientas</em></h2>
+          <p class="mr-roi-sub" data-en="A Russian manicure goes for $75–$110 in the Bay Area. Do the math:">Una manicura rusa se cobra entre $75 y $110 en el Bay Area. Haz la cuenta:</p>
+          <div class="mr-roi-cards">
+            <div class="mr-roi-card"><strong>$1,100</strong><span data-en="Your course investment (professional kit included)">Inversión en tu curso (kit profesional incluido)</span></div>
+            <div class="mr-roi-card"><strong>$75 – $110</strong><span data-en="What you charge per Russian manicure">Lo que cobras por cada manicura rusa</span></div>
+            <div class="mr-roi-card mr-roi-key"><strong data-en="10 – 15 clients">10 – 15 clientas</strong><span data-en="And you&#x27;ve earned back what you paid. From there, it&#x27;s all profit.">Y ya recuperaste lo que pagaste. Desde ahí, todo es ganancia.</span></div>
+          </div>
+          <p class="mr-roi-close" data-en="With 3 or 4 clients a week, you earn back your investment in about a month.">Con 3 o 4 clientas por semana, recuperas tu inversión en aproximadamente un mes.</p>
+          <a class="btn btn-gold mr-roi-btn" href="https://wa.me/19253908288?text=Hola%2C%20quiero%20reservar%20mi%20lugar%20en%20Manicura%20Rusa%20Pro" target="_blank" rel="noopener" data-en="Reserve your spot with $200">Aparta tu lugar con $200</a>
+          <p class="mr-roi-note" data-en="*Approximate estimate based on average Bay Area prices. Results depend on your practice and number of clients. The course certificate does not replace a California State Board license.">*Cálculo aproximado según precios promedio del Bay Area. Los resultados dependen de tu práctica y del número de clientas. El certificado del curso no reemplaza la licencia del State Board de California.</p>
+        </div>
+  </div>
+</section>
+
 <section id="faq" class="bf-faq">
   <div class="faq-wrap">
     <div class="head center reveal">
@@ -729,9 +873,9 @@ fbq('track','ViewContent',{content_name:'Manicura Rusa Pro',content_category:'Cu
     </div>
     <div class="reveal">
       <details class="faq"><summary>¿Necesito experiencia previa? <span class="plus">+</span></summary><div class="ans">No. El curso es para principiantes y también para quienes ya hacen uñas y quieren perfeccionar su técnica.</div></details>
-      <details class="faq"><summary>¿Cuándo empieza el curso? <span class="plus">+</span></summary><div class="ans">Cuando tú quieras. Al inscribirte eliges tu día de clase.</div></details>
-      <details class="faq"><summary>¿Es personalizado o grupal? <span class="plus">+</span></summary><div class="ans">Puede ser de las dos formas, según lo que prefieras y las alumnas inscritas.</div></details>
-      <details class="faq"><summary>¿Cuánto duran las clases? <span class="plus">+</span></summary><div class="ans">3 clases, una por semana, de 5 horas cada una, más 1 día extra de práctica en la academia con tu propia modelo.</div></details>
+      <details class="faq"><summary>¿Cuándo empieza el curso? <span class="plus">+</span></summary><div class="ans" data-en="Monday, January 11, 2027. There are two groups of up to 4 people: Group 1 on Monday 11, Tuesday 12 and Wednesday 13; Group 2 on Friday 15, Saturday 16 and Sunday 17 January. Limited spots.">El lunes 11 de enero de 2027. Hay dos grupos de máximo 4 personas: Grupo 1 el lunes 11, martes 12 y miércoles 13; Grupo 2 el viernes 15, sábado 16 y domingo 17 de enero. Cupos limitados.</div></details>
+      <details class="faq"><summary data-en="How many students per group? &lt;span class=&quot;plus&quot;&gt;+&lt;/span&gt;">¿Cuántas alumnas hay por grupo? <span class="plus">+</span></summary><div class="ans" data-en="Up to 4 people per group, so you get close attention. Spots are limited.">Máximo 4 personas por grupo, para que tengas atención cercana. Los cupos son limitados.</div></details>
+      <details class="faq"><summary>¿Cuánto duran las clases? <span class="plus">+</span></summary><div class="ans" data-en="3 classes of 5 hours each on consecutive days, plus 1 extra practice day at the academy with your own model. We schedule that day around your model’s availability, within the 4 weeks of the course (until February 7). If you can’t do consecutive days, you can take 1 class per week; the day depends on course availability.">3 clases de 5 horas cada una en días seguidos, más 1 día extra de práctica en la academia con tu propia modelo. Ese día lo agendamos según la disponibilidad de tu modelo, dentro de las 4 semanas del curso (hasta el 7 de febrero). Si no puedes en días seguidos, puedes tomar 1 clase por semana; el día depende de la disponibilidad del curso.</div></details>
       <details class="faq"><summary>¿Qué incluye? <span class="plus">+</span></summary><div class="ans">20 horas de clase y práctica. Kit profesional, manual de estudio, materiales de práctica, certificado de participación, coffee break y apoyo después del curso.</div></details>
       <details class="faq"><summary>¿Tengo que llevar modelo? <span class="plus">+</span></summary><div class="ans">Solo para el día extra de práctica.</div></details>
       <details class="faq"><summary data-en="How do I pay? &lt;span class=&quot;plus&quot;&gt;+&lt;/span&gt;">¿Cómo pago? <span class="plus">+</span></summary><div class="ans" data-en="Save your spot with $200 and pay the rest no later than your second class. We are flexible with how you pay.">Separas tu cupo con $200 y el resto lo pagas a más tardar en tu segunda clase. Somos flexibles con la forma de pago.</div></details>
