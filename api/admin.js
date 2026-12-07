@@ -203,14 +203,20 @@ async function imageAdd(d, user, b) {
   const vars = typeof prod.variantes === 'string' ? JSON.parse(prod.variantes) : (prod.variantes || []);
   const variant = b.variant ? str(b.variant, 40) : null;
   if (variant && vars.indexOf(variant) < 0) return { error: 'variant' };
+  const source = b.source ? str(b.source, 80) : null;
+  if (source && !/^[a-z0-9:._-]{3,80}$/.test(source)) return { error: 'source' };
   return d.tx(async (tq) => {
     await tq('SELECT 1 FROM products WHERE id = $1 FOR UPDATE', [id]);
+    if (source) {
+      const had = (await tq('SELECT id FROM product_images WHERE product_id = $1 AND source = $2', [id, source])).rows[0];
+      if (had) return { ok: true, image_id: Number(had.id), skipped: true };
+    }
     const n = (await tq('SELECT count(*)::int AS n, COALESCE(max(orden), -1)::int AS m FROM product_images WHERE product_id = $1', [id])).rows[0];
     if (n.n >= MAX_IMAGES) return { error: 'max_images', max: MAX_IMAGES };
-    const r = (await tq('INSERT INTO product_images (product_id, variant, data, thumb, mime, bytes, orden, actor) VALUES ($1,$2,$3,$4,$5,$6,$7,$8) RETURNING id',
-      [id, variant, main.buf, th ? th.buf : null, main.mime, main.buf.length + (th ? th.buf.length : 0), n.m + 1, user.username])).rows[0];
+    const r = (await tq('INSERT INTO product_images (product_id, variant, data, thumb, mime, bytes, orden, actor, source) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9) RETURNING id',
+      [id, variant, main.buf, th ? th.buf : null, main.mime, main.buf.length + (th ? th.buf.length : 0), b.principal ? -1 - n.n : n.m + 1, user.username, source])).rows[0];
     await syncMainPhoto(tq, id);
-    await tq('INSERT INTO audit_log (actor, action, entity, entity_id, data) VALUES ($1,$2,$3,$4,$5)', [user.username, 'foto_agregada', 'product', id, JSON.stringify({ foto: Number(r.id), variante: variant, kb: Math.round(main.buf.length / 1024) })]);
+    await tq('INSERT INTO audit_log (actor, action, entity, entity_id, data) VALUES ($1,$2,$3,$4,$5)', [user.username, 'foto_agregada', 'product', id, JSON.stringify({ foto: Number(r.id), variante: variant, kb: Math.round(main.buf.length / 1024), origen: source || undefined, principal: !!b.principal })]);
     return { ok: true, image_id: Number(r.id) };
   });
 }

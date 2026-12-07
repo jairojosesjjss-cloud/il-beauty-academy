@@ -20,10 +20,10 @@ async function getCatalog(db, opts) {
   const all = opts && opts.all;
   const p = await db.query(`SELECT * FROM products ${all ? '' : 'WHERE activo'} ORDER BY orden, id`);
   const inv = await db.query('SELECT * FROM inventory');
-  const imgs = await db.query('SELECT id, product_id, variant, orden, bytes FROM product_images ORDER BY product_id, orden, id');
+  const imgs = await db.query('SELECT id, product_id, variant, orden, bytes, source FROM product_images ORDER BY product_id, orden, id');
   const byP = {}, imP = {};
   inv.rows.forEach((i) => { (byP[i.product_id] = byP[i.product_id] || []).push(i); });
-  imgs.rows.forEach((i) => { (imP[i.product_id] = imP[i.product_id] || []).push({ id: Number(i.id), variant: i.variant || null, orden: i.orden, bytes: i.bytes }); });
+  imgs.rows.forEach((i) => { (imP[i.product_id] = imP[i.product_id] || []).push({ id: Number(i.id), variant: i.variant || null, orden: i.orden, bytes: i.bytes, source: i.source || null }); });
   return p.rows.map((row) => {
     const variantes = typeof row.variantes === 'string' ? JSON.parse(row.variantes) : (row.variantes || []);
     const stock = {};

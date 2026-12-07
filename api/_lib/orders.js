@@ -191,9 +191,21 @@ async function markPaid(db, orderId, s) {
   });
 }
 
+// Dirección pública del sitio para las imágenes de los correos (Vercel la define en cada despliegue)
+function siteUrl() {
+  if (process.env.PUBLIC_SITE_URL) return process.env.PUBLIC_SITE_URL.replace(/\/$/, '');
+  if (process.env.VERCEL_ENV === 'production' && process.env.VERCEL_PROJECT_PRODUCTION_URL) return 'https://' + process.env.VERCEL_PROJECT_PRODUCTION_URL;
+  if (process.env.VERCEL_BRANCH_URL) return 'https://' + process.env.VERCEL_BRANCH_URL;
+  return null;
+}
 async function sendOrderEmails(db, order) {
   if (!order) return;
-  const items = (await db.query('SELECT nombre, variant, qty, unit_cents, rule FROM order_items WHERE order_id = $1 ORDER BY id', [order.id])).rows;
+  // Foto de cada línea: la de su variante si existe, si no la principal del producto (miniatura)
+  const items = (await db.query(`SELECT oi.nombre, oi.variant, oi.qty, oi.unit_cents, oi.rule,
+      (SELECT pi.id FROM product_images pi WHERE pi.product_id = oi.product_id AND (pi.variant IS NULL OR pi.variant = oi.variant) ORDER BY (pi.variant IS NULL), pi.orden, pi.id LIMIT 1) AS img
+    FROM order_items oi WHERE oi.order_id = $1 ORDER BY oi.id`, [order.id])).rows;
+  const site = siteUrl();
+  items.forEach((i) => { i.foto = i.img && site ? site + S.imgUrl(i.img, true) : null; });
   if (order.student_id) {
     const st = (await db.query('SELECT nombre FROM students WHERE id = $1', [order.student_id])).rows[0];
     order.student_nombre = st && st.nombre;
