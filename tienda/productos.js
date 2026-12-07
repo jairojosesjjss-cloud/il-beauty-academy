@@ -22,6 +22,12 @@ var TIENDA = {
   // Colección de Navidad: cambia a false después de la temporada para ocultarla
   MOSTRAR_NAVIDAD: true,
 
+  // Pago en línea con tarjeta (Stripe). false = solo pedido por WhatsApp
+  PAGO_EN_LINEA: true,
+  // Código de impuesto de Stripe Tax para los productos físicos (General - Tangible Goods).
+  // Confírmalo con tu contador: https://docs.stripe.com/tax/tax-codes
+  TAX_CODE: "txcd_99999999",
+
   // Entrega local
   ENTREGA: {
     minimo: 50,

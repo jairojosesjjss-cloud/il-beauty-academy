@@ -172,11 +172,52 @@
       '<input class="c-in" id="c-name" autocomplete="name" placeholder="' + L('Tu nombre (opcional)', 'Your name (optional)') + '" aria-label="' + L('Tu nombre (opcional)', 'Your name (optional)') + '" value="' + esc(st.nombre) + '"/>' +
       '<label class="c-stu"><input type="checkbox" id="c-alumna"' + (st.alumna ? ' checked' : '') + '/>' + L('Soy alumna de IL Beauty', 'I\'m an IL Beauty student') + '</label>' +
       (st.alumna ? '<input class="c-in" id="c-curso" placeholder="' + L('¿Qué curso tomaste?', 'Which course did you take?') + '" aria-label="' + L('Curso', 'Course') + '" value="' + esc(st.curso) + '"/>' : '') +
-      '<p class="c-note">' + L('Tu pedido, impuestos, descuentos y total final se confirman por WhatsApp. No se cobra nada en esta página.', 'Your order, taxes, discounts and final total are confirmed on WhatsApp. Nothing is charged on this page.') + '</p>' +
+      payBlock() +
       '<a class="c-send" id="c-send" target="_blank" rel="noopener" href="#">' + icon('wa') + L('Enviar pedido por WhatsApp', 'Send order on WhatsApp') + '</a>' +
-      '<p class="c-sms">' + L('¿Prefieres texto? ', 'Prefer text? ') + '<a id="c-sms" href="#">' + L('Envíalo por SMS', 'Send it by SMS') + '</a></p>';
+      '<p class="c-sms">' + L('¿Prefieres texto? ', 'Prefer text? ') + '<a id="c-sms" href="#">' + L('Envíalo por SMS', 'Send it by SMS') + '</a></p>' +
+      '<p class="c-note">' + (T.PAGO_EN_LINEA ? L('Por WhatsApp no se cobra nada aquí: te confirmamos impuestos, descuentos y total final.', 'On WhatsApp nothing is charged here: we confirm taxes, discounts and your final total.') : L('Tu pedido, impuestos, descuentos y total final se confirman por WhatsApp. No se cobra nada en esta página.', 'Your order, taxes, discounts and final total are confirmed on WhatsApp. Nothing is charged on this page.')) + '</p>';
     updateLinks();
   }
+  /* ---------- Pago en línea (Stripe Checkout) ---------- */
+  var payErr = '', paying = false;
+  function onlineBlock() {
+    if (!T.PAGO_EN_LINEA) return null;
+    var enc = st.items.some(function (it) { return prod(it.id).encargo; });
+    if (enc) return L('Los productos por encargo se confirman por WhatsApp antes de pagar.', 'Special-order items are confirmed on WhatsApp before payment.');
+    return '';
+  }
+  function payBlock() {
+    var b = onlineBlock(); if (b === null) return '';
+    if (b) return '<p class="c-note">' + b + '</p>';
+    var kit = st.items.some(function (it) { return prod(it.id).alumna; });
+    return '<button type="button" class="c-pay" id="c-pay"' + (paying ? ' disabled' : '') + '>' + icon('card') + (paying ? L('Abriendo pago seguro…', 'Opening secure checkout…') : L('Pagar con tarjeta', 'Pay by card')) + '</button>' +
+      (payErr ? '<p class="c-err" role="alert">' + payErr + '</p>' : '') +
+      '<p class="c-note">' + L('Pago seguro con Stripe. El sales tax se calcula al pagar.', 'Secure payment with Stripe. Sales tax is calculated at checkout.') +
+      (kit || st.alumna ? ' ' + L('En pago con tarjeta se cobra el precio regular; para tu precio o descuento de alumna, envía tu pedido por WhatsApp.', 'Card payment uses the regular price; for your student price or discount, send your order on WhatsApp.') : '') + '</p>' +
+      '<p class="c-or"><span>' + L('o', 'or') + '</span></p>';
+  }
+  var ERR = {
+    delivery_zip: ['Ese código postal está fuera de la zona de entrega.', 'That ZIP code is outside our delivery area.'],
+    delivery_minimum: ['La entrega local es en compras desde $' + T.ENTREGA.minimo + '.', 'Local delivery is for orders of $' + T.ENTREGA.minimo + '+.'],
+    sold_out: ['Un producto ya no está disponible. Revisa tu carrito.', 'An item is no longer available. Please check your cart.'],
+    special_order: ['Los productos por encargo se confirman por WhatsApp.', 'Special-order items are confirmed on WhatsApp.']
+  };
+  function pay() {
+    if (paying) return;
+    if (!canSend()) { var z = $('#c-zip'); if (z) z.focus(); return; }
+    paying = true; payErr = ''; renderCart();
+    fetch('/api/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ items: st.items.map(function (it) { return { id: it.id, v: it.v, qty: it.qty }; }), modo: st.modo, zip: st.zip, lang: en() ? 'en' : 'es' }) })
+      .then(function (r) { return r.json().catch(function () { return {}; }); })
+      .then(function (d) {
+        if (d && d.url) { location.href = d.url; return; }
+        var m = d && ERR[d.error];
+        payErr = m ? L(m[0], m[1]) : L('No pudimos abrir el pago en este momento. Envía tu pedido por WhatsApp y te ayudamos.', 'We couldn\'t open checkout right now. Send your order on WhatsApp and we\'ll help you.');
+        paying = false; renderCart();
+      })
+      .catch(function () { payErr = L('Sin conexión. Intenta de nuevo o envía tu pedido por WhatsApp.', 'No connection. Try again or send your order on WhatsApp.'); paying = false; renderCart(); });
+  }
+
   function updateLinks() {
     var a = $('#c-send'), s = $('#c-sms'); if (!a) return;
     var ok = canSend(), msg = encodeURIComponent(message());
@@ -227,6 +268,7 @@
       return;
     }
     if (t.closest('#open-cart')) { openCart(); return; }
+    if (t.closest('#c-pay')) { pay(); return; }
     if (t.closest('#cart [data-close]')) { closeCart(); return; }
     var line = t.closest('.c-line');
     if (line) {
@@ -278,4 +320,6 @@
   window.addEventListener('resize', navH); navH();
 
   renderLang();
+  // Al volver de un pago cancelado, se abre el carrito
+  if (/[?&]carrito=1/.test(location.search)) { openCart(); try { var u = new URL(location.href); u.searchParams.delete('carrito'); history.replaceState(null, '', u); } catch (e) {} }
 })();

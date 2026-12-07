@@ -241,6 +241,11 @@
   .c-stu input{accent-color:var(--ink);width:16px;height:16px;}
   .c-note{font-size:.72rem;color:var(--gray);margin:.2rem 0 .7rem;line-height:1.5;}
   .c-err{font-size:.8rem;color:#a3361b;margin:0 0 .6rem;line-height:1.45;}
+  .c-pay{display:flex;align-items:center;justify-content:center;gap:.5rem;width:100%;min-height:50px;background:var(--ink);color:#fff;border:0;border-radius:4px;font-size:.9rem;font-weight:700;cursor:pointer;margin-bottom:.5rem;}
+  .c-pay:hover{background:var(--gold-deep);}
+  .c-pay[disabled]{opacity:.6;cursor:wait;}
+  .c-or{display:flex;align-items:center;gap:.7rem;font-size:.72rem;color:var(--gray);margin:.1rem 0 .6rem;text-transform:uppercase;letter-spacing:.14em;}
+  .c-or::before,.c-or::after{content:"";flex:1;height:1px;background:var(--line);}
   .c-send{display:flex;align-items:center;justify-content:center;gap:.5rem;width:100%;min-height:50px;background:var(--wa);color:#fff;border:0;border-radius:4px;font-size:.9rem;font-weight:700;cursor:pointer;text-decoration:none;}
   .c-send:hover{background:#116a32;}
   .c-sms{display:block;text-align:center;margin-top:.6rem;font-size:.8rem;color:var(--ink-soft);}
@@ -336,6 +341,7 @@ fbq('track','PageView');
   <symbol id="i-device" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M10 7h4"/><circle cx="12" cy="15.5" r="1.5"/></symbol>
   <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3.5" y="9" width="17" height="12" rx="1"/><path d="M3.5 13h17M12 9v12"/><path d="M12 9c-2.2 0-4.5-.8-4.5-2.7S10.6 4 12 9c1.4-5 4.5-4.6 4.5-2.7S14.2 9 12 9z"/></symbol>
   <symbol id="i-wa" viewBox="0 0 24 24"><path d="M4 20l1.3-3.8A8 8 0 1 1 8.1 19z"/><path d="M9 9.5c.3 2 2.5 4.3 4.6 4.8l1.2-1.1 1.7.8"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="2"/><path d="M2.5 10h19M6 15h4"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></symbol>
@@ -480,7 +486,7 @@ fbq('track','PageView');
     <div class="sec-h"><div><h2 class="display" data-en="How to buy">Cómo comprar</h2></div></div>
     <ol class="steps">
       <li><b>1</b><span data-en="Add your products to the &lt;strong&gt;cart&lt;/strong&gt; and choose pickup or local delivery.">Agrega tus productos al <strong>carrito</strong> y elige recogida o entrega local.</span></li>
-      <li><b>2</b><span data-en="Tap &lt;strong&gt;Send order on WhatsApp&lt;/strong&gt;. We confirm availability, discounts and your total.">Toca <strong>Enviar pedido por WhatsApp</strong>. Te confirmamos existencia, descuentos y total.</span></li>
+      <li><b>2</b><span data-en="Pay by card online, or tap &lt;strong&gt;Send order on WhatsApp&lt;/strong&gt; and we confirm availability, discounts and your total.">Paga con tarjeta en línea, o toca <strong>Enviar pedido por WhatsApp</strong> y te confirmamos existencia, descuentos y total.</span></li>
       <li><b>3</b><span data-en="Pay and pick up at &lt;strong&gt;5065 Deer Valley Rd, Suite 205, Antioch, CA 94531&lt;/strong&gt; (cash, card or Zelle), or receive it at home on orders of $50+.">Paga y recoge en <strong>5065 Deer Valley Rd, Suite 205, Antioch, CA 94531</strong> (efectivo, tarjeta o Zelle), o recíbelo en casa desde $50.</span></li>
     </ol>
   </div>
@@ -495,7 +501,7 @@ fbq('track','PageView');
       <details class="faq"><summary><span data-en="Are they authentic?">¿Son originales?</span><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="ans" data-en="Yes. We are a certified Legacy Nails distributor, the same professional brand we use in the salon and at the academy.">Sí. Somos distribuidor certificado de Legacy Nails, la misma marca profesional que usamos en el salón y en la academia.</div></details>
       <details class="faq"><summary><span data-en="How do I get the student discount?">¿Cómo obtengo el descuento de alumna?</span><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="ans" data-en="Check “I'm an IL Beauty student” in your cart and tell us the course you took. We verify it before confirming your final price.">Marca «Soy alumna de IL Beauty» en tu carrito y escríbenos el curso que tomaste. Lo verificamos antes de confirmar tu precio final.</div></details>
       <details class="faq"><summary><span data-en="Can I order something that isn't listed here?">¿Puedo pedir algo que no está aquí?</span><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="ans" data-en="Yes, we place special orders from the Legacy Nails line.">Sí, hacemos pedidos especiales de la línea Legacy Nails.</div></details>
-      <details class="faq"><summary><span data-en="How do I pay?">¿Cómo pago?</span><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="ans" data-en="Cash, card or Zelle when you pick up or receive your order. Prices do not include sales tax.">Efectivo, tarjeta o Zelle al recoger o recibir tu pedido. Los precios no incluyen sales tax.</div></details>
+      <details class="faq"><summary><span data-en="How do I pay?">¿Cómo pago?</span><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="ans" data-en="By card online from your cart (secure payment with Stripe), or cash, card or Zelle when you pick up or receive your order. Prices do not include sales tax.">Con tarjeta en línea desde el carrito (pago seguro con Stripe), o en efectivo, tarjeta o Zelle al recoger o recibir tu pedido. Los precios no incluyen sales tax.</div></details>
     </div>
   </div>
 </section>
@@ -535,13 +541,13 @@ fbq('track','PageView');
 </footer>
 
 <!-- La lista de productos, categorías y entrega está en /tienda/productos.js -->
-<script src="/tienda/productos.js?v=2"></script>
+<script src="/tienda/productos.js?v=3"></script>
 <script>
 /* Cerrar menú móvil al tocar un enlace */
 document.querySelectorAll('.nav-links a').forEach(function(a){a.addEventListener('click',function(){document.getElementById('navtog').checked=false;});});
 </script>
 <script src="/lang.js?v=16"></script>
-<script src="/tienda/tienda.js?v=1"></script>
+<script src="/tienda/tienda.js?v=2"></script>
 <script>
 document.addEventListener('click', function (e) {
   var a = e.target.closest('a[href*="wa.me"], a[href*="whatsapp.com"], a[href^="sms:"]');
