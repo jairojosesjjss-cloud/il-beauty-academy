@@ -1,0 +1,261 @@
+// Tablas de la tienda y la academia. Se crean solas la primera vez (idempotente).
+// Montos siempre en centavos (enteros).
+'use strict';
+const SQL = `
+CREATE TABLE IF NOT EXISTS settings (
+  key text PRIMARY KEY,
+  value jsonb NOT NULL,
+  updated_at timestamptz NOT NULL DEFAULT now(),
+  updated_by text
+);
+
+CREATE TABLE IF NOT EXISTS products (
+  id text PRIMARY KEY,
+  categoria text NOT NULL,
+  nombre text NOT NULL,
+  name_en text,
+  descr text,
+  descr_en text,
+  precio_cents integer NOT NULL CHECK (precio_cents >= 0),
+  alumna_cents integer CHECK (alumna_cents >= 0),
+  curso text,
+  curso_en text,
+  variantes jsonb NOT NULL DEFAULT '[]',
+  encargo boolean NOT NULL DEFAULT false,
+  foto text NOT NULL DEFAULT '',
+  disponible boolean NOT NULL DEFAULT true,
+  activo boolean NOT NULL DEFAULT true,
+  orden integer NOT NULL DEFAULT 0,
+  updated_at timestamptz NOT NULL DEFAULT now()
+);
+
+-- Existencias por producto y variante ('' = sin variante).
+-- track = false: no se lleva control (no se inventan cantidades); true: se controla stock.
+CREATE TABLE IF NOT EXISTS inventory (
+  product_id text NOT NULL REFERENCES products(id) ON DELETE CASCADE,
+  variant text NOT NULL DEFAULT '',
+  track boolean NOT NULL DEFAULT false,
+  stock integer NOT NULL DEFAULT 0,
+  reserved integer NOT NULL DEFAULT 0 CHECK (reserved >= 0),
+  low_threshold integer NOT NULL DEFAULT 2,
+  updated_at timestamptz NOT NULL DEFAULT now(),
+  PRIMARY KEY (product_id, variant)
+);
+
+CREATE TABLE IF NOT EXISTS inventory_moves (
+  id bigserial PRIMARY KEY,
+  at timestamptz NOT NULL DEFAULT now(),
+  product_id text NOT NULL,
+  variant text NOT NULL DEFAULT '',
+  delta integer NOT NULL,
+  reason text NOT NULL,
+  order_id bigint,
+  actor text
+);
+
+CREATE TABLE IF NOT EXISTS customers (
+  id bigserial PRIMARY KEY,
+  email text UNIQUE,
+  nombre text,
+  telefono text,
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+
+CREATE TABLE IF NOT EXISTS students (
+  id bigserial PRIMARY KEY,
+  email text NOT NULL UNIQUE,
+  nombre text NOT NULL,
+  curso text,
+  code text NOT NULL UNIQUE,
+  activo boolean NOT NULL DEFAULT true,
+  descuento_pct integer NOT NULL DEFAULT 10 CHECK (descuento_pct BETWEEN 0 AND 50),
+  precios_kits boolean NOT NULL DEFAULT true,
+  notas text,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  updated_at timestamptz NOT NULL DEFAULT now()
+);
+
+-- Verificación por correo (código de 6 dígitos) y sesiones de beneficio verificadas
+CREATE TABLE IF NOT EXISTS student_otps (
+  id bigserial PRIMARY KEY,
+  student_id bigint NOT NULL REFERENCES students(id) ON DELETE CASCADE,
+  code_hash text NOT NULL,
+  expires_at timestamptz NOT NULL,
+  attempts integer NOT NULL DEFAULT 0,
+  used boolean NOT NULL DEFAULT false,
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE TABLE IF NOT EXISTS student_tokens (
+  token_hash text PRIMARY KEY,
+  student_id bigint NOT NULL REFERENCES students(id) ON DELETE CASCADE,
+  expires_at timestamptz NOT NULL,
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+
+-- Pedidos de la tienda (en línea, WhatsApp o presenciales)
+CREATE TABLE IF NOT EXISTS orders (
+  id bigserial PRIMARY KEY,
+  number text UNIQUE,
+  source text NOT NULL DEFAULT 'online',          -- online | whatsapp | presencial
+  status text NOT NULL DEFAULT 'pending_payment', -- pending_payment | processing_payment | paid | preparing | ready | out_for_delivery | delivered | expired | payment_failed | cancelled | refunded | review
+  attempt_id text UNIQUE,                         -- evita sesiones duplicadas por doble clic
+  stripe_session_id text UNIQUE,
+  stripe_payment_intent text,
+  customer_id bigint REFERENCES customers(id),
+  student_id bigint REFERENCES students(id),
+  email text,
+  nombre text,
+  telefono text,
+  modo text NOT NULL DEFAULT 'recoger',           -- recoger | entrega
+  zip text,
+  address jsonb,
+  subtotal_cents integer NOT NULL DEFAULT 0,      -- después de descuentos, antes de impuestos
+  discount_cents integer NOT NULL DEFAULT 0,
+  delivery_cents integer NOT NULL DEFAULT 0,
+  tax_cents integer NOT NULL DEFAULT 0,
+  total_cents integer NOT NULL DEFAULT 0,
+  payment_method text,                            -- stripe | efectivo | tarjeta | zelle | otro
+  lang text NOT NULL DEFAULT 'es',
+  notes text,
+  review_reason text,
+  inventory_state text NOT NULL DEFAULT 'none',   -- none | reserved | committed | released
+  emails_sent jsonb NOT NULL DEFAULT '{}',
+  created_at timestamptz NOT NULL DEFAULT now(),
+  paid_at timestamptz,
+  updated_at timestamptz NOT NULL DEFAULT now(),
+  expires_at timestamptz
+);
+CREATE INDEX IF NOT EXISTS orders_created_idx ON orders (created_at DESC);
+CREATE INDEX IF NOT EXISTS orders_status_idx ON orders (status);
+
+CREATE TABLE IF NOT EXISTS order_items (
+  id bigserial PRIMARY KEY,
+  order_id bigint NOT NULL REFERENCES orders(id) ON DELETE CASCADE,
+  product_id text NOT NULL,
+  variant text NOT NULL DEFAULT '',
+  nombre text NOT NULL,
+  qty integer NOT NULL CHECK (qty > 0),
+  regular_cents integer NOT NULL,
+  unit_cents integer NOT NULL,
+  rule text                                       -- null | alumna_10 | alumna_kit
+);
+
+-- Pagos (tienda y academia) para el historial
+CREATE TABLE IF NOT EXISTS payments (
+  id bigserial PRIMARY KEY,
+  order_id bigint REFERENCES orders(id),
+  enrollment_id bigint,
+  kind text NOT NULL,                              -- tienda | deposito | saldo | completo | reembolso
+  amount_cents integer NOT NULL,
+  method text NOT NULL,                            -- stripe | efectivo | tarjeta | zelle | otro
+  stripe_ref text UNIQUE,
+  note text,
+  actor text,
+  at timestamptz NOT NULL DEFAULT now()
+);
+
+-- Eventos de Stripe ya procesados (no se procesa dos veces el mismo)
+CREATE TABLE IF NOT EXISTS stripe_events (
+  id text PRIMARY KEY,
+  type text NOT NULL,
+  received_at timestamptz NOT NULL DEFAULT now(),
+  processed_at timestamptz,
+  error text
+);
+
+-- Historial de cambios del panel
+CREATE TABLE IF NOT EXISTS audit_log (
+  id bigserial PRIMARY KEY,
+  at timestamptz NOT NULL DEFAULT now(),
+  actor text NOT NULL,
+  action text NOT NULL,
+  entity text,
+  entity_id text,
+  data jsonb
+);
+CREATE INDEX IF NOT EXISTS audit_at_idx ON audit_log (at DESC);
+
+-- Panel: usuarias/os y sesiones
+CREATE TABLE IF NOT EXISTS admin_users (
+  id bigserial PRIMARY KEY,
+  username text NOT NULL UNIQUE,
+  nombre text NOT NULL,
+  pass_hash text,
+  activo boolean NOT NULL DEFAULT true,
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE TABLE IF NOT EXISTS admin_sessions (
+  token_hash text PRIMARY KEY,
+  user_id bigint NOT NULL REFERENCES admin_users(id) ON DELETE CASCADE,
+  expires_at timestamptz NOT NULL,
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+
+-- Límite de intentos (inicio de sesión, códigos de alumna)
+CREATE TABLE IF NOT EXISTS rate_limits (
+  key text PRIMARY KEY,
+  count integer NOT NULL,
+  window_start timestamptz NOT NULL
+);
+
+-- Correos enviados
+CREATE TABLE IF NOT EXISTS email_log (
+  id bigserial PRIMARY KEY,
+  at timestamptz NOT NULL DEFAULT now(),
+  kind text NOT NULL,
+  ref text,
+  to_addr text NOT NULL,
+  status text NOT NULL,
+  error text,
+  UNIQUE (kind, ref, to_addr)
+);
+
+-- Academia
+CREATE TABLE IF NOT EXISTS courses (
+  id text PRIMARY KEY,
+  nombre text NOT NULL,
+  name_en text,
+  precio_cents integer NOT NULL,
+  deposito_cents integer,                          -- null = sin depósito
+  url text,
+  activo boolean NOT NULL DEFAULT true,
+  orden integer NOT NULL DEFAULT 0,
+  updated_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE TABLE IF NOT EXISTS course_sessions (
+  id bigserial PRIMARY KEY,
+  course_id text NOT NULL REFERENCES courses(id),
+  nombre text NOT NULL,                            -- p. ej. "Grupo 1"
+  fechas text NOT NULL,                            -- texto que ve la alumna
+  fechas_en text,
+  horario text,
+  horario_en text,
+  inicio date,
+  capacidad integer NOT NULL CHECK (capacidad >= 0),
+  activo boolean NOT NULL DEFAULT true,
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE TABLE IF NOT EXISTS enrollments (
+  id bigserial PRIMARY KEY,
+  number text UNIQUE,
+  session_id bigint NOT NULL REFERENCES course_sessions(id),
+  course_id text NOT NULL REFERENCES courses(id),
+  nombre text NOT NULL,
+  email text NOT NULL,
+  telefono text,
+  status text NOT NULL DEFAULT 'pending_payment',  -- pending_payment | reserved | paid | expired | cancelled | refunded
+  plan text NOT NULL,                              -- deposito | completo
+  precio_cents integer NOT NULL,
+  pagado_cents integer NOT NULL DEFAULT 0,
+  attempt_id text UNIQUE,
+  stripe_session_id text UNIQUE,
+  expires_at timestamptz,
+  lang text NOT NULL DEFAULT 'es',
+  notes text,
+  emails_sent jsonb NOT NULL DEFAULT '{}',
+  created_at timestamptz NOT NULL DEFAULT now(),
+  updated_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS enroll_session_idx ON enrollments (session_id, status);
+`;
+module.exports = { SQL };
