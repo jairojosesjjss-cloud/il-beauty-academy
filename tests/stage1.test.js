@@ -1,6 +1,8 @@
 // Prueba de la etapa 1 contra Stripe en modo prueba y una base PGlite en memoria.
 // Ejecutar: STRIPE_SECRET_KEY=sk_test_… STRIPE_WEBHOOK_SECRET=whsec_local node tests/stage1.test.js
 'use strict';
+const RUN = Math.random().toString(36).slice(2, 10);
+const A = (x) => 'attempt-' + x + '-' + RUN;
 const assert = require('assert');
 const { Readable } = require('stream');
 (async () => {
@@ -55,19 +57,19 @@ const { Readable } = require('stream');
   await d.query(`UPDATE inventory SET track = true, stock = 3 WHERE product_id = 'smart-builder-gel' AND variant = 'Nude'`);
 
   // Precio distinto al del carrito → rechazado
-  [c, r] = await call(checkout, 'POST', { action: 'create', attempt: 'attempt-aaaaaaaaaaaa', items, student_token: token, expected_subtotal_cents: expected + 100, modo: 'recoger' });
+  [c, r] = await call(checkout, 'POST', { action: 'create', attempt: A('a'), items, student_token: token, expected_subtotal_cents: expected + 100, modo: 'recoger' });
   assert.equal(r.error, 'price_changed'); ok('si el precio del carrito no coincide, no se cobra');
 
   // Crear pago → reserva
-  [c, r] = await call(checkout, 'POST', { action: 'create', attempt: 'attempt-bbbbbbbbbbbb', items, student_token: token, expected_subtotal_cents: expected, modo: 'recoger' });
+  [c, r] = await call(checkout, 'POST', { action: 'create', attempt: A('b'), items, student_token: token, expected_subtotal_cents: expected, modo: 'recoger' });
   assert.equal(c, 200, JSON.stringify(r)); const url1 = r.url;
   let inv = (await d.query(`SELECT stock, reserved FROM inventory WHERE product_id='smart-builder-gel' AND variant='Nude'`)).rows[0];
   assert.deepEqual([inv.stock, inv.reserved], [3, 2]); ok('sesión creada y 2 unidades apartadas');
   // Doble clic → misma sesión
-  [c, r] = await call(checkout, 'POST', { action: 'create', attempt: 'attempt-bbbbbbbbbbbb', items, student_token: token, expected_subtotal_cents: expected, modo: 'recoger' });
+  [c, r] = await call(checkout, 'POST', { action: 'create', attempt: A('b'), items, student_token: token, expected_subtotal_cents: expected, modo: 'recoger' });
   assert.equal(r.url, url1); ok('doble clic devuelve la misma sesión (sin duplicar)');
   // Sin existencias suficientes para otra
-  [c, r] = await call(checkout, 'POST', { action: 'create', attempt: 'attempt-cccccccccccc', items, student_token: token, expected_subtotal_cents: expected, modo: 'recoger' });
+  [c, r] = await call(checkout, 'POST', { action: 'create', attempt: A('c'), items, student_token: token, expected_subtotal_cents: expected, modo: 'recoger' });
   assert.equal(r.error, 'out_of_stock'); ok('evita sobreventa: no hay existencias para otro pedido');
 
   // Monto en Stripe = carrito
@@ -105,7 +107,7 @@ const { Readable } = require('stream');
   // Vencimiento: crear otra con 1 unidad, luego expired → se libera
   const items2 = [{ id: 'smart-builder-gel', v: 'Nude', qty: 1 }];
   [c, r] = await call(tienda, 'POST', { action: 'quote', items: items2 });
-  [c, r] = await call(checkout, 'POST', { action: 'create', attempt: 'attempt-dddddddddddd', items: items2, expected_subtotal_cents: r.subtotal_cents, modo: 'recoger' });
+  [c, r] = await call(checkout, 'POST', { action: 'create', attempt: A('d'), items: items2, expected_subtotal_cents: r.subtotal_cents, modo: 'recoger' });
   assert.equal(c, 200, JSON.stringify(r));
   const sid2 = r.url.match(/cs_test_[A-Za-z0-9]+/)[0];
   inv = (await d.query(`SELECT reserved FROM inventory WHERE product_id='smart-builder-gel' AND variant='Nude'`)).rows[0];
@@ -117,18 +119,18 @@ const { Readable } = require('stream');
 
   // Cancelar al volver del pago
   [c, r] = await call(tienda, 'POST', { action: 'quote', items: items2 });
-  [c, r] = await call(checkout, 'POST', { action: 'create', attempt: 'attempt-eeeeeeeeeeee', items: items2, expected_subtotal_cents: r.subtotal_cents, modo: 'recoger' });
-  [c, r] = await call(checkout, 'POST', { action: 'cancel', attempt: 'attempt-eeeeeeeeeeee' });
+  [c, r] = await call(checkout, 'POST', { action: 'create', attempt: A('e'), items: items2, expected_subtotal_cents: r.subtotal_cents, modo: 'recoger' });
+  [c, r] = await call(checkout, 'POST', { action: 'cancel', attempt: A('e') });
   inv = (await d.query(`SELECT reserved FROM inventory WHERE product_id='smart-builder-gel' AND variant='Nude'`)).rows[0];
   assert.equal(r.cancelled, true); assert.equal(inv.reserved, 0); ok('cancelado al volver: se libera al instante');
 
   // Entrega: fuera de zona / mínimo / dentro de zona gratis
   const big = [{ id: 'smart-builder-gel', v: 'Clear', qty: 4 }];
-  [c, r] = await call(checkout, 'POST', { action: 'create', attempt: 'attempt-ffffffffffff', items: big, expected_subtotal_cents: 6000, modo: 'entrega', zip: '90210' });
+  [c, r] = await call(checkout, 'POST', { action: 'create', attempt: A('f'), items: big, expected_subtotal_cents: 6000, modo: 'entrega', zip: '90210' });
   assert.equal(r.error, 'delivery_zip');
-  [c, r] = await call(checkout, 'POST', { action: 'create', attempt: 'attempt-gggggggggggg', items: [{ id: 'lima-zebra', qty: 1 }], expected_subtotal_cents: 160, modo: 'entrega', zip: '94519' });
+  [c, r] = await call(checkout, 'POST', { action: 'create', attempt: A('g'), items: [{ id: 'lima-zebra', qty: 1 }], expected_subtotal_cents: 160, modo: 'entrega', zip: '94519' });
   assert.equal(r.error, 'delivery_minimum');
-  [c, r] = await call(checkout, 'POST', { action: 'create', attempt: 'attempt-hhhhhhhhhhhh', items: big, expected_subtotal_cents: 6000, modo: 'entrega', zip: '94519' });
+  [c, r] = await call(checkout, 'POST', { action: 'create', attempt: A('h'), items: big, expected_subtotal_cents: 6000, modo: 'entrega', zip: '94519' });
   assert.equal(c, 200, JSON.stringify(r));
   const s3 = await stripe.checkout.sessions.retrieve(r.url.match(/cs_test_[A-Za-z0-9]+/)[0]);
   assert.equal(s3.shipping_options[0].shipping_amount, 0); ok('entrega local: fuera de zona y menos de $50 rechazados; dentro de zona gratis');
