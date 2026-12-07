@@ -309,14 +309,10 @@
   .bf-deposit strong{font-weight:700;}
 
 
-  /* ===== Portada en computadora: foto arriba y fija mientras se lee la columna derecha ===== */
-  /* Dos fotos: la segunda llena el espacio hasta los botones */
-  .bf-photo-2{display:none;}
+  /* ===== Portada en computadora: una sola foto, fija mientras se lee la columna derecha ===== */
   @media (min-width:861px){
-    .bf-hero .bf-grid{align-items:stretch;}
-    .bf-hero .bf-photo{display:flex;flex-direction:column;gap:1.1rem;}
-    .bf-hero .bf-photo img{flex:none;}
-    .bf-hero .bf-photo .bf-photo-2{display:block;flex:1 1 0;min-height:260px;height:auto;aspect-ratio:auto;object-fit:cover;object-position:center 45%;}
+    .bf-hero .bf-grid{align-items:start;}
+    .bf-hero .bf-photo{position:sticky;top:110px;}
   }
   /* ===== Pro o Completa ===== */
   .mr-cmp{background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
@@ -459,15 +455,22 @@
   @media (max-width:860px){ .mr-ben-grid{grid-template-columns:1fr;} .mr-ben{padding:1.4rem 1.2rem;} }
   @media (max-width:768px){ .bf-sticky .bf-sticky-txt{white-space:normal;min-width:0;font-size:.88rem;line-height:1.3;} .bf-sticky .bf-sticky-btn{flex:none;} }
 
-  /* Horarios */
-  .bf-sched{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin:.2rem 0 .8rem;}
-  .bf-sched-opt{background:#fff;border:1px solid var(--gold-line);border-left:3px solid var(--gold);border-radius:10px;padding:.65rem .8rem;display:flex;flex-direction:column;gap:.15rem;}
-  .bf-sched-opt strong{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-deep);}
-  .bf-sched-opt span{font-size:.92rem;font-weight:600;color:var(--ink);line-height:1.35;}
-  .bf-flex-center .bf-sched{max-width:560px;margin-left:auto;margin-right:auto;}
-  @media (max-width:420px){ .bf-sched{grid-template-columns:1fr;} }
-  .bf-sched-alt{margin:0 0 .8rem;padding:.65rem .8rem;background:var(--paper-2,#f7f3ec);border:1px dashed var(--gold-line);border-radius:10px;font-size:.88rem;line-height:1.5;color:var(--ink);}
-  .bf-flex-center .bf-sched-alt{max-width:560px;margin-left:auto;margin-right:auto;}
+  /* Horarios (compacto) */
+  .bf-flex.bf-start{padding:.95rem 1.1rem;}
+  .bf-start-top{display:flex;flex-direction:column;gap:.2rem;margin:0 0 .75rem;}
+  .bf-start-top strong{font-size:1.02rem;font-weight:700;color:var(--ink);line-height:1.3;}
+  .bf-start-top span{font-size:.66rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-deep);}
+  .bf-sched{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.5rem;margin:0 0 .75rem;}
+  .bf-sched-opt{background:var(--paper-2,#f7f3ec);border-radius:8px;padding:.5rem .7rem;display:flex;flex-direction:column;gap:.1rem;}
+  .bf-sched-opt strong{font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-deep);}
+  .bf-sched-opt span{font-size:.86rem;white-space:nowrap;font-weight:600;color:var(--ink);line-height:1.35;}
+  .bf-start-notes{list-style:none;margin:0;padding:.6rem 0 0;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:.3rem;}
+  .bf-start-notes li{font-size:.82rem;line-height:1.5;color:var(--ink-soft);}
+  .bf-start-notes strong{color:var(--ink);}
+  .bf-flex-center.bf-start .bf-start-top{align-items:center;}
+  .bf-flex-center .bf-sched,.bf-flex-center .bf-start-notes{max-width:560px;margin-left:auto;margin-right:auto;}
+  @media (max-width:480px){ .bf-flex.bf-start{padding:.85rem .8rem;} .bf-sched{gap:.4rem;} .bf-sched-opt{padding:.45rem .5rem;} .bf-sched-opt span{font-size:.76rem;} .bf-sched-opt strong{font-size:.58rem;letter-spacing:.12em;} }
+  @media (max-width:330px){ .bf-sched{grid-template-columns:1fr;} }
   /* Recupera tu inversión (sección al final) */
   .mr-roi-sec{padding:clamp(2.8rem,6vw,4.5rem) 0;background:var(--paper-2,#f7f3ec);}
   .mr-roi-sec .mr-roi{max-width:940px;margin:0 auto;padding:clamp(1.5rem,4vw,2.6rem) clamp(1.1rem,4vw,2.8rem) 1.4rem;text-align:center;}
@@ -520,8 +523,7 @@ fbq('track','ViewContent',{content_name:'Manicura Rusa Pro',content_category:'Cu
 <section class="bf-hero">
   <div class="wrap bf-grid">
     <div class="bf-photo">
-      <img src="/img/manicura-rusa.jpg?v=2" alt="Manicura Rusa Pro en IL Beauty Academy" width="600" height="800" fetchpriority="high"/>
-      <img class="bf-photo-2" src="/img/manicura-rusa-pro-2.jpg" alt="Aplicación de builder gel en manicura rusa" width="800" height="1000" loading="lazy"/>
+      <img src="/img/curso-manicura-completa.jpg" alt="Manicura Rusa Pro en IL Beauty Academy" width="768" height="1024" fetchpriority="high"/>
     </div>
     <div class="bf-info">
       <span class="eyebrow" data-en="In-person course · Antioch, California">Curso presencial · Antioch, California</span>
@@ -531,14 +533,16 @@ fbq('track','ViewContent',{content_name:'Manicura Rusa Pro',content_category:'Cu
       <div class="bf-price"><span class="bf-new">$1,100</span></div>
       <p class="bf-deposit" data-en="💳 Save your spot with &lt;strong&gt;$200&lt;/strong&gt;. Pay the rest no later than your second class.">💳 Separa tu cupo con <strong>$200</strong>. El resto lo pagas a más tardar en tu segunda clase.</p>
 
-      <div class="bf-flex">
-        <div class="bf-flex-items"><span data-en="📅 Starts Monday, January 11, 2027">📅 Inicia el lunes 11 de enero de 2027</span><span data-en="👥 Groups of up to 4">👥 Grupos de máximo 4 personas</span><span data-en="⏳ Limited spots">⏳ Cupos limitados</span></div>
+      <div class="bf-flex bf-start">
+        <div class="bf-start-top"><strong data-en="📅 Starts Monday, January 11, 2027">📅 Inicia el lunes 11 de enero de 2027</strong><span data-en="Max. 4 per group · Limited spots">Máx. 4 por grupo · Cupos limitados</span></div>
         <div class="bf-sched">
-          <div class="bf-sched-opt"><strong data-en="Group 1 · 4 spots">Grupo 1 · 4 cupos</strong><span data-en="Mon 11 · Tue 12 · Wed 13 January">Lun 11 · Mar 12 · Mié 13 de enero</span></div>
-          <div class="bf-sched-opt"><strong data-en="Group 2 · 4 spots">Grupo 2 · 4 cupos</strong><span data-en="Fri 15 · Sat 16 · Sun 17 January">Vie 15 · Sáb 16 · Dom 17 de enero</span></div>
+          <div class="bf-sched-opt"><strong data-en="Group 1 · January">Grupo 1 · Enero</strong><span data-en="Mon 11 · Tue 12 · Wed 13">Lun 11 · Mar 12 · Mié 13</span></div>
+          <div class="bf-sched-opt"><strong data-en="Group 2 · January">Grupo 2 · Enero</strong><span data-en="Fri 15 · Sat 16 · Sun 17">Vie 15 · Sáb 16 · Dom 17</span></div>
         </div>
-        <p class="bf-sched-alt" data-en="🔁 &lt;strong&gt;Can’t do 3 days in a row?&lt;/strong&gt; Take &lt;strong&gt;1 class per week&lt;/strong&gt;: 3 weeks of classes and your practice with a model in week 4. The weekly class day depends on course availability.">🔁 <strong>¿No puedes 3 días seguidos?</strong> Toma <strong>1 clase por semana</strong>: 3 semanas de clases y la 4.ª semana tu práctica con modelo. El día de la clase semanal depende de la disponibilidad del curso.</p>
-        <p data-en="Two groups of up to 4 people, limited spots. You take your 3 classes on consecutive days, and day 4, your practice with a model, is scheduled with you based on your model’s availability, within the 4 weeks of the course (until February 7).">Dos grupos de máximo 4 personas, con cupos limitados. Tomas tus 3 clases en días seguidos, y el 4.º día, tu práctica con modelo, lo agendamos contigo según la disponibilidad de tu modelo, dentro de las 4 semanas del curso (hasta el 7 de febrero).</p>
+        <ul class="bf-start-notes">
+          <li data-en="🔁 Can’t do 3 days in a row? Take &lt;strong&gt;1 class per week&lt;/strong&gt; (the day depends on course availability).">🔁 ¿No puedes 3 días seguidos? Toma <strong>1 clase por semana</strong> (el día depende de la disponibilidad del curso).</li>
+          <li data-en="💅 Your practice with a model is scheduled around your model, no later than February 7.">💅 Tu práctica con modelo se agenda según tu modelo, a más tardar el 7 de febrero.</li>
+        </ul>
       </div>
       <div class="bf-ctas">
         <a class="btn btn-gold" href="https://wa.me/19253908288?text=Hola%2C%20quiero%20reservar%20mi%20lugar%20en%20Manicura%20Rusa%20Pro" target="_blank" rel="noopener">Reservar por WhatsApp</a>
@@ -564,14 +568,16 @@ fbq('track','ViewContent',{content_name:'Manicura Rusa Pro',content_category:'Cu
         <span class="mr-learn-ico" aria-hidden="true">▾</span>
       </summary>
       <div class="mr-learn-body">
-    <div class="bf-flex bf-flex-center">
-        <div class="bf-flex-items"><span data-en="📅 Starts Monday, January 11, 2027">📅 Inicia el lunes 11 de enero de 2027</span><span data-en="👥 Groups of up to 4">👥 Grupos de máximo 4 personas</span><span data-en="⏳ Limited spots">⏳ Cupos limitados</span></div>
+    <div class="bf-flex bf-flex-center bf-start">
+        <div class="bf-start-top"><strong data-en="📅 Starts Monday, January 11, 2027">📅 Inicia el lunes 11 de enero de 2027</strong><span data-en="Max. 4 per group · Limited spots">Máx. 4 por grupo · Cupos limitados</span></div>
         <div class="bf-sched">
-          <div class="bf-sched-opt"><strong data-en="Group 1 · 4 spots">Grupo 1 · 4 cupos</strong><span data-en="Mon 11 · Tue 12 · Wed 13 January">Lun 11 · Mar 12 · Mié 13 de enero</span></div>
-          <div class="bf-sched-opt"><strong data-en="Group 2 · 4 spots">Grupo 2 · 4 cupos</strong><span data-en="Fri 15 · Sat 16 · Sun 17 January">Vie 15 · Sáb 16 · Dom 17 de enero</span></div>
+          <div class="bf-sched-opt"><strong data-en="Group 1 · January">Grupo 1 · Enero</strong><span data-en="Mon 11 · Tue 12 · Wed 13">Lun 11 · Mar 12 · Mié 13</span></div>
+          <div class="bf-sched-opt"><strong data-en="Group 2 · January">Grupo 2 · Enero</strong><span data-en="Fri 15 · Sat 16 · Sun 17">Vie 15 · Sáb 16 · Dom 17</span></div>
         </div>
-        <p class="bf-sched-alt" data-en="🔁 &lt;strong&gt;Can’t do 3 days in a row?&lt;/strong&gt; Take &lt;strong&gt;1 class per week&lt;/strong&gt;: 3 weeks of classes and your practice with a model in week 4. The weekly class day depends on course availability.">🔁 <strong>¿No puedes 3 días seguidos?</strong> Toma <strong>1 clase por semana</strong>: 3 semanas de clases y la 4.ª semana tu práctica con modelo. El día de la clase semanal depende de la disponibilidad del curso.</p>
-        <p data-en="Two groups of up to 4 people, limited spots. You take your 3 classes on consecutive days, and day 4, your practice with a model, is scheduled with you based on your model’s availability, within the 4 weeks of the course (until February 7).">Dos grupos de máximo 4 personas, con cupos limitados. Tomas tus 3 clases en días seguidos, y el 4.º día, tu práctica con modelo, lo agendamos contigo según la disponibilidad de tu modelo, dentro de las 4 semanas del curso (hasta el 7 de febrero).</p>
+        <ul class="bf-start-notes">
+          <li data-en="🔁 Can’t do 3 days in a row? Take &lt;strong&gt;1 class per week&lt;/strong&gt; (the day depends on course availability).">🔁 ¿No puedes 3 días seguidos? Toma <strong>1 clase por semana</strong> (el día depende de la disponibilidad del curso).</li>
+          <li data-en="💅 Your practice with a model is scheduled around your model, no later than February 7.">💅 Tu práctica con modelo se agenda según tu modelo, a más tardar el 7 de febrero.</li>
+        </ul>
       </div>
     <div class="bf-hours"><strong>⏱️ 20 horas de formación:</strong> 3 clases de 5 horas + 1 día extra de práctica con tu modelo</div>
     <div class="bf-format-cards">
