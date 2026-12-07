@@ -111,7 +111,7 @@
       '<div class="ins-pol" tabindex="0">' + esc(info.politica) + '</div>' +
       '<label class="ins-acc"><input type="checkbox" id="ins-a"> <span>' + L('He leído y acepto la política de cancelación y reembolso.', 'I have read and accept the cancellation and refund policy.') + '</span></label>' +
       '<button type="button" class="btn btn-gold ins-pay" id="ins-go" disabled>' + L('Pagar ' + money(amount) + ' de forma segura', 'Pay ' + money(amount) + ' securely') + '</button>' +
-      '<p class="ins-sec">' + LOCK + L('Pago seguro procesado por Stripe · Tarjeta, Apple Pay y Google Pay', 'Secure payment processed by Stripe · Card, Apple Pay and Google Pay') + '</p>' +
+      '<p class="ins-sec">' + LOCK + L('Pago seguro procesado por Stripe · Tarjeta y otros métodos disponibles. Financiamiento con Affirm o Klarna cuando Stripe lo ofrezca, sujeto a aprobación.', 'Secure payment processed by Stripe · Card and other available methods. Financing with Affirm or Klarna when offered by Stripe, subject to approval.') + '</p>' +
       '<p class="ins-wa">' + L('¿Prefieres pagar en persona? Escríbenos por WhatsApp al (925) 390-8288.', 'Prefer to pay in person? Message us on WhatsApp at (925) 390-8288.') + '</p>' +
       '</div>';
 

@@ -105,7 +105,7 @@ async function orderRefund(d, user, b) {
   if (o.source === 'online' && o.stripe_payment_intent) {
     const stripe = O.stripeClient();
     const r = await stripe.refunds.create({ payment_intent: o.stripe_payment_intent, amount, metadata: { order_id: String(id), by: user.username } },
-      { idempotencyKey: 'il-refund-' + id + '-' + amount + '-' + (refunded) });
+      { idempotencyKey: 'il-refund-' + o.stripe_payment_intent + '-' + amount + '-' + (refunded) });
     ref = r.id;
   } else if (!METHODS.includes(b.method || 'efectivo')) return { error: 'method' };
   const full = amount === max;
