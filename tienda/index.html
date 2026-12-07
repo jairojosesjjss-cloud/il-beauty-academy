@@ -9,7 +9,7 @@
 <link rel="canonical" href="https://www.ilbeautyacademy.com/tienda/"/>
 <link rel="icon" type="image/png" sizes="32x32" href="/img/icon-32.png?v=3"/>
 <link rel="apple-touch-icon" sizes="180x180" href="/img/icon-180.png?v=3"/>
-<meta name="theme-color" content="#14110d"/>
+<meta name="theme-color" content="#171510"/>
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="IL Beauty Academy"/>
 <meta property="og:title" content="Tienda IL Beauty · Productos Legacy Nails en Antioch, CA"/>
@@ -19,43 +19,40 @@
 <meta property="og:image:width" content="1200"/>
 <meta property="og:image:height" content="630"/>
 <meta name="twitter:card" content="summary_large_image"/>
+<link rel="preload" as="image" href="/img/tienda/hero.webp" type="image/webp"/>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
 <style>
   :root{
     color-scheme: light;
     --paper:#ffffff;
-    --paper-2:#faf7f1;
-    --ink:#14110d;
+    --paper-2:#F8F5EF;
+    --ink:#171510;
     --ink-soft:#4a4438;
     --gray:#8a8378;
-    --gold:#C9A84C;
-    --gold-deep:#9c7823;
-    --line:rgba(20,17,13,0.12);
-    --gold-line:rgba(156,120,35,0.28);
+    --gold:#B39758;
+    --gold-deep:#8f7536;
+    --line:rgba(23,21,16,0.12);
+    --gold-line:rgba(179,151,88,0.45);
     --wa:#15803d;
+    --navh:74px;
   }
   *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
   html{background:#fff;scroll-behavior:smooth;}
-  body{background:var(--paper);color:var(--ink);font-family:'Montserrat',sans-serif;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+  body{background:var(--paper);color:var(--ink);font-family:'Montserrat',sans-serif;line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased;}
   a{color:inherit;}
   img{max-width:100%;display:block;}
-  [id]{scroll-margin-top:90px;}
-
-  .eyebrow{font-size:0.62rem;letter-spacing:0.34em;text-transform:uppercase;color:var(--gold-deep);font-weight:600;}
-  .display{font-family:'Cormorant Garamond',serif;font-weight:300;line-height:1.04;}
+  button{font-family:inherit;}
+  .ico{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+  [id]{scroll-margin-top:calc(var(--navh) + 70px);}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 2rem;}
+  .eyebrow{font-size:.66rem;letter-spacing:.26em;text-transform:uppercase;color:var(--gold-deep);font-weight:600;}
+  .display{font-family:'Cormorant Garamond',serif;font-weight:400;line-height:1.05;}
   .display em{font-style:italic;color:var(--gold-deep);}
-  .rule{width:54px;height:2px;background:var(--gold);}
-  .btn{display:inline-block;text-decoration:none;font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;font-weight:600;padding:1.05rem 2.2rem;transition:all .25s;cursor:pointer;border:none;text-align:center;}
-  .btn-gold{background:var(--gold);color:var(--ink);}
-  .btn-gold:hover{background:var(--gold-deep);color:#fff;}
-  .btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--line);}
-  .btn-ghost:hover{border-color:var(--gold-deep);color:var(--gold-deep);}
-  .btn-wa{background:var(--wa);color:#fff;}
-  .btn-wa:hover{background:#116a32;}
 
-  /* ---------- NAV (igual que el resto del sitio) ---------- */
+  /* ---------- NAV del sitio (igual que el resto de páginas) ---------- */
   nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;
-    padding:1.1rem 3.5rem;background:rgba(255,255,255,0.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);}
+    padding:1.1rem 3.5rem;background:rgba(255,255,255,0.96);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);}
   .logo{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:500;letter-spacing:0.16em;text-transform:uppercase;color:var(--gold-deep);text-decoration:none;}
   .logo span{color:var(--ink);}
   .nav-links{display:flex;align-items:center;gap:2rem;list-style:none;}
@@ -67,112 +64,210 @@
   .hamb span{width:22px;height:2px;background:var(--ink);transition:.3s;}
   #navtog{display:none;}
 
-  /* ---------- TIENDA ---------- */
-  .wrap{max-width:1180px;margin:0 auto;padding:0 2rem;}
-  section{padding:4.5rem 0;}
-  .sec-head{text-align:center;max-width:680px;margin:0 auto 2.4rem;}
-  .sec-head .eyebrow{display:block;margin-bottom:.9rem;}
-  .sec-head h2{font-size:clamp(2.1rem,4.6vw,3.2rem);}
-  .sec-head .rule{margin:1.2rem auto 0;}
-  .sec-head p{margin-top:1.1rem;color:var(--ink-soft);font-size:.95rem;line-height:1.75;}
-  .sub-h{font-family:'Cormorant Garamond',serif;font-size:1.7rem;font-weight:500;margin:2.6rem 0 1.1rem;display:flex;align-items:center;gap:.8rem;}
-  .sub-h::after{content:"";flex:1;height:1px;background:var(--line);}
+  /* ---------- Barra de la tienda ---------- */
+  .s-ann{margin-top:var(--navh);background:var(--ink);color:#fff;font-size:.74rem;}
+  .s-ann ul{list-style:none;display:flex;justify-content:center;gap:2.2rem;padding:.6rem 1rem;}
+  .s-ann li{display:flex;align-items:center;gap:.45rem;white-space:nowrap;}
+  .s-ann .ico{width:16px;height:16px;color:var(--gold);}
+  .s-tools{position:sticky;top:var(--navh);z-index:150;background:#fff;border-bottom:1px solid var(--line);}
+  .s-tools-in{display:flex;align-items:center;gap:1.2rem;padding-top:.65rem;padding-bottom:.65rem;}
+  .s-brand{display:flex;flex-direction:column;line-height:1.1;text-decoration:none;flex:none;}
+  .s-brand b{font-family:'Cormorant Garamond',serif;font-size:1.45rem;font-weight:600;letter-spacing:.06em;color:var(--gold-deep);}
+  .s-brand small{font-size:.55rem;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft);}
+  .s-nav{display:flex;gap:1.3rem;list-style:none;margin:0 auto;}
+  .s-nav button{background:none;border:0;font-size:.78rem;font-weight:500;color:var(--ink);cursor:pointer;padding:.4rem 0;border-bottom:1px solid transparent;}
+  .s-nav button:hover{border-bottom-color:var(--gold);}
+  .s-search{display:flex;align-items:center;gap:.4rem;border:1px solid var(--line);border-radius:999px;padding:0 .8rem;height:40px;width:230px;background:#fff;}
+  .s-search input{border:0;outline:0;font:500 .85rem 'Montserrat',sans-serif;width:100%;background:transparent;color:var(--ink);}
+  .s-search:focus-within{border-color:var(--gold);}
+  .s-cart{position:relative;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:0;background:none;cursor:pointer;color:var(--ink);flex:none;}
+  .s-cart .ico{width:24px;height:24px;}
+  .s-cart b{position:absolute;top:3px;right:1px;min-width:19px;height:19px;padding:0 4px;border-radius:999px;background:var(--gold);color:var(--ink);font-size:.68rem;display:flex;align-items:center;justify-content:center;}
+  .s-cart b[hidden]{display:none;}
 
-  /* Portada */
-  .t-hero{padding:9rem 0 3.5rem;background:var(--paper-2);border-bottom:1px solid var(--line);text-align:center;}
-  .t-hero .eyebrow{display:block;margin-bottom:1.1rem;}
-  .t-hero h1{font-size:clamp(2.8rem,7vw,4.8rem);}
-  .t-hero .rule{margin:1.3rem auto 0;}
-  .t-hero p.lead{max-width:600px;margin:1.4rem auto 0;color:var(--ink-soft);font-size:1rem;line-height:1.8;}
-  .t-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin:1.6rem auto 0;max-width:760px;}
-  .t-chips span{background:#fff;border:1px solid var(--gold-line);border-radius:999px;padding:.45rem .9rem;font-size:.8rem;font-weight:600;color:var(--ink);}
-  .t-ctas{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.6rem 1.2rem;margin-top:1.9rem;}
-  .t-sms{font-size:.85rem;color:var(--ink-soft);}
-  .t-sms a{color:var(--gold-deep);font-weight:600;}
+  /* ---------- Banner principal ---------- */
+  .hero{background:var(--paper-2);}
+  .hero-grid{display:grid;grid-template-columns:1fr 1fr;min-height:480px;}
+  .hero-txt{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:1.1rem;padding:3rem 3rem 3rem 0;}
+  .hero-txt h1{font-size:clamp(2.4rem,4.6vw,3.9rem);font-weight:500;}
+  .hero-txt p{font-size:1rem;color:var(--ink-soft);max-width:440px;}
+  .hero-btns{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:.4rem;}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;text-decoration:none;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;padding:1rem 1.8rem;border:1px solid transparent;cursor:pointer;transition:background .2s,color .2s,border-color .2s;border-radius:4px;}
+  .btn-dark{background:var(--ink);color:#fff;}
+  .btn-dark:hover{background:var(--gold-deep);}
+  .btn-line{background:transparent;color:var(--ink);border-color:var(--ink);}
+  .btn-line:hover{background:var(--ink);color:#fff;}
+  .hero-img{position:relative;overflow:hidden;min-height:320px;}
+  .hero-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%;}
+  .dist{display:inline-flex;align-items:center;gap:.45rem;font-size:.75rem;font-weight:600;color:var(--ink);}
+  .dist .ico{width:18px;height:18px;color:var(--gold-deep);}
 
-  /* Elegir */
-  .t-pick{padding:3rem 0 1rem;}
-  .pick-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;max-width:900px;margin:0 auto;}
-  .pick{display:flex;flex-direction:column;gap:.45rem;text-decoration:none;background:#fff;border:1px solid var(--line);border-top:3px solid var(--gold);padding:1.5rem 1.4rem;box-shadow:0 12px 30px rgba(20,17,13,.06);transition:transform .25s,box-shadow .25s;}
-  .pick:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(20,17,13,.1);}
-  .pick-ico{font-size:1.6rem;line-height:1;}
-  .pick strong{font-family:'Cormorant Garamond',serif;font-size:1.55rem;font-weight:500;line-height:1.15;}
-  .pick span{font-size:.86rem;color:var(--ink-soft);}
-  .pick em{font-style:normal;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--gold-deep);margin-top:.3rem;}
+  .trust{border-bottom:1px solid var(--line);}
+  .trust ul{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);}
+  .trust li{display:flex;align-items:center;justify-content:center;gap:.6rem;padding:1.1rem .8rem;font-size:.82rem;font-weight:500;text-align:left;}
+  .trust .ico{width:22px;height:22px;color:var(--gold-deep);}
+  .trust small{display:block;font-size:.72rem;color:var(--gray);font-weight:400;}
 
-  /* Navidad */
-  .t-xmas{padding:3.5rem 0;}
-  .xmas-box{background:var(--ink);color:#fff;padding:2.4rem 2rem 2rem;position:relative;overflow:hidden;}
-  .xmas-box::before{content:"";position:absolute;inset:10px;border:1px solid rgba(201,168,76,.35);pointer-events:none;}
-  .xmas-box .sec-head{margin-bottom:1.8rem;}
-  .xmas-box .sec-head h2{color:#fff;}
-  .xmas-box .sec-head h2 em{color:var(--gold);}
-  .xmas-box .sec-head p{color:rgba(255,255,255,.8);}
-  .xmas-box .eyebrow{color:var(--gold);}
+  /* ---------- Secciones ---------- */
+  .sec{padding:3.4rem 0;}
+  .sec-h{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;margin-bottom:1.4rem;}
+  .sec-h h2{font-size:clamp(1.9rem,3.6vw,2.6rem);}
+  .sec-h p{font-size:.9rem;color:var(--ink-soft);margin-top:.35rem;max-width:560px;}
 
-  /* Para alumnas / clientas */
-  .t-alt{background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
-  .badge{display:inline-block;margin-top:1.2rem;background:var(--ink);color:var(--gold);font-size:.78rem;font-weight:700;letter-spacing:.04em;padding:.6rem 1.1rem;border-radius:999px;}
+  .cats{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.9rem;}
+  .cat{background:none;border:0;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:.55rem;color:var(--ink);}
+  .cat-img{aspect-ratio:1/1;border-radius:10px;background:var(--paper-2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;overflow:hidden;transition:border-color .2s;}
+  .cat-img img{width:100%;height:100%;object-fit:cover;}
+  .cat-img .ico{width:38px;height:38px;color:var(--gold-deep);stroke-width:1.2;}
+  .cat:hover .cat-img{border-color:var(--gold);}
+  .cat b{font-size:.84rem;font-weight:600;}
+  .cat small{font-size:.72rem;color:var(--gray);margin-top:-.4rem;}
 
-  /* Tarjetas de producto */
-  .p-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.1rem;}
-  .p-grid.p-3{grid-template-columns:repeat(3,minmax(0,1fr));}
-  .p-card{background:#fff;color:var(--ink);border:1px solid var(--line);display:flex;flex-direction:column;min-width:0;}
-  .xmas-box .p-card{border-color:rgba(201,168,76,.4);}
-  .p-img{aspect-ratio:4/3;background:linear-gradient(140deg,#fbf6ec 0%,#f1e6cc 100%);position:relative;overflow:hidden;}
-  .p-img img{width:100%;height:100%;object-fit:cover;}
-  .p-ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.35rem;text-align:center;padding:2.2rem 1rem 1rem;}
-  .p-ph small{font-size:.55rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-deep);font-weight:700;}
-  .p-ph b{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:1.35rem;line-height:1.15;color:var(--ink);}
-  .p-flag{position:absolute;top:.6rem;left:.6rem;background:var(--ink);color:var(--gold);font-size:.6rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:.3rem .55rem;}
-  .p-body{padding:1rem 1rem 1.1rem;display:flex;flex-direction:column;gap:.45rem;flex:1;}
-  .p-body h3{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:600;line-height:1.15;}
-  .p-desc{font-size:.8rem;line-height:1.55;color:var(--ink-soft);}
-  .p-price{display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem .55rem;margin-top:auto;padding-top:.35rem;}
-  .p-price strong{font-size:1.3rem;font-weight:700;color:var(--ink);}
-  .p-price s{font-size:.9rem;color:var(--gray);}
-  .p-price .p-tag{font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--gold-deep);}
-  .p-price .p-out{font-size:.9rem;font-weight:700;color:#a3361b;}
-  .p-btn{display:block;text-align:center;text-decoration:none;background:var(--wa);color:#fff;font-weight:700;font-size:.82rem;padding:.8rem .6rem;border-radius:6px;margin-top:.3rem;transition:background .2s;}
-  .p-btn:hover{background:#116a32;}
-  .p-sms{text-align:center;font-size:.75rem;color:var(--gray);}
-  .p-sms a{color:var(--gold-deep);font-weight:600;}
+  /* Colección de temporada */
+  .season{background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .season-grid{display:grid;grid-template-columns:.8fr 2fr;gap:2rem;align-items:center;}
+  .season-txt h2{font-size:clamp(2rem,3.8vw,2.8rem);}
+  .season-txt p{font-size:.92rem;color:var(--ink-soft);margin:.8rem 0 1.2rem;}
+
+  /* Tarjeta de producto (componente reutilizable) */
+  .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.4rem 1rem;}
+  .grid-3{grid-template-columns:repeat(3,minmax(0,1fr));}
+  .pc{display:flex;flex-direction:column;min-width:0;}
+  .pc-img{position:relative;aspect-ratio:1/1;border-radius:10px;overflow:hidden;background:#f3efe6;border:1px solid var(--line);}
+  .pc-img img{width:100%;height:100%;object-fit:cover;}
+  .pc-ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(150deg,#faf7f1 0%,#efe7d6 100%);}
+  .pc-ph .ico{width:44px;height:44px;color:rgba(143,117,54,.55);stroke-width:1.1;}
+  .pc-badge{position:absolute;top:.6rem;left:.6rem;background:var(--ink);color:#fff;font-size:.6rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:.32rem .55rem;border-radius:3px;}
+  .pc-badge.gold{background:var(--gold);color:var(--ink);}
+  .pc-body{display:flex;flex-direction:column;gap:.3rem;padding-top:.75rem;flex:1;}
+  .pc-brand{font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gray);}
+  .pc-name{font-size:.95rem;font-weight:600;line-height:1.3;}
+  .pc-desc{font-size:.78rem;color:var(--ink-soft);line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+  .pc-var{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.15rem;}
+  .pc-var button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:.35rem .7rem;font-size:.72rem;font-weight:500;cursor:pointer;color:var(--ink);min-height:32px;}
+  .pc-var button[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:#fff;}
+  .pc-var.need button{border-color:#a3361b;}
+  .pc-hint{font-size:.72rem;color:#a3361b;}
+  .pc-foot{margin-top:auto;padding-top:.45rem;display:flex;flex-direction:column;gap:.55rem;}
+  .pc-price{display:flex;flex-wrap:wrap;align-items:baseline;gap:.15rem .5rem;font-size:1.1rem;font-weight:700;}
+  .pc-price s{font-size:.85rem;font-weight:500;color:var(--gray);}
+  .pc-price small{font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-deep);font-weight:700;}
+  .pc-out{font-size:.9rem;font-weight:700;color:#a3361b;}
+  .pc-add{display:flex;align-items:center;justify-content:center;gap:.4rem;width:100%;min-height:44px;background:var(--ink);color:#fff;border:0;border-radius:4px;font-size:.8rem;font-weight:600;cursor:pointer;transition:background .2s;text-decoration:none;}
+  .pc-add:hover{background:var(--gold-deep);}
+  .pc-add.ok{background:var(--gold-deep);}
+  .pc-add.alt{background:#fff;color:var(--ink);border:1px solid var(--ink);}
+
+  /* Beneficios para alumnas */
+  .stu{background:var(--ink);color:#fff;}
+  .stu-in{display:grid;grid-template-columns:1.2fr 1fr;gap:2.5rem;align-items:center;}
+  .stu .eyebrow{color:var(--gold);display:flex;align-items:center;gap:.5rem;}
+  .stu .eyebrow .ico{width:22px;height:22px;}
+  .stu h2{font-size:clamp(2rem,4vw,2.9rem);color:#fff;margin:.8rem 0 .3rem;}
+  .stu .big{font-family:'Cormorant Garamond',serif;font-size:clamp(3.2rem,7vw,5rem);line-height:1;color:var(--gold);font-weight:500;}
+  .stu p{color:rgba(255,255,255,.82);font-size:.92rem;margin-top:.8rem;max-width:520px;}
+  .stu-list{list-style:none;display:flex;flex-direction:column;gap:.8rem;}
+  .stu-list li{display:flex;gap:.7rem;align-items:flex-start;font-size:.88rem;color:rgba(255,255,255,.88);border-bottom:1px solid rgba(179,151,88,.3);padding-bottom:.8rem;}
+  .stu-list .ico{color:var(--gold);margin-top:.1rem;}
+  .btn-gold-line{background:transparent;color:var(--gold);border-color:var(--gold);}
+  .btn-gold-line:hover{background:var(--gold);color:var(--ink);}
+
+  /* Catálogo */
+  .filters{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem;margin-bottom:1.4rem;}
+  .chips{display:flex;gap:.4rem;flex-wrap:wrap;}
+  .chips button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:.45rem .9rem;font-size:.78rem;font-weight:500;cursor:pointer;color:var(--ink);min-height:36px;}
+  .chips button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink);}
+  .f-more{display:flex;align-items:center;gap:.8rem;margin-left:auto;font-size:.8rem;}
+  .f-more select{border:1px solid var(--line);border-radius:6px;padding:.45rem .6rem;font:500 .8rem 'Montserrat',sans-serif;background:#fff;min-height:36px;}
+  .f-more label{display:flex;align-items:center;gap:.35rem;cursor:pointer;}
+  .f-more input{accent-color:var(--ink);width:16px;height:16px;}
+  .f-count{font-size:.78rem;color:var(--gray);width:100%;}
+  .empty{padding:2.5rem 0;text-align:center;color:var(--ink-soft);grid-column:1/-1;}
 
   /* Cómo comprar */
-  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem;list-style:none;max-width:1000px;margin:0 auto;}
-  .steps li{background:#fff;border:1px solid var(--line);border-top:3px solid var(--gold);padding:1.5rem 1.3rem;font-size:.9rem;line-height:1.65;color:var(--ink-soft);}
-  .steps b{display:block;font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:500;color:var(--gold-deep);line-height:1;margin-bottom:.5rem;}
+  .steps{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;}
+  .steps li{border:1px solid var(--line);border-radius:10px;padding:1.3rem 1.2rem;display:flex;gap:.9rem;align-items:flex-start;font-size:.88rem;color:var(--ink-soft);line-height:1.6;}
+  .steps b{font-family:'Cormorant Garamond',serif;font-size:2rem;line-height:1;color:var(--gold-deep);font-weight:500;}
   .steps strong{color:var(--ink);}
-  .deliv{max-width:1000px;margin:1.2rem auto 0;background:var(--paper-2);border:1px dashed var(--gold);padding:1rem 1.2rem;font-size:.9rem;line-height:1.6;text-align:center;}
 
   /* Preguntas */
-  .faq-wrap{max-width:820px;margin:0 auto;}
+  .faq-wrap{max-width:860px;}
   details.faq{border-bottom:1px solid var(--line);}
-  details.faq summary{list-style:none;cursor:pointer;padding:1.3rem 0;display:flex;justify-content:space-between;align-items:center;gap:1.5rem;font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:500;}
+  details.faq summary{list-style:none;cursor:pointer;padding:1.1rem 0;display:flex;justify-content:space-between;align-items:center;gap:1.2rem;font-size:.98rem;font-weight:600;}
   details.faq summary::-webkit-details-marker{display:none;}
-  details.faq summary .plus{font-family:'Montserrat',sans-serif;font-weight:300;font-size:1.6rem;color:var(--gold-deep);transition:transform .3s;flex-shrink:0;}
-  details.faq[open] summary .plus{transform:rotate(45deg);}
-  details.faq .ans{padding:0 0 1.4rem;font-size:.9rem;color:var(--ink-soft);line-height:1.8;}
+  details.faq summary .ico{transition:transform .25s;color:var(--gold-deep);}
+  details.faq[open] summary .ico{transform:rotate(45deg);}
+  details.faq .ans{padding:0 0 1.2rem;font-size:.9rem;color:var(--ink-soft);line-height:1.75;}
 
   /* Cierre */
-  .t-close{background:var(--ink);color:#fff;text-align:center;}
-  .t-close h2{color:#fff;font-size:clamp(2.1rem,4.6vw,3.2rem);}
-  .t-close h2 em{color:var(--gold);}
-  .t-close p{color:rgba(255,255,255,.82);margin:1rem auto 0;max-width:520px;}
-  .t-close .t-ctas .btn-ghost{color:#fff;border-color:rgba(255,255,255,.35);}
-  .t-close .t-ctas .btn-ghost:hover{border-color:var(--gold);color:var(--gold);}
+  .close{background:var(--paper-2);border-top:1px solid var(--line);text-align:center;}
+  .close h2{font-size:clamp(2rem,4vw,2.8rem);}
+  .close p{color:var(--ink-soft);margin:.7rem auto 1.4rem;max-width:520px;font-size:.95rem;}
+  .close .hero-btns{justify-content:center;}
+  .btn-wa{background:var(--wa);color:#fff;}
+  .btn-wa:hover{background:#116a32;}
+
+  /* ---------- Carrito ---------- */
+  .cart[hidden]{display:none;}
+  .cart{position:fixed;inset:0;z-index:300;}
+  .cart-bg{position:absolute;inset:0;background:rgba(23,21,16,.45);}
+  .cart-panel{position:absolute;top:0;right:0;bottom:0;width:min(430px,100%);background:#fff;display:flex;flex-direction:column;box-shadow:-12px 0 40px rgba(23,21,16,.2);}
+  .cart-head{display:flex;align-items:center;justify-content:space-between;padding:1rem 1.2rem;border-bottom:1px solid var(--line);}
+  .cart-head h2{font-size:1.15rem;font-weight:600;}
+  .cart-x{background:none;border:0;cursor:pointer;color:var(--ink);width:44px;height:44px;display:flex;align-items:center;justify-content:center;}
+  .cart-body{flex:1;overflow:auto;padding:.4rem 1.2rem;min-height:120px;}
+  .cart-empty{padding:2.5rem 0;text-align:center;color:var(--ink-soft);display:flex;flex-direction:column;gap:1rem;align-items:center;}
+  .c-line{display:grid;grid-template-columns:1fr auto;gap:.35rem .8rem;padding:.9rem 0;border-bottom:1px solid var(--line);}
+  .c-name{font-weight:600;font-size:.88rem;line-height:1.35;}
+  .c-name small{display:block;font-weight:400;color:var(--gray);font-size:.75rem;margin-top:.1rem;}
+  .c-sum{font-weight:700;font-size:.92rem;text-align:right;}
+  .c-qty{display:flex;align-items:center;gap:.4rem;}
+  .c-qty button{width:34px;height:34px;border:1px solid var(--line);background:#fff;border-radius:999px;font-size:1rem;cursor:pointer;color:var(--ink);}
+  .c-qty span{min-width:1.4rem;text-align:center;font-weight:600;font-size:.9rem;}
+  .c-del{background:none;border:0;color:var(--gray);font-size:.75rem;text-decoration:underline;cursor:pointer;justify-self:end;align-self:center;}
+  .cart-foot{border-top:1px solid var(--line);padding:1rem 1.2rem calc(1rem + env(safe-area-inset-bottom));background:var(--paper-2);max-height:64vh;overflow:auto;}
+  .c-row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:.5rem;}
+  .c-row strong{font-size:1.35rem;}
+  .c-prog{font-size:.78rem;color:var(--ink-soft);display:flex;align-items:center;gap:.4rem;}
+  .c-prog .ico{width:16px;height:16px;color:var(--gold-deep);}
+  .c-bar{height:5px;background:#e6dfd0;border-radius:99px;margin:.45rem 0 .9rem;overflow:hidden;}
+  .c-bar i{display:block;height:100%;background:var(--gold);border-radius:99px;}
+  .c-opt{display:flex;gap:.6rem;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:8px;padding:.6rem .75rem;margin-bottom:.45rem;font-size:.84rem;line-height:1.4;cursor:pointer;}
+  .c-opt input{margin-top:.2rem;accent-color:var(--ink);}
+  .c-opt small{display:block;color:var(--ink-soft);font-size:.74rem;}
+  .c-opt.off{opacity:.55;cursor:not-allowed;}
+  .c-in{width:100%;margin:.1rem 0 .5rem;padding:.65rem .75rem;border:1px solid var(--line);border-radius:8px;font:500 .95rem 'Montserrat',sans-serif;background:#fff;}
+  .c-stu{display:flex;gap:.5rem;align-items:center;font-size:.84rem;margin:.3rem 0 .45rem;cursor:pointer;}
+  .c-stu input{accent-color:var(--ink);width:16px;height:16px;}
+  .c-note{font-size:.72rem;color:var(--gray);margin:.2rem 0 .7rem;line-height:1.5;}
+  .c-err{font-size:.8rem;color:#a3361b;margin:0 0 .6rem;line-height:1.45;}
+  .c-send{display:flex;align-items:center;justify-content:center;gap:.5rem;width:100%;min-height:50px;background:var(--wa);color:#fff;border:0;border-radius:4px;font-size:.9rem;font-weight:700;cursor:pointer;text-decoration:none;}
+  .c-send:hover{background:#116a32;}
+  .c-sms{display:block;text-align:center;margin-top:.6rem;font-size:.8rem;color:var(--ink-soft);}
+  .c-sms a{color:var(--gold-deep);font-weight:600;}
 
   /* ---------- FOOTER ---------- */
-  footer{background:var(--paper-2);color:var(--ink-soft);padding:3rem 2rem 2.4rem;}
-  .foot-in{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:1rem;text-align:center;}
+  footer{background:var(--paper-2);color:var(--ink-soft);padding:2.6rem 2rem 2.2rem;border-top:1px solid var(--line);}
+  .foot-in{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:.9rem;text-align:center;}
   .foot-logo{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold-deep);}
   .foot-addr{font-size:0.62rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--gray);}
   .foot-copy{font-size:0.6rem;letter-spacing:0.12em;color:var(--gray);}
 
-  @media (max-width:1000px){
-    .p-grid{grid-template-columns:repeat(3,minmax(0,1fr));}
+  @media (max-width:1100px){
+    .s-nav{display:none;}
+    .s-search{margin-left:auto;}
+    .cats{grid-template-columns:repeat(4,minmax(0,1fr));}
+    .grid{grid-template-columns:repeat(3,minmax(0,1fr));}
+  }
+  @media (max-width:860px){
+    .hero-grid{grid-template-columns:1fr;}
+    .hero-img{order:-1;min-height:0;aspect-ratio:16/10;}
+    .hero-txt{padding:1.8rem 0 2.2rem;}
+    .season-grid,.stu-in{grid-template-columns:1fr;gap:1.4rem;}
+    .f-more{margin-left:0;}
   }
   @media (max-width:768px){
+    :root{--navh:66px;}
     nav{padding:.9rem 1.2rem;}
     .nav-links{position:fixed;top:0;right:0;height:100vh;width:78%;max-width:320px;background:#fff;border-left:1px solid var(--line);flex-direction:column;justify-content:center;align-items:stretch;gap:.4rem;padding:0 2rem;transform:translateX(100%);transition:transform .35s;box-shadow:-10px 0 30px rgba(20,17,13,0.08);}
     .nav-links a{color:var(--ink);font-size:0.95rem;justify-content:center;padding:.95rem 0;min-height:44px;}
@@ -183,72 +278,30 @@
     #navtog:checked ~ .hamb span:nth-child(2){opacity:0;}
     #navtog:checked ~ .hamb span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
     .wrap{padding:0 1rem;}
-    section{padding:3.2rem 0;}
-    .t-hero{padding:7rem 0 2.6rem;}
-    .t-ctas .btn{width:100%;}
-    .pick-grid{grid-template-columns:1fr;}
-    .xmas-box{padding:2rem 1rem 1.4rem;}
-    .p-grid,.p-grid.p-3{grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;}
-    .p-body{padding:.8rem .75rem .9rem;}
-    .p-body h3{font-size:1.12rem;}
-    .p-desc{font-size:.75rem;}
-    .p-price strong{font-size:1.15rem;}
-    .p-btn{font-size:.76rem;padding:.75rem .4rem;}
-    .p-ph b{font-size:1.1rem;}
+    .s-ann ul{justify-content:flex-start;overflow-x:auto;gap:1.4rem;scrollbar-width:none;}
+    .s-ann ul::-webkit-scrollbar{display:none;}
+    .s-tools-in{gap:.6rem;}
+    .s-brand{display:none;}
+    .s-search{width:auto;flex:1;margin-left:0;}
+    .trust ul{grid-template-columns:1fr;}
+    .trust li{justify-content:flex-start;padding:.7rem 0;border-bottom:1px solid var(--line);}
+    .trust li:last-child{border-bottom:0;}
+    .sec{padding:2.4rem 0;}
+    .sec-h{flex-direction:column;align-items:flex-start;}
+    .cats{display:flex;overflow-x:auto;gap:.7rem;scroll-snap-type:x mandatory;padding-bottom:.4rem;scrollbar-width:none;}
+    .cats::-webkit-scrollbar{display:none;}
+    .cat{flex:0 0 31%;scroll-snap-align:start;}
+    .grid,.grid-3{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem .75rem;}
+    .chips{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none;padding-bottom:.2rem;}
+    .chips::-webkit-scrollbar{display:none;}
+    .chips button{flex:none;}
+    .f-more{width:100%;justify-content:space-between;}
     .steps{grid-template-columns:1fr;}
-    footer{padding-bottom:6rem;}
-  }
-  @media (max-width:360px){
-    .p-grid,.p-grid.p-3{grid-template-columns:1fr;}
-  }
-
-  /* ---------- CARRITO ---------- */
-  .p-add{display:block;width:100%;text-align:center;background:var(--ink);color:#fff;border:0;font:700 .82rem/1.2 'Montserrat',sans-serif;padding:.85rem .6rem;border-radius:6px;cursor:pointer;margin-top:.3rem;transition:background .2s;}
-  .p-add:hover{background:var(--gold-deep);}
-  .p-add.added{background:var(--gold-deep);}
-  .p-card .p-btn.p-btn-2{background:#fff;color:var(--wa);border:1.5px solid var(--wa);padding:.65rem .6rem;}
-  .p-card .p-btn.p-btn-2:hover{background:#f0f8f3;}
-  .p-only{font-size:.7rem;color:var(--gray);text-align:center;}
-  .pay-note{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem .9rem;margin-top:1rem;font-size:.78rem;color:var(--ink-soft);}
-  .t-banner{position:relative;z-index:5;max-width:760px;margin:7.2rem auto -6rem;padding:1rem 1.2rem;border-radius:10px;font-size:.95rem;line-height:1.55;text-align:center;}
-  .t-banner.ok{background:#ecf7ef;border:1px solid #9fd3ae;color:#14532d;}
-  .t-banner.warn{background:#fff8e6;border:1px solid var(--gold-line);color:var(--ink);}
-  .cart-fab{position:fixed;right:1.2rem;bottom:1.2rem;z-index:180;display:flex;align-items:center;gap:.55rem;background:var(--ink);color:#fff;border:0;border-radius:999px;padding:.85rem 1.2rem;font:700 .88rem/1 'Montserrat',sans-serif;box-shadow:0 12px 30px rgba(20,17,13,.28);cursor:pointer;}
-  .cart-fab[hidden]{display:none;}
-  .cart-fab b{background:var(--gold);color:var(--ink);border-radius:999px;min-width:1.5rem;height:1.5rem;display:inline-flex;align-items:center;justify-content:center;font-size:.78rem;}
-  .cart[hidden]{display:none;}
-  .cart{position:fixed;inset:0;z-index:300;}
-  .cart-bg{position:absolute;inset:0;background:rgba(20,17,13,.45);}
-  .cart-panel{position:absolute;top:0;right:0;bottom:0;width:min(420px,100%);background:#fff;display:flex;flex-direction:column;box-shadow:-12px 0 40px rgba(20,17,13,.2);}
-  .cart-head{display:flex;align-items:center;justify-content:space-between;padding:1.1rem 1.2rem;border-bottom:1px solid var(--line);}
-  .cart-head h2{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:1.7rem;}
-  .cart-x{background:none;border:0;font-size:2rem;line-height:1;cursor:pointer;color:var(--ink);width:44px;height:44px;}
-  .cart-body{flex:1;overflow:auto;padding:.6rem 1.2rem;}
-  .cart-empty{padding:2rem 0;text-align:center;color:var(--ink-soft);}
-  .c-line{display:grid;grid-template-columns:1fr auto;gap:.3rem .8rem;padding:.9rem 0;border-bottom:1px solid var(--line);}
-  .c-name{font-weight:600;font-size:.9rem;line-height:1.35;}
-  .c-sum{font-weight:700;font-size:.95rem;text-align:right;}
-  .c-qty{display:flex;align-items:center;gap:.4rem;}
-  .c-qty button{width:34px;height:34px;border:1px solid var(--line);background:#fff;border-radius:6px;font-size:1.05rem;cursor:pointer;}
-  .c-qty span{min-width:1.4rem;text-align:center;font-weight:600;}
-  .c-del{background:none;border:0;color:var(--gray);font-size:.75rem;text-decoration:underline;cursor:pointer;justify-self:end;align-self:center;}
-  .cart-foot{border-top:1px solid var(--line);padding:1rem 1.2rem calc(1rem + env(safe-area-inset-bottom));background:var(--paper-2);}
-  .c-row{display:flex;justify-content:space-between;font-size:.95rem;margin-bottom:.7rem;}
-  .c-row strong{font-size:1.1rem;}
-  .c-opt{display:flex;gap:.6rem;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:8px;padding:.65rem .75rem;margin-bottom:.5rem;font-size:.85rem;line-height:1.4;cursor:pointer;}
-  .c-opt input{margin-top:.2rem;accent-color:var(--gold-deep);}
-  .c-opt small{display:block;color:var(--ink-soft);font-size:.75rem;}
-  .c-opt.off{opacity:.55;cursor:not-allowed;}
-  .c-zip{width:100%;margin:.1rem 0 .6rem;padding:.7rem .8rem;border:1px solid var(--line);border-radius:8px;font:500 1rem 'Montserrat',sans-serif;}
-  .c-note{font-size:.72rem;color:var(--gray);margin:.2rem 0 .7rem;line-height:1.5;}
-  .c-err{font-size:.82rem;color:#a3361b;margin:0 0 .6rem;line-height:1.45;}
-  .c-pay{display:block;width:100%;background:var(--gold);color:var(--ink);border:0;font:700 .78rem/1 'Montserrat',sans-serif;letter-spacing:.16em;text-transform:uppercase;padding:1.1rem;cursor:pointer;}
-  .c-pay:hover{background:var(--gold-deep);color:#fff;}
-  .c-pay[disabled]{opacity:.6;cursor:wait;}
-  .c-wa{display:block;text-align:center;margin-top:.7rem;font-size:.82rem;color:var(--wa);font-weight:700;}
-  @media (max-width:768px){
-    .cart-fab{bottom:5.2rem;right:.9rem;}
-    .t-banner{margin:6rem 1rem -4.5rem;}
+    .grid-3{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-right:-1rem;padding-right:1rem;}
+    .grid-3::-webkit-scrollbar{display:none;}
+    .grid-3 .pc{flex:0 0 46%;scroll-snap-align:start;}
+    .pc-name{font-size:.88rem;}
+    .pc-add{font-size:.76rem;}
   }
 </style>
 <link rel="stylesheet" href="/typography.css?v=2"/>
@@ -268,6 +321,28 @@ fbq('track','PageView');
 </head>
 <body>
 
+<!-- Íconos -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><path d="M2.5 6.5h11v10h-11zM13.5 9.5h4l3 3v4h-7"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></symbol>
+  <symbol id="i-cap" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c2 1.4 4 2 6 2s4-.6 6-2v-5"/><path d="M22 9v5"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></symbol>
+  <symbol id="i-bottle" viewBox="0 0 24 24"><path d="M10 2.5h4v4h-4z"/><path d="M9 6.5h6l1 3v10.5a1.5 1.5 0 0 1-1.5 1.5h-5A1.5 1.5 0 0 1 8 20V9.5z"/><path d="M8.5 13h7"/></symbol>
+  <symbol id="i-jar" viewBox="0 0 24 24"><rect x="5" y="9" width="14" height="11" rx="2"/><path d="M6 5h12v4H6zM8 14h8"/></symbol>
+  <symbol id="i-tools" viewBox="0 0 24 24"><path d="M7 3l5 10M17 3l-5 10"/><circle cx="8" cy="17" r="3"/><circle cx="16" cy="17" r="3"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M3 7.5l9-4 9 4-9 4z"/><path d="M3 7.5v9l9 4 9-4v-9"/><path d="M12 11.5v9"/></symbol>
+  <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/><path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5"/></symbol>
+  <symbol id="i-device" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M10 7h4"/><circle cx="12" cy="15.5" r="1.5"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3.5" y="9" width="17" height="12" rx="1"/><path d="M3.5 13h17M12 9v12"/><path d="M12 9c-2.2 0-4.5-.8-4.5-2.7S10.6 4 12 9c1.4-5 4.5-4.6 4.5-2.7S14.2 9 12 9z"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M4 20l1.3-3.8A8 8 0 1 1 8.1 19z"/><path d="M9 9.5c.3 2 2.5 4.3 4.6 4.8l1.2-1.1 1.7.8"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></symbol>
+  <symbol id="i-badge" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5.5"/><path d="M9 13.8L8 21l4-2 4 2-1-7.2"/><path d="M10 9l1.5 1.5L14.5 7.5"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6"/></symbol>
+</svg>
+
 <nav>
   <a href="/" class="logo" aria-label="IL Beauty Academy"><img class="logo-mark" src="/img/logo-il.png?v=2" alt="" width="44" height="44"/><span class="logo-text">Beauty Academy</span></a>
   <input type="checkbox" id="navtog"/>
@@ -284,155 +359,166 @@ fbq('track','PageView');
   <label class="hamb" for="navtog"><span></span><span></span><span></span></label>
 </nav>
 
+<!-- Barra de avisos -->
+<div class="s-ann" role="region" aria-label="Avisos de la tienda">
+  <ul>
+    <li><svg class="ico"><use href="#i-pin"/></svg><span data-en="Pickup in Antioch, California">Recogida en Antioch, California</span></li>
+    <li><svg class="ico"><use href="#i-truck"/></svg><span data-en="Local delivery on orders of $50+, from Antioch to Concord">Entrega local en compras desde $50, de Antioch a Concord</span></li>
+    <li><svg class="ico"><use href="#i-cap"/></svg><span data-en="10% off single products for students">10% en productos sueltos para alumnas</span></li>
+  </ul>
+</div>
+
+<!-- Herramientas de la tienda -->
+<div class="s-tools">
+  <div class="wrap s-tools-in">
+    <a class="s-brand" href="/tienda/"><b>IL BEAUTY</b><small>Professional nail supply</small></a>
+    <ul class="s-nav" aria-label="Categorías de la tienda">
+      <li><button type="button" data-go="all" data-en="Shop all">Toda la tienda</button></li>
+      <li><button type="button" data-go="kits" data-en="Kits">Kits</button></li>
+      <li><button type="button" data-go="herramientas" data-en="Tools">Herramientas</button></li>
+      <li><button type="button" data-go="cuidado" data-en="Personal care">Cuidado personal</button></li>
+      <li><button type="button" data-go="alumnas" data-en="Students">Alumnas</button></li>
+    </ul>
+    <label class="s-search"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg><span class="sr" data-en="Search products">Buscar productos</span><input type="search" id="q" autocomplete="off" placeholder="Buscar productos"/></label>
+    <button type="button" class="s-cart" id="open-cart" aria-label="Abrir carrito"><svg class="ico" aria-hidden="true"><use href="#i-bag"/></svg><b id="cart-count" hidden>0</b></button>
+  </div>
+</div>
+
 <main>
-<div class="t-banner" id="pay-banner" hidden></div>
 
-<!-- 1. PORTADA -->
-<header class="t-hero">
-  <div class="wrap">
-    <span class="eyebrow" data-en="Legacy Nails products available at IL Beauty Academy">Productos Legacy Nails disponibles en IL Beauty Academy</span>
-    <h1 class="display" data-en="IL Beauty <em>Shop</em>">Tienda <em>IL Beauty</em></h1>
-    <div class="rule"></div>
-    <p class="lead" data-en="The same Legacy Nails products we use in the salon and at the academy. Order on WhatsApp and pick up in Antioch.">Los mismos productos Legacy Nails que usamos en el salón y en la academia. Pide por WhatsApp y recoge en Antioch.</p>
-    <div class="t-chips">
-      <span data-en="📍 Pick up in Antioch">📍 Recoge en Antioch</span>
-      <span data-en="🚗 Home delivery on orders of $50+ (up to Concord)">🚗 Te lo llevamos en compras desde $50 (hasta Concord)</span>
-      <span data-en="🎓 10% off for IL Beauty students">🎓 10% para alumnas IL Beauty</span>
-      <span data-en="💳 Pay online or on WhatsApp">💳 Paga en línea o por WhatsApp</span>
-    </div>
-    <div class="t-ctas">
-      <a class="btn btn-wa js-wa" href="https://wa.me/19253908288" target="_blank" rel="noopener" data-wa-es="Hola Lorena 👋 Quiero pedir productos Legacy Nails. ¿Me ayudas?" data-wa-en="Hi Lorena 👋 I'd like to order Legacy Nails products. Can you help me?" data-en="Order on WhatsApp">Pedir por WhatsApp</a>
-      <span class="t-sms" data-en="or &lt;a href=&quot;sms:+19253908288&quot;&gt;send a text&lt;/a&gt;">o <a href="sms:+19253908288">envía un texto</a></span>
-    </div>
-  </div>
-</header>
-
-<!-- 2. ELIGE -->
-<section class="t-pick" aria-label="Elige">
-  <div class="wrap">
-    <div class="pick-grid">
-      <a class="pick" href="#alumnas">
-        <span class="pick-ico">🎓</span>
-        <strong data-en="I'm a student – discounted supplies">Soy alumna – material con descuento</strong>
-        <span data-en="Restock kits for Russian manicure and acrylic, tools and gels at student prices.">Kits de reposición de manicura rusa y acrílico, herramientas y geles con precio de alumna.</span>
-        <em data-en="See student products ↓">Ver productos para alumnas ↓</em>
-      </a>
-      <a class="pick" href="#clientas">
-        <span class="pick-ico">💅</span>
-        <strong data-en="I'm a client – home care and gifts">Soy clienta – cuidado en casa y regalos</strong>
-        <span data-en="Cuticle care, creams, scrubs and gift sets to keep your manicure looking great.">Cuidado de cutículas, cremas, exfoliantes y sets de regalo para que tu manicura luzca más.</span>
-        <em data-en="See home care ↓">Ver cuidado en casa ↓</em>
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- 3. NAVIDAD (para ocultarlo después de Navidad: en la lista de datos, cambia MOSTRAR_NAVIDAD a false) -->
-<section class="t-xmas" id="regalos">
-  <div class="wrap">
-    <div class="xmas-box">
-      <div class="sec-head">
-        <span class="eyebrow" data-en="Limited edition">Edición limitada</span>
-        <h2 class="display" data-en="Christmas &lt;em&gt;gift sets&lt;/em&gt; 🎁">Sets de regalo de <em>Navidad</em> 🎁</h2>
-        <p data-en="A ready-to-give gift for her: real salon care, at home.">Un regalo listo para entregar: cuidado de salón de verdad, en casa.</p>
+<!-- BANNER PRINCIPAL -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-txt">
+      <span class="eyebrow" data-en="Professional nail products">Productos profesionales para uñas</span>
+      <h1 class="display" data-en="Excellence starts with your tools.">La excelencia comienza con tus herramientas.</h1>
+      <p data-en="Professional Legacy Nails products, selected by IL Beauty Academy.">Productos profesionales Legacy Nails, seleccionados por IL Beauty Academy.</p>
+      <span class="dist"><svg class="ico" aria-hidden="true"><use href="#i-badge"/></svg><span data-en="Certified Legacy Nails distributor">Distribuidor certificado de Legacy Nails</span></span>
+      <div class="hero-btns">
+        <a class="btn btn-dark" href="#catalogo" data-go="all" data-en="Shop now">Explorar tienda</a>
+        <a class="btn btn-line" href="#catalogo" data-go="kits" data-en="View professional kits">Ver kits profesionales</a>
       </div>
-      <div class="p-grid p-3" id="grid-navidad"></div>
+    </div>
+    <div class="hero-img">
+      <img src="/img/tienda/hero.webp" width="600" height="800" alt="Manicura en blanco y dorado hecha en IL Beauty Academy" fetchpriority="high"/>
     </div>
   </div>
 </section>
-
-<!-- 4. PARA ALUMNAS -->
-<section class="t-alt" id="alumnas">
+<section class="trust" aria-label="Beneficios">
   <div class="wrap">
-    <div class="sec-head">
-      <span class="eyebrow" data-en="For students">Para alumnas</span>
-      <h2 class="display" data-en="Your supplies, &lt;em&gt;ready to work&lt;/em&gt;">Tu material, <em>listo para trabajar</em></h2>
-      <div class="rule"></div>
-      <p data-en="The same products you used in class, so your results look the same at home and with your clients.">Los mismos productos que usaste en clase, para que tus resultados sean iguales en casa y con tus clientas.</p>
-      <span class="badge" data-en="10% off single products for IL Beauty students">10% de descuento en productos sueltos para alumnas IL Beauty</span>
-    </div>
-    <h3 class="sub-h" data-en="Featured kits">Kits destacados</h3>
-    <div class="p-grid p-3" id="grid-kits"></div>
-    <h3 class="sub-h" data-en="Single products">Productos sueltos</h3>
-    <div class="p-grid" id="grid-alumna"></div>
-    <h3 class="sub-h" data-en="Special order">Por encargo</h3>
-    <div class="p-grid" id="grid-encargo"></div>
+    <ul>
+      <li><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg><span><span data-en="Pickup in Antioch">Recogida en Antioch</span><small>5065 Deer Valley Rd, Suite 205</small></span></li>
+      <li><svg class="ico" aria-hidden="true"><use href="#i-truck"/></svg><span><span data-en="Local delivery">Entrega local</span><small data-en="On orders of $50+ · Antioch to Concord">Desde $50 · de Antioch a Concord</small></span></li>
+      <li><svg class="ico" aria-hidden="true"><use href="#i-cap"/></svg><span><span data-en="Student benefits">Beneficios para alumnas</span><small data-en="10% off single products">10% en productos sueltos</small></span></li>
+    </ul>
   </div>
 </section>
 
-<!-- 5. PARA CLIENTAS -->
-<section id="clientas">
+<!-- CATEGORÍAS -->
+<section class="sec" id="categorias">
   <div class="wrap">
-    <div class="sec-head">
-      <span class="eyebrow" data-en="For clients">Para clientas</span>
-      <h2 class="display" data-en="Home &lt;em&gt;care&lt;/em&gt;">Cuidado <em>en casa</em></h2>
-      <div class="rule"></div>
-      <p data-en="Keep your hands and feet looking cared for between salon visits.">Mantén tus manos y pies cuidados entre una cita y otra.</p>
-    </div>
-    <div class="p-grid p-3" id="grid-clienta"></div>
+    <div class="sec-h"><div><h2 class="display" data-en="Shop by category">Comprar por categoría</h2><p data-en="Everyone can browse the full catalog. The student discount is an extra benefit.">Explora todo el catálogo. El descuento de alumna es un beneficio adicional.</p></div></div>
+    <div class="cats" id="cats"></div>
   </div>
 </section>
 
-<!-- 6. CÓMO COMPRAR -->
-<section class="t-alt" id="como-comprar">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="eyebrow" data-en="Easy and fast">Fácil y rápido</span>
-      <h2 class="display" data-en="How to &lt;em&gt;buy?&lt;/em&gt;">¿Cómo <em>comprar?</em></h2>
-      <div class="rule"></div>
+<!-- COLECCIÓN DE TEMPORADA (se oculta con MOSTRAR_NAVIDAD: false en /tienda/productos.js) -->
+<section class="sec season" id="temporada">
+  <div class="wrap season-grid">
+    <div class="season-txt">
+      <span class="eyebrow" data-en="Seasonal collection">Colección de temporada</span>
+      <h2 class="display" data-en="Christmas &lt;em&gt;gift sets&lt;/em&gt;">Sets de regalo de <em>Navidad</em></h2>
+      <p data-en="Salon-quality care, ready to give. Limited availability.">Cuidado de salón, listo para regalar. Disponibilidad limitada.</p>
     </div>
+    <div class="grid grid-3" id="grid-season"></div>
+  </div>
+</section>
+
+<!-- BENEFICIOS PARA ALUMNAS -->
+<section class="sec stu" id="alumnas">
+  <div class="wrap stu-in">
+    <div>
+      <span class="eyebrow"><svg class="ico" aria-hidden="true"><use href="#i-cap"/></svg><span>IL Beauty Student Benefits</span></span>
+      <h2 class="display" data-en="Your training comes with benefits.">Tu formación tiene beneficios.</h2>
+      <div class="big">10% OFF</div>
+      <p data-en="Exclusive discount on single products for IL Beauty Academy students, plus special prices on restock kits. We verify your student status before confirming the final price.">Descuento exclusivo en productos sueltos para alumnas de IL Beauty Academy, y precios especiales en los kits de reposición. Verificamos que eres alumna antes de confirmar el precio final.</p>
+      <div class="hero-btns" style="margin-top:1.4rem"><a class="btn btn-gold-line" href="#catalogo" data-go="kits" data-en="See student kits">Ver kits para alumnas</a></div>
+    </div>
+    <ul class="stu-list">
+      <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-en="Russian Manicure Restock Kit: &lt;strong&gt;$60&lt;/strong&gt; instead of $71.45">Kit Reposición Manicura Rusa: <strong>$60</strong> en vez de $71.45</span></li>
+      <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-en="Acrylic Restock Kit: &lt;strong&gt;$24&lt;/strong&gt; instead of $28.74">Kit Reposición Acrílico: <strong>$24</strong> en vez de $28.74</span></li>
+      <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-en="Tool Kit: &lt;strong&gt;$15&lt;/strong&gt; instead of $18">Kit Herramientas: <strong>$15</strong> en vez de $18</span></li>
+      <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-en="Check “I'm an IL Beauty student” in your cart to request your discount.">Marca «Soy alumna de IL Beauty» en tu carrito para pedir tu descuento.</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- CATÁLOGO -->
+<section class="sec" id="catalogo">
+  <div class="wrap">
+    <div class="sec-h"><div><h2 class="display" data-en="Catalog">Catálogo</h2></div></div>
+    <div class="filters">
+      <div class="chips" id="chips" role="group" aria-label="Filtrar por categoría"></div>
+      <div class="f-more">
+        <select id="f-price" aria-label="Precio">
+          <option value="all" data-en="All prices">Todos los precios</option>
+          <option value="0-15" data-en="Under $15">Menos de $15</option>
+          <option value="15-30" data-en="$15 – $30">$15 – $30</option>
+          <option value="30-" data-en="Over $30">Más de $30</option>
+        </select>
+        <label><input type="checkbox" id="f-avail"/><span data-en="In stock only">Solo disponibles</span></label>
+      </div>
+      <div class="f-count" id="f-count" aria-live="polite"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<!-- CÓMO COMPRAR -->
+<section class="sec" id="como-comprar" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-h"><div><h2 class="display" data-en="How to buy">Cómo comprar</h2></div></div>
     <ol class="steps">
-      <li><b>1</b><span data-en="Tap &lt;strong&gt;“Add to cart”&lt;/strong&gt; and pay online with card, Apple Pay or Google Pay. Or tap &lt;strong&gt;“Order on WhatsApp”&lt;/strong&gt;: the message is already written.">Toca <strong>“Agregar al carrito”</strong> y paga en línea con tarjeta, Apple Pay o Google Pay. O toca <strong>“Pedir por WhatsApp”</strong>: el mensaje ya va escrito.</span></li>
-      <li><b>2</b><span data-en="We message you to confirm &lt;strong&gt;your order&lt;/strong&gt; (on WhatsApp we also confirm availability and total).">Te escribimos para confirmar <strong>tu pedido</strong> (por WhatsApp también te confirmamos existencia y total).</span></li>
-      <li><b>3</b><span data-en="Pick up at &lt;strong&gt;5065 Deer Valley Rd, Suite 205, Antioch, CA 94531&lt;/strong&gt;. If you ordered on WhatsApp, pay there (cash, card or Zelle).">Recoge en <strong>5065 Deer Valley Rd, Suite 205, Antioch, CA 94531</strong>. Si pediste por WhatsApp, pagas ahí (efectivo, tarjeta o Zelle).</span></li>
+      <li><b>1</b><span data-en="Add your products to the &lt;strong&gt;cart&lt;/strong&gt; and choose pickup or local delivery.">Agrega tus productos al <strong>carrito</strong> y elige recogida o entrega local.</span></li>
+      <li><b>2</b><span data-en="Tap &lt;strong&gt;Send order on WhatsApp&lt;/strong&gt;. We confirm availability, discounts and your total.">Toca <strong>Enviar pedido por WhatsApp</strong>. Te confirmamos existencia, descuentos y total.</span></li>
+      <li><b>3</b><span data-en="Pay and pick up at &lt;strong&gt;5065 Deer Valley Rd, Suite 205, Antioch, CA 94531&lt;/strong&gt; (cash, card or Zelle), or receive it at home on orders of $50+.">Paga y recoge en <strong>5065 Deer Valley Rd, Suite 205, Antioch, CA 94531</strong> (efectivo, tarjeta o Zelle), o recíbelo en casa desde $50.</span></li>
     </ol>
-    <p class="deliv" data-en="🚗 &lt;strong&gt;Spending $50 or more?&lt;/strong&gt; We deliver to your home, from Antioch up to Concord.">🚗 <strong>¿Tu compra es de $50 o más?</strong> Te lo llevamos a domicilio, desde Antioch hasta Concord.</p>
   </div>
 </section>
 
-<!-- 7. PREGUNTAS -->
-<section id="preguntas">
+<!-- PREGUNTAS -->
+<section class="sec" id="preguntas" style="padding-top:0">
   <div class="wrap">
-    <div class="sec-head">
-      <span class="eyebrow" data-en="Questions">Preguntas</span>
-      <h2 class="display" data-en="Frequently asked &lt;em&gt;questions&lt;/em&gt;">Preguntas <em>frecuentes</em></h2>
-      <div class="rule"></div>
-    </div>
+    <div class="sec-h"><div><h2 class="display" data-en="Frequently asked questions">Preguntas frecuentes</h2></div></div>
     <div class="faq-wrap">
-      <details class="faq"><summary><span data-en="Do you ship?">¿Hacen envíos?</span> <span class="plus">+</span></summary><div class="ans" data-en="We don't ship by mail for now. You can pick up at the salon, or on orders of $50 or more we deliver to your home, from Antioch up to Concord.">Por ahora no enviamos por paquetería. Puedes recoger en el salón o, en compras desde $50, te lo llevamos a domicilio desde Antioch hasta Concord.</div></details>
-      <details class="faq"><summary><span data-en="Are they authentic?">¿Son originales?</span> <span class="plus">+</span></summary><div class="ans" data-en="Yes, they are Legacy Nails products, the same professional brand we use in the salon and at the academy.">Sí, productos Legacy Nails, la misma marca profesional que usamos en el salón y en la academia.</div></details>
-      <details class="faq"><summary><span data-en="How do I get the student discount?">¿Cómo obtengo el descuento de alumna?</span> <span class="plus">+</span></summary><div class="ans" data-en="Send us your name and the course you took.">Escríbenos tu nombre y el curso que tomaste.</div></details>
-      <details class="faq"><summary><span data-en="Can I order something that isn't listed here?">¿Puedo pedir algo que no está aquí?</span> <span class="plus">+</span></summary><div class="ans" data-en="Yes, we place special orders from the Legacy Nails line.">Sí, hacemos pedidos especiales de la línea Legacy Nails.</div></details>
-      <details class="faq"><summary><span data-en="Can I pay online?">¿Puedo pagar en línea?</span> <span class="plus">+</span></summary><div class="ans" data-en="Yes. Add products to the cart and pay with card, Apple Pay or Google Pay on Stripe’s secure page. Student kits and special-order items are ordered on WhatsApp.">Sí. Agrega los productos al carrito y paga con tarjeta, Apple Pay o Google Pay en la página segura de Stripe. Los kits de alumna y los productos por encargo se piden por WhatsApp.</div></details>
-      <details class="faq"><summary><span data-en="Do prices include tax?">¿Los precios incluyen impuestos?</span> <span class="plus">+</span></summary><div class="ans" data-en="Prices do not include sales tax.">Los precios no incluyen sales tax.</div></details>
+      <details class="faq"><summary><span data-en="Do you ship?">¿Hacen envíos?</span><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="ans" data-en="We don't ship by mail for now. You can pick up at the salon in Antioch, or on orders of $50 or more we deliver locally, from Antioch to Concord.">Por ahora no enviamos por paquetería. Puedes recoger en el salón en Antioch o, en compras desde $50, te lo llevamos con entrega local, de Antioch a Concord.</div></details>
+      <details class="faq"><summary><span data-en="Are they authentic?">¿Son originales?</span><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="ans" data-en="Yes. We are a certified Legacy Nails distributor, the same professional brand we use in the salon and at the academy.">Sí. Somos distribuidor certificado de Legacy Nails, la misma marca profesional que usamos en el salón y en la academia.</div></details>
+      <details class="faq"><summary><span data-en="How do I get the student discount?">¿Cómo obtengo el descuento de alumna?</span><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="ans" data-en="Check “I'm an IL Beauty student” in your cart and tell us the course you took. We verify it before confirming your final price.">Marca «Soy alumna de IL Beauty» en tu carrito y escríbenos el curso que tomaste. Lo verificamos antes de confirmar tu precio final.</div></details>
+      <details class="faq"><summary><span data-en="Can I order something that isn't listed here?">¿Puedo pedir algo que no está aquí?</span><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="ans" data-en="Yes, we place special orders from the Legacy Nails line.">Sí, hacemos pedidos especiales de la línea Legacy Nails.</div></details>
+      <details class="faq"><summary><span data-en="How do I pay?">¿Cómo pago?</span><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="ans" data-en="Cash, card or Zelle when you pick up or receive your order. Prices do not include sales tax.">Efectivo, tarjeta o Zelle al recoger o recibir tu pedido. Los precios no incluyen sales tax.</div></details>
     </div>
   </div>
 </section>
 
-<!-- 8. CIERRE -->
-<section class="t-close">
+<!-- CIERRE -->
+<section class="sec close">
   <div class="wrap">
     <h2 class="display" data-en="Not sure what to &lt;em&gt;choose?&lt;/em&gt;">¿No sabes qué <em>elegir?</em></h2>
-    <p data-en="Message Lorena and she'll recommend something. Lorena Salazar is a California-licensed manicurist and our instructor.">Escríbele a Lorena y te recomienda. Lorena Salazar es manicurista con licencia de California e instructora de la academia.</p>
-    <div class="t-ctas">
-      <a class="btn btn-wa js-wa" href="https://wa.me/19253908288" target="_blank" rel="noopener" data-wa-es="Hola Lorena 👋 No sé qué producto elegir. ¿Me recomiendas?" data-wa-en="Hi Lorena 👋 I'm not sure which product to choose. Can you recommend one?" data-en="Message on WhatsApp">Escribir por WhatsApp</a>
-      <a class="btn btn-ghost" href="https://www.instagram.com/ilbeautyacademy_/" target="_blank" rel="noopener">Instagram @ilbeautyacademy_</a>
+    <p data-en="Message Lorena and she'll recommend the right product. Lorena Salazar is a California-licensed manicurist and the academy's instructor.">Escríbele a Lorena y te recomienda. Lorena Salazar es manicurista con licencia de California e instructora de la academia.</p>
+    <div class="hero-btns">
+      <a class="btn btn-wa js-wa" href="https://wa.me/19253908288" target="_blank" rel="noopener" data-wa-es="Hola Lorena 👋 No sé qué producto elegir. ¿Me recomiendas?" data-wa-en="Hi Lorena 👋 I'm not sure which product to choose. Can you recommend one?"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg><span data-en="Message on WhatsApp">Escribir por WhatsApp</span></a>
+      <a class="btn btn-line" href="https://www.instagram.com/ilbeautyacademy_/" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-ig"/></svg>@ilbeautyacademy_</a>
     </div>
   </div>
 </section>
 
 </main>
 
-<div class="bf-sticky" role="region" aria-label="Pedir">
-  <span class="bf-sticky-txt" data-en="IL Beauty Shop">Tienda IL Beauty</span>
-  <a class="bf-sticky-btn js-wa" href="https://wa.me/19253908288" target="_blank" rel="noopener" data-wa-es="Hola Lorena 👋 Quiero pedir productos Legacy Nails. ¿Me ayudas?" data-wa-en="Hi Lorena 👋 I'd like to order Legacy Nails products. Can you help me?" data-en="Order on WhatsApp">Pedir por WhatsApp</a>
-</div>
-
-<button type="button" class="cart-fab" id="cart-fab" hidden aria-haspopup="dialog"><span aria-hidden="true">🛒</span><span id="cart-fab-t">Carrito</span><b id="cart-count">0</b></button>
+<!-- CARRITO -->
 <div class="cart" id="cart" hidden role="dialog" aria-modal="true" aria-labelledby="cart-title">
   <div class="cart-bg" data-close></div>
   <aside class="cart-panel">
-    <div class="cart-head"><h2 id="cart-title">Tu carrito</h2><button type="button" class="cart-x" data-close aria-label="Cerrar">×</button></div>
+    <div class="cart-head"><h2 id="cart-title">Tu carrito</h2><button type="button" class="cart-x" data-close aria-label="Cerrar"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button></div>
     <div class="cart-body" id="cart-items"></div>
     <div class="cart-foot" id="cart-foot"></div>
   </aside>
@@ -448,196 +534,15 @@ fbq('track','PageView');
   </div>
 </footer>
 
-<!-- La lista de productos, precios y entrega está en /tienda/productos.js -->
-<script src="/tienda/productos.js?v=1"></script>
-<script>
-/* Dibuja las tarjetas a partir de /tienda/productos.js (no hace falta tocar esto para cambiar precios) */
-(function(){
-  var WA = 'https://wa.me/19253908288?text=';
-  function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
-  function money(n){return '$' + (Number.isInteger(n) ? n : n.toFixed(2));}
-  function msg(p){
-    if (p.cat === 'kit') return ['Hola Lorena 👋 Soy alumna de ' + p.curso + ' y quiero el ' + p.nombre + '.',
-                                  "Hi Lorena 👋 I'm a " + p.curso_en + ' student and I want the ' + p.name_en + '.'];
-    if (p.cat === 'encargo') return ['Hola Lorena 👋 Quiero encargar: ' + p.nombre + ' (' + money(p.precio) + '). ¿Cuánto tarda en llegar?',
-                                     "Hi Lorena 👋 I'd like to special-order: " + p.name_en + ' (' + money(p.precio) + '). How long does it take?'];
-    return ['Hola Lorena 👋 Quiero pedir: ' + p.nombre + ' (' + money(p.precio) + '). ¿Lo tienes disponible?',
-            "Hi Lorena 👋 I'd like to order: " + p.name_en + ' (' + money(p.precio) + '). Is it available?'];
-  }
-  function card(p){
-    var m = msg(p), isKit = p.cat === 'kit', isEnc = p.cat === 'encargo';
-    var online = p.disponible && p.enLinea !== false;
-    var img = p.foto ? '<img src="' + esc(p.foto) + '" alt="' + esc(p.nombre) + '" loading="lazy"/>'
-                     : '<div class="p-ph"><small>Legacy Nails</small><b data-en="' + esc(esc(p.name_en)) + '">' + esc(p.nombre) + '</b></div>';
-    var flag = isKit ? '<span class="p-flag" data-en="Student price">Precio alumna</span>' : (isEnc ? '<span class="p-flag" data-en="Special order">Por encargo</span>' : '');
-    var price;
-    if (!p.disponible) price = '<span class="p-out" data-en="Sold out – ask us">Agotado – pregúntanos</span>';
-    else if (isKit && p.alumna != null) price = '<s>' + money(p.precio) + '</s><strong>' + money(p.alumna) + '</strong><span class="p-tag" data-en="student">alumna</span>';
-    else price = '<strong>' + money(p.precio) + '</strong>';
-    var btn = isEnc ? ['Encargar por WhatsApp', 'Order on WhatsApp'] : ['Pedir por WhatsApp', 'Order on WhatsApp'];
-    var add = online ? '<button type="button" class="p-add" data-add="' + esc(p.id) + '" data-en="Add to cart">Agregar al carrito</button>' : '';
-    return '<article class="p-card">' +
-      '<div class="p-img">' + img + flag + '</div>' +
-      '<div class="p-body">' +
-        '<h3 data-en="' + esc(esc(p.name_en)) + '">' + esc(p.nombre) + '</h3>' +
-        '<p class="p-desc" data-en="' + esc(esc(p.desc_en)) + '">' + esc(p.desc) + '</p>' +
-        '<div class="p-price">' + price + '</div>' + add +
-        '<a class="p-btn js-wa' + (online ? ' p-btn-2' : '') + '" href="' + WA + encodeURIComponent(m[0]) + '" target="_blank" rel="noopener" data-wa-es="' + esc(m[0]) + '" data-wa-en="' + esc(m[1]) + '" data-en="' + esc(btn[1]) + '">' + btn[0] + '</a>' +
-        '<span class="p-sms" data-en="or &lt;a href=&quot;sms:+19253908288&quot;&gt;send a text&lt;/a&gt;">o <a href="sms:+19253908288">envía un texto</a></span>' +
-      '</div></article>';
-  }
-  var T = window.TIENDA;
-  var grids = {navidad:'grid-navidad', kit:'grid-kits', alumna:'grid-alumna', encargo:'grid-encargo', clienta:'grid-clienta'};
-  var html = {};
-  T.PRODUCTOS.forEach(function(p){ html[p.cat] = (html[p.cat] || '') + card(p); });
-  Object.keys(grids).forEach(function(c){ var el = document.getElementById(grids[c]); if (el) el.innerHTML = html[c] || ''; });
-  if (!T.MOSTRAR_NAVIDAD) { var x = document.getElementById('regalos'); if (x) x.remove(); }
-})();
-</script>
+<!-- La lista de productos, categorías y entrega está en /tienda/productos.js -->
+<script src="/tienda/productos.js?v=2"></script>
 <script>
 /* Cerrar menú móvil al tocar un enlace */
 document.querySelectorAll('.nav-links a').forEach(function(a){a.addEventListener('click',function(){document.getElementById('navtog').checked=false;});});
 </script>
 <script src="/lang.js?v=16"></script>
+<script src="/tienda/tienda.js?v=1"></script>
 <script>
-/* Carrito y pago en línea con Stripe */
-(function(){
-  var T = window.TIENDA, E = T.ENTREGA, KEY = 'il-cart';
-  var byId = {}; T.PRODUCTOS.forEach(function(p){ byId[p.id] = p; });
-  function en(){ return document.documentElement.lang === 'en'; }
-  function t(es, eng){ return en() ? eng : es; }
-  function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
-  function money(c){ return '$' + (c / 100).toFixed(2); }
-  function okItem(p){ return p && p.disponible && p.enLinea !== false && !(p.cat === 'navidad' && !T.MOSTRAR_NAVIDAD); }
-
-  var cart = [], entrega = 'recoger', zip = '', busy = false, err = '';
-  try { var raw = JSON.parse(localStorage.getItem(KEY) || '[]'); if (Array.isArray(raw)) cart = raw.filter(function(x){ return x && okItem(byId[x.id]) && x.qty > 0; }).map(function(x){ return {id:x.id, qty:Math.min(20, Math.floor(x.qty))}; }); } catch(e) {}
-  function save(){ try { localStorage.setItem(KEY, JSON.stringify(cart)); } catch(e) {} }
-  function count(){ return cart.reduce(function(a, x){ return a + x.qty; }, 0); }
-  function subtotal(){ return cart.reduce(function(a, x){ return a + Math.round(byId[x.id].precio * 100) * x.qty; }, 0); }
-  function name(p){ return en() ? p.name_en : p.nombre; }
-
-  var fab = document.getElementById('cart-fab'), box = document.getElementById('cart'),
-      items = document.getElementById('cart-items'), foot = document.getElementById('cart-foot');
-
-  function waOrder(){
-    var lines = cart.map(function(x){ var p = byId[x.id]; return '• ' + x.qty + ' × ' + (en() ? p.name_en : p.nombre) + ' (' + money(Math.round(p.precio*100)) + ')'; }).join('\n');
-    var how = entrega === 'domicilio' ? t('Entrega a domicilio, código postal ' + zip, 'Home delivery, ZIP ' + zip) : t('Recoger en el salón', 'Pickup at the salon');
-    var txt = t('Hola Lorena 👋 Quiero pedir:\n', "Hi Lorena 👋 I'd like to order:\n") + lines + '\n' + t('Total: ', 'Total: ') + money(subtotal()) + '\n' + how;
-    return 'https://wa.me/19253908288?text=' + encodeURIComponent(txt);
-  }
-
-  function render(){
-    var n = count();
-    fab.hidden = n === 0;
-    document.getElementById('cart-count').textContent = n;
-    document.getElementById('cart-fab-t').textContent = t('Carrito', 'Cart');
-    document.getElementById('cart-title').textContent = t('Tu carrito', 'Your cart');
-    if (!n) {
-      items.innerHTML = '<p class="cart-empty">' + t('Tu carrito está vacío.', 'Your cart is empty.') + '</p>';
-      foot.innerHTML = ''; return;
-    }
-    items.innerHTML = cart.map(function(x){
-      var p = byId[x.id];
-      return '<div class="c-line"><div class="c-name">' + esc(name(p)) + '</div><div class="c-sum">' + money(Math.round(p.precio*100) * x.qty) + '</div>' +
-        '<div class="c-qty"><button type="button" data-dec="' + p.id + '" aria-label="' + t('Quitar uno', 'Remove one') + '">−</button><span>' + x.qty + '</span><button type="button" data-inc="' + p.id + '" aria-label="' + t('Agregar uno', 'Add one') + '">+</button></div>' +
-        '<button type="button" class="c-del" data-del="' + p.id + '">' + t('Quitar', 'Remove') + '</button></div>';
-    }).join('');
-    var sub = subtotal(), min = Math.round(E.minimo * 100), canDeliver = sub >= min;
-    if (!canDeliver && entrega === 'domicilio') entrega = 'recoger';
-    var faltan = canDeliver ? '' : t('Te faltan ' + money(min - sub) + ' para entrega a domicilio.', money(min - sub) + ' more for home delivery.');
-    foot.innerHTML =
-      '<div class="c-row"><span>Subtotal</span><strong>' + money(sub) + '</strong></div>' +
-      '<label class="c-opt"><input type="radio" name="entrega" value="recoger"' + (entrega === 'recoger' ? ' checked' : '') + '/><span>' + t('Recoger en el salón', 'Pick up at the salon') + '<small>5065 Deer Valley Rd, Suite 205, Antioch · ' + t('gratis', 'free') + '</small></span></label>' +
-      '<label class="c-opt' + (canDeliver ? '' : ' off') + '"><input type="radio" name="entrega" value="domicilio"' + (entrega === 'domicilio' ? ' checked' : '') + (canDeliver ? '' : ' disabled') + '/><span>' + t('Entrega a domicilio', 'Home delivery') +
-        '<small>' + t('Desde ' + money(min) + ' · ' + E.zonas, 'From ' + money(min) + ' · ' + E.zonas) + (E.costo ? ' · ' + money(Math.round(E.costo*100)) : ' · ' + t('gratis', 'free')) + (faltan ? '<br/>' + faltan : '') + '</small></span></label>' +
-      (entrega === 'domicilio' ? '<input class="c-zip" id="c-zip" inputmode="numeric" maxlength="5" autocomplete="postal-code" placeholder="' + t('Tu código postal', 'Your ZIP code') + '" value="' + esc(zip) + '"/>' : '') +
-      '<p class="c-note">' + t('Los precios no incluyen sales tax. Pago seguro con Stripe: tarjeta, Apple Pay o Google Pay.', 'Prices do not include sales tax. Secure payment with Stripe: card, Apple Pay or Google Pay.') + '</p>' +
-      (err ? '<p class="c-err" role="alert">' + err + '</p>' : '') +
-      '<button type="button" class="c-pay" id="c-pay"' + (busy ? ' disabled' : '') + '>' + (busy ? t('Abriendo pago…', 'Opening checkout…') : t('Pagar ', 'Pay ') + money(sub)) + '</button>' +
-      '<a class="c-wa" href="' + waOrder() + '" target="_blank" rel="noopener">' + t('o envía este pedido por WhatsApp', 'or send this order on WhatsApp') + '</a>';
-  }
-
-  function open(){ box.hidden = false; document.body.style.overflow = 'hidden'; var x = box.querySelector('.cart-x'); if (x) x.focus(); }
-  function close(){ box.hidden = true; document.body.style.overflow = ''; }
-  function add(id){
-    var p = byId[id]; if (!okItem(p)) return;
-    var line = cart.filter(function(x){ return x.id === id; })[0];
-    if (line) line.qty = Math.min(20, line.qty + 1); else cart.push({id:id, qty:1});
-    err = ''; save(); render();
-  }
-
-  document.addEventListener('click', function(e){
-    var a = e.target.closest('[data-add]');
-    if (a) {
-      add(a.getAttribute('data-add'));
-      a.classList.add('added'); a.textContent = t('✓ Agregado', '✓ Added');
-      setTimeout(function(){ a.classList.remove('added'); a.textContent = t('Agregar al carrito', 'Add to cart'); }, 1400);
-      return;
-    }
-    if (e.target.closest('#cart-fab')) { open(); return; }
-    if (e.target.closest('[data-close]')) { close(); return; }
-    var b;
-    if ((b = e.target.closest('[data-inc]'))) { cart.forEach(function(x){ if (x.id === b.getAttribute('data-inc')) x.qty = Math.min(20, x.qty + 1); }); save(); render(); return; }
-    if ((b = e.target.closest('[data-dec]'))) { cart.forEach(function(x){ if (x.id === b.getAttribute('data-dec')) x.qty -= 1; }); cart = cart.filter(function(x){ return x.qty > 0; }); save(); render(); return; }
-    if ((b = e.target.closest('[data-del]'))) { cart = cart.filter(function(x){ return x.id !== b.getAttribute('data-del'); }); save(); render(); return; }
-    if (e.target.closest('#c-pay')) { pay(); }
-  });
-  document.addEventListener('change', function(e){
-    if (e.target.name === 'entrega') { entrega = e.target.value; err = ''; render(); }
-  });
-  document.addEventListener('input', function(e){
-    if (e.target.id === 'c-zip') zip = e.target.value.replace(/\D/g, '').slice(0, 5);
-  });
-  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !box.hidden) close(); });
-
-  function pay(){
-    if (busy || !cart.length) return;
-    if (entrega === 'domicilio' && E.zips.indexOf(zip) < 0) {
-      err = t('Por ahora solo entregamos en ' + E.zonas + '. Revisa tu código postal o elige recoger en el salón.', 'For now we only deliver in ' + E.zonas + '. Check your ZIP code or choose pickup.');
-      render(); return;
-    }
-    busy = true; err = ''; render();
-    fetch('/api/checkout', {method:'POST', headers:{'Content-Type':'application/json'},
-      body: JSON.stringify({items: cart, entrega: entrega, zip: zip, lang: en() ? 'en' : 'es'})})
-      .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ return {ok: r.ok, status: r.status, j: j}; }); })
-      .then(function(x){
-        if (x.ok && x.j.url) { location.href = x.j.url; return; }
-        busy = false;
-        if (x.j.error === 'not_configured') err = t('El pago en línea estará disponible muy pronto. Mientras tanto, envía tu pedido por WhatsApp aquí abajo.', 'Online payment is coming soon. In the meantime, send your order on WhatsApp below.');
-        else if (x.j.error === 'zip') err = t('Ese código postal está fuera de nuestra zona de entrega.', 'That ZIP code is outside our delivery area.');
-        else if (x.j.error === 'min_delivery') err = t('La entrega a domicilio es para compras desde ' + money(Math.round(E.minimo*100)) + '.', 'Home delivery is for orders of ' + money(Math.round(E.minimo*100)) + ' or more.');
-        else err = t('No pudimos abrir el pago. Intenta de nuevo o envía tu pedido por WhatsApp.', "We couldn't open checkout. Try again or send your order on WhatsApp.");
-        render();
-      })
-      .catch(function(){ busy = false; err = t('Sin conexión. Intenta de nuevo o envía tu pedido por WhatsApp.', 'No connection. Try again or send your order on WhatsApp.'); render(); });
-  }
-
-  /* Regreso desde Stripe */
-  var q = new URLSearchParams(location.search).get('pago'), banner = document.getElementById('pay-banner');
-  function showBanner(){
-    if (q === 'ok') { banner.className = 't-banner ok'; banner.textContent = t('¡Gracias por tu compra! 💛 Recibirás tu recibo por correo y te escribiremos para coordinar la entrega o recogida.', 'Thank you for your purchase! 💛 You will get your receipt by email and we will message you to arrange pickup or delivery.'); banner.hidden = false; }
-    else if (q === 'cancelado') { banner.className = 't-banner warn'; banner.textContent = t('El pago no se completó. Tu carrito sigue guardado.', 'Payment was not completed. Your cart is still saved.'); banner.hidden = false; }
-  }
-  if (q === 'ok') { cart = []; save(); }
-  if (q === 'ok' || q === 'cancelado') { try { var u = new URL(location.href); u.searchParams.delete('pago'); u.searchParams.delete('session_id'); history.replaceState(null, '', u); } catch(e) {} }
-  showBanner();
-  render();
-  document.querySelectorAll('.lang-switch button').forEach(function(b){ b.addEventListener('click', function(){ setTimeout(function(){ render(); showBanner(); }, 0); }); });
-})();
-</script>
-<script>
-/* Mensajes de WhatsApp en el idioma elegido */
-(function(){
-  function setWa(){
-    var en = document.documentElement.lang === 'en';
-    document.querySelectorAll('.js-wa').forEach(function(a){
-      a.setAttribute('href', 'https://wa.me/19253908288?text=' + encodeURIComponent(a.getAttribute(en ? 'data-wa-en' : 'data-wa-es')));
-    });
-  }
-  setWa();
-  document.querySelectorAll('.lang-switch button').forEach(function(b){ b.addEventListener('click', function(){ setTimeout(setWa, 0); }); });
-})();
 document.addEventListener('click', function (e) {
   var a = e.target.closest('a[href*="wa.me"], a[href*="whatsapp.com"], a[href^="sms:"]');
   if (!a || typeof fbq !== 'function') return;
