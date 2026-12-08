@@ -69,6 +69,8 @@
     for (var i = 0; i < vs.length; i++) if (p.fotos_var && p.fotos_var[vs[i]]) return { src: p.fotos_var[vs[i]], v: vs[i] };
     return null;
   }
+  // Miniatura de 400 px para pantallas pequeñas; la foto de 1200 px solo cuando hace falta
+  function srcset(src) { return src && src.indexOf('img=') >= 0 && src.indexOf('&s=t') < 0 ? ' srcset="' + esc(src) + '&s=t 400w, ' + esc(src) + ' 1200w" sizes="(max-width:860px) 46vw, 280px"' : ''; }
   function thumbOf(src) { return src && src.indexOf('img=') >= 0 && src.indexOf('&s=t') < 0 ? src + '&s=t' : src; }
   // Precio en tarjeta: regular para todas; con beneficio verificado se muestra el precio de alumna (mismas reglas del servidor)
   function priceHtml(p) {
@@ -87,7 +89,7 @@
     var src = photoFor(p, picked[p.id]), vp = !src && !picked[p.id] ? varPhoto(p) : null;
     if (vp) src = vp.src;
     var img = src
-      ? '<img src="' + esc(src) + '" alt="' + esc(nm(p) + (vp ? ' · ' + vp.v : '')) + '" width="600" height="600" loading="lazy" decoding="async"/>' + (vp ? '<span class="pc-vlab">' + L('Foto: ', 'Photo: ') + esc(vp.v) + '</span>' : '')
+      ? '<img src="' + esc(src) + '"' + srcset(src) + ' alt="' + esc(nm(p) + (vp ? ' · ' + vp.v : '')) + '" width="600" height="600" loading="lazy" decoding="async"/>' + (vp ? '<span class="pc-vlab">' + L('Foto: ', 'Photo: ') + esc(vp.v) + '</span>' : '')
       : '<div class="pc-ph">' + icon(c.icono) + '<small>' + esc(brand(p) || 'IL Beauty') + '</small></div>';
     var vars = '';
     if (p.variantes && p.variantes.length && !out) {
@@ -264,6 +266,7 @@
             '<div class="pd-card">' + icon('truck') + '<div><b>' + L('Entrega local gratis desde $' + T.ENTREGA.minimo, 'Free local delivery from $' + T.ENTREGA.minimo) + '</b><span>' + esc(L(T.ENTREGA.zonas, T.ENTREGA.zonas_en)) + '</span></div></div>' +
           '</div>' +
           (stuBox ? '<div class="pd-stu">' + icon('cap') + '<div><b>' + (s ? L('Beneficio de alumna activo', 'Student benefit active') : L('Precio especial para alumnas', 'Special student pricing')) + '</b><span>' + (s ? L('Tus precios de alumna ya se muestran aplicados.', 'Your student prices are already applied.') : stuBox + ' ' + L('Se aplica después de verificar tu código en el carrito.', 'Applied after verifying your code in the cart.')) + '</span></div>' + (s ? icon('check') : '<button type="button" class="c-link" id="promo-stu">' + L('Verificar', 'Verify') + '</button>') + '</div>' : '') +
+          (navigator.share ? '<button type="button" class="pd-share" id="pd-share">' + icon('arrow') + L('Compartir producto', 'Share product') + '</button>' : '') +
           '<a class="pd-ask js-pd-wa" href="https://wa.me/' + WA + '?text=' + encodeURIComponent(L('Hola Lorena 👋 Tengo una pregunta sobre ' + p.nombre, 'Hi Lorena 👋 I have a question about ' + (p.name_en || p.nombre))) + '" target="_blank" rel="noopener">' + icon('wa') + L('¿Dudas? Pregúntale a Lorena por WhatsApp', 'Questions? Ask Lorena on WhatsApp') + '</a>' +
         '</div>' +
       '</div>' +
@@ -274,6 +277,7 @@
     if (META) META.content = (ds(p) || nm(p)) + ' · ' + L('Recoge en Antioch, CA o entrega local gratis desde $', 'Pick up in Antioch, CA or free local delivery from $') + T.ENTREGA.minimo + '.';
   }
   function route(scroll) {
+    setTimeout(fab, 0);
     var cartOn = !VISTA && /[?&]carrito=1/.test(location.search);
     document.body.classList.toggle('v-cart', cartOn); $('#cartv').hidden = !cartOn;
     if (cartOn) { renderCart(); document.title = L('Tu carrito', 'Your cart') + ' | IL Beauty Academy'; if (scroll) window.scrollTo(0, 0); }
@@ -287,6 +291,13 @@
     } else if (!cartOn) {
       pd.id = null; document.title = HOME_TITLE; if (META) META.content = HOME_DESC;
     }
+  }
+  function fab() {
+    var f = $('#wa-fab'); if (!f) return;
+    var p = pd.id && prod(pd.id);
+    var m = p ? L('Hola Lorena 👋 Tengo una pregunta sobre ' + p.nombre, 'Hi Lorena 👋 I have a question about ' + (p.name_en || p.nombre)) : L('Hola Lorena 👋 Tengo una pregunta sobre la tienda.', 'Hi Lorena 👋 I have a question about the shop.');
+    f.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(m);
+    f.setAttribute('aria-label', L('Escribir por WhatsApp', 'Message on WhatsApp'));
   }
   function navTo(url, scroll) { try { history.pushState(null, '', url); } catch (e) { location.href = url; return; } route(scroll); }
   window.addEventListener('popstate', function () { route(false); });
@@ -540,6 +551,7 @@
       if (!(pp.fotos_var && pp.fotos_var[vv])) { var fs = gallery(pp), keep = -1; fs.forEach(function (f, i) { if (keep < 0 && !f.v) keep = i; }); pd.img = keep >= 0 ? keep : null; }
       renderPdp(); renderGrid(); return;
     }
+    if (t.closest('#pd-share')) { var sp = prod(pd.id); navigator.share({ title: nm(sp), text: nm(sp) + ' · IL Beauty Academy', url: location.origin + pUrl(sp.id) }).catch(function () {}); return; }
     if (t.closest('#pd-add')) {
       var ap = prod(pd.id);
       if (ap.variantes && ap.variantes.length && !picked[pd.id]) { pd.err = L('Elige una opción', 'Choose an option'); renderPdp(); var fb = $('.pd-vars button'); if (fb) fb.focus(); return; }
@@ -654,7 +666,7 @@
     $$('.js-wa').forEach(function (a) { a.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(a.getAttribute(en() ? 'data-wa-en' : 'data-wa-es')); });
     renderAll();
   }
-  function renderAll() { renderCats(); renderFeat(); renderPromos(); renderSeason(); renderChips(); renderGrid(); renderCart(); if (pd.id) renderPdp(); }
+  function renderAll() { fab(); renderCats(); renderFeat(); renderPromos(); renderSeason(); renderChips(); renderGrid(); renderCart(); if (pd.id) renderPdp(); }
   $$('.lang-switch button').forEach(function (b) { b.addEventListener('click', function () { setTimeout(renderLang, 0); }); });
 
 
