@@ -537,8 +537,8 @@ fbq('track','ViewContent',{content_name:'Acrílico Básico',content_category:'Cu
       <p class="bf-deposit" data-en="💳 Save your spot with &lt;strong&gt;$200&lt;/strong&gt;. Pay the rest no later than your second class.">💳 Separa tu cupo con <strong>$200</strong>. El resto lo pagas a más tardar en tu segunda clase.</p>
 
       <div class="bf-flex bf-start">
-        <div class="bf-start-top"><strong data-en="📅 Starts Monday, February 15, 2027">📅 Inicia el lunes 15 de febrero de 2027</strong><span data-en="Max. 4 per group · Limited spots">Máx. 4 por grupo · Cupos limitados</span></div>
-        <div class="bf-sched">
+        <div class="bf-start-top" data-live="start"><strong data-en="📅 Starts Monday, February 15, 2027">📅 Inicia el lunes 15 de febrero de 2027</strong><span data-en="Limited spots">Cupos limitados</span></div>
+        <div class="bf-sched" data-live="sched">
           <div class="bf-sched-opt"><strong data-en="Group 1 · February">Grupo 1 · Febrero</strong><span data-en="Mon 15 · Tue 16 · Wed 17">Lun 15 · Mar 16 · Mié 17</span></div>
           <div class="bf-sched-opt"><strong data-en="Group 2 · February">Grupo 2 · Febrero</strong><span data-en="Fri 19 · Sat 20 · Sun 21">Vie 19 · Sáb 20 · Dom 21</span></div>
         </div>
@@ -766,8 +766,8 @@ fbq('track','ViewContent',{content_name:'Acrílico Básico',content_category:'Cu
     </div>
     <div class="reveal">
       <details class="faq"><summary>¿Necesito experiencia previa? <span class="plus">+</span></summary><div class="ans">No. El curso es para principiantes y también para quienes ya hacen uñas y quieren perfeccionar su técnica.</div></details>
-      <details class="faq"><summary>¿Cuándo empieza el curso? <span class="plus">+</span></summary><div class="ans" data-en="Monday, February 15, 2027. There are two groups of up to 4 people: Group 1 on Monday 15, Tuesday 16 and Wednesday 17; Group 2 on Friday 19, Saturday 20 and Sunday 21 February. Limited spots.">El lunes 15 de febrero de 2027. Hay dos grupos de máximo 4 personas: Grupo 1 el lunes 15, martes 16 y miércoles 17; Grupo 2 el viernes 19, sábado 20 y domingo 21 de febrero. Cupos limitados.</div></details>
-      <details class="faq"><summary data-en="How many students per group? &lt;span class=&quot;plus&quot;&gt;+&lt;/span&gt;">¿Cuántas alumnas hay por grupo? <span class="plus">+</span></summary><div class="ans" data-en="Up to 4 people per group, so you get close attention. Spots are limited.">Máximo 4 personas por grupo, para que tengas atención cercana. Los cupos son limitados.</div></details>
+      <details class="faq"><summary>¿Cuándo empieza el curso? <span class="plus">+</span></summary><div class="ans" data-live="faq-dates" data-en="Monday, February 15, 2027. There are two groups: Group 1 on Monday 15, Tuesday 16 and Wednesday 17; Group 2 on Friday 19, Saturday 20 and Sunday 21 February. Limited spots.">El lunes 15 de febrero de 2027. Hay dos grupos: Grupo 1 el lunes 15, martes 16 y miércoles 17; Grupo 2 el viernes 19, sábado 20 y domingo 21 de febrero. Cupos limitados.</div></details>
+      <details class="faq"><summary data-en="How many students per group? &lt;span class=&quot;plus&quot;&gt;+&lt;/span&gt;">¿Cuántas alumnas hay por grupo? <span class="plus">+</span></summary><div class="ans" data-en="We work in small groups so you get close attention. Spots are limited; when you enroll online you can see the spots left in each group.">Trabajamos en grupos pequeños para que tengas atención cercana. Los cupos son limitados; al inscribirte en línea ves los cupos disponibles de cada grupo.</div></details>
       <details class="faq"><summary>¿Cuánto duran las clases? <span class="plus">+</span></summary><div class="ans" data-en="3 classes of 5 hours each on consecutive days, plus 1 extra practice day at the academy with your own model. We schedule that day around your model’s availability, within the 4 weeks of the course (until March 14). If you can’t do consecutive days, you can take 1 class per week; the day depends on course availability.">3 clases de 5 horas cada una en días seguidos, más 1 día extra de práctica en la academia con tu propia modelo. Ese día lo agendamos según la disponibilidad de tu modelo, dentro de las 4 semanas del curso (hasta el 14 de marzo). Si no puedes en días seguidos, puedes tomar 1 clase por semana; el día depende de la disponibilidad del curso.</div></details>
       <details class="faq"><summary>¿Qué incluye? <span class="plus">+</span></summary><div class="ans" data-en="20 hours of class and practice. Basic professional kit, theory and practice guide, materials on loan during class, certificate of participation, coffee break and 1 month of follow-up support. Bonus: professional nail photography, photo editing and your own professional website.">20 horas de clase y práctica. Kit básico profesional, guía teórica y práctica, material prestable durante las clases, certificado de participación, coffee break y acompañamiento posterior durante 1 mes. Bonus: fotografía profesional para uñas, edición de fotografías y tu página web profesional.</div></details>
       <details class="faq"><summary data-en="Do I need to bring a model? &lt;span class=&quot;plus&quot;&gt;+&lt;/span&gt;">¿Tengo que llevar modelo? <span class="plus">+</span></summary><div class="ans" data-en="Only for the extra practice day.">Solo para el día extra de práctica.</div></details>
@@ -845,7 +845,7 @@ document.querySelectorAll('.nav-links a').forEach(function(a){a.addEventListener
 })();
 </script>
 <script src="/lang.js?v=17"></script>
-<script src="/cursos/inscripcion.js?v=2"></script>
+<script src="/cursos/inscripcion.js?v=3"></script>
 <script src="/reviews-live.js?v=1"></script>
 <script>
 document.addEventListener('click', function (e) {
