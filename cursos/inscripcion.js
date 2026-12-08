@@ -43,6 +43,17 @@
     '.ins-msg{font-size:.8rem;padding:.7rem .9rem;margin-top:.8rem;background:#fbf1dc;color:#6b4b00}' +
     '.ins-msg.bad{background:#fbe9e4;color:#a3361b}' +
     '.ins-wa{display:block;text-align:center;font-size:.74rem;margin-top:.8rem;color:var(--ink-soft,#4a4438)}' +
+    '[data-live=sched] .bf-sched-opt span{white-space:normal}' +
+    '.bf-sched-opt .lv-h{display:block;font-size:.78rem;color:var(--ink-soft,#4a4438)}' +
+    '.bf-sched-opt .lv-seat{display:block;font-size:.72rem;font-weight:600;color:var(--gold-deep,#9c7823);margin-top:.15rem}' +
+    '.bf-sched-opt.lv-full{opacity:.55}' +
+    '.lv-pol{margin:-.8rem 0 1.4rem;max-width:520px;font-size:.82rem}' +
+    '.lv-pol summary{cursor:pointer;color:var(--gold-deep,#9c7823);font-weight:600;list-style:none;display:inline-flex;align-items:center;gap:.35rem;min-height:44px}' +
+    '.lv-pol summary::-webkit-details-marker{display:none}' +
+    '.lv-pol summary:after{content:"+";font-weight:400}' +
+    '.lv-pol[open] summary:after{content:"−"}' +
+    '.lv-pol div{white-space:pre-wrap;line-height:1.6;color:var(--ink-soft,#4a4438);background:#fff;border:1px solid var(--line,rgba(20,17,13,.12));padding:.8rem .9rem;max-height:260px;overflow:auto}' +
+    '.lv-list{margin:.4rem 0 0;padding-left:1.1rem}.lv-list li{margin:.2rem 0}' +
     '@media (max-width:600px){.ins-panel{padding:1.3rem 1.05rem}.ins-panel h3{font-size:1.5rem}}';
   var styleEl = document.createElement('style'); styleEl.textContent = css; document.head.appendChild(styleEl);
 
@@ -57,8 +68,36 @@
   function load() {
     return fetch('/api/academia?curso=' + encodeURIComponent(curso) + '&lang=' + lang(), { cache: 'no-store' })
       .then(function (r) { return r.json(); })
-      .then(function (j) { info = j; render(); })
+      .then(function (j) { info = j; live(); render(); })
       .catch(function () { info = null; render(); });
+  }
+
+  function seatsTxt(n) { return n <= 0 ? L('Grupo lleno', 'Group full') : (n === 1 ? L('Queda 1 cupo', '1 spot left') : L('Quedan ' + n + ' cupos', n + ' spots left')); }
+
+  /* Fechas, grupos, horarios, cupos y política: siempre desde Neon. Si no hay grupos, se deja el texto de la página. */
+  function live() {
+    var ses = info && info.ok && info.sesiones || [];
+    if (ses.length) {
+      var q = function (k) { return document.querySelector('[data-live="' + k + '"]'); };
+      var start = q('start');
+      if (start) start.innerHTML = '<strong>📅 ' + (ses.length > 1 ? L('Próximos grupos', 'Upcoming groups') : L('Próximo grupo', 'Next group')) + '</strong><span>' + L('Cupos limitados', 'Limited spots') + '</span>';
+      var sched = q('sched');
+      if (sched) sched.innerHTML = ses.map(function (s) {
+        return '<div class="bf-sched-opt' + (s.disponibles <= 0 ? ' lv-full' : '') + '"><strong>' + esc(s.nombre) + '</strong><span>' + esc(s.fechas) + '</span>' +
+          (s.horario ? '<span class="lv-h">' + esc(s.horario) + '</span>' : '') + '<span class="lv-seat">' + seatsTxt(s.disponibles) + '</span></div>';
+      }).join('');
+      var fc = q('fc-start');
+      if (fc) fc.innerHTML = '<strong>' + L('Próximo grupo', 'Next group') + '</strong><span>' + esc(ses[0].fechas) + '</span>';
+      var fq = q('faq-dates');
+      if (fq) fq.innerHTML = L('Estos son los grupos disponibles:', 'These are the available groups:') + '<ul class="lv-list">' + ses.map(function (s) {
+        return '<li><strong>' + esc(s.nombre) + '</strong>: ' + esc(s.fechas) + (s.horario ? ' · ' + esc(s.horario) : '') + ' · ' + seatsTxt(s.disponibles) + '</li>';
+      }).join('') + '</ul>' + L('Si no puedes en días seguidos, puedes tomar 1 clase por semana; el día depende de la disponibilidad del curso.', 'If you can’t do consecutive days, you can take 1 class per week; the day depends on course availability.');
+    }
+    var dep = document.querySelector('.bf-deposit'), pol = document.getElementById('lv-pol');
+    if (dep && info && info.politica) {
+      if (!pol) { pol = document.createElement('details'); pol.id = 'lv-pol'; pol.className = 'lv-pol'; dep.parentNode.insertBefore(pol, dep.nextSibling); }
+      pol.innerHTML = '<summary>' + L('Ver política de pagos y cancelación', 'See payment and cancellation policy') + '</summary><div>' + esc(info.politica) + '</div>';
+    } else if (pol) pol.remove();
   }
 
   function avail() { return info && info.ok && info.pagos && info.sesiones && info.sesiones.some(function (s) { return s.disponibles > 0; }); }
@@ -69,12 +108,23 @@
     if (!avail()) { box.hidden = true; if (opener) opener.remove(); return; }
     if (!opener) {
       opener = document.createElement('button');
-      opener.type = 'button'; opener.id = 'ins-opener'; opener.className = 'btn btn-dark ins-open';
-      opener.onclick = function () { st.open = true; render(); setTimeout(function () { box.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 30); };
+      opener.type = 'button'; opener.id = 'ins-opener'; opener.className = 'btn btn-gold ins-open';
+      opener.onclick = openPanel;
       if (ctas) ctas.insertBefore(opener, ctas.firstChild); else box.parentNode.insertBefore(opener, box);
+      // WhatsApp sigue disponible como opción secundaria
+      if (ctas) Array.prototype.forEach.call(ctas.querySelectorAll('a.btn-gold'), function (a) { a.classList.remove('btn-gold'); a.classList.add('btn-ghost'); });
+      // Los demás botones de "Aparta con $200" llevan a la inscripción en línea (con ambas opciones de pago)
+      Array.prototype.forEach.call(document.querySelectorAll('a.btn-gold[href*="wa.me"]'), function (a) {
+        if (a.closest('.bf-ctas') === ctas || a.previousElementSibling && a.previousElementSibling.classList.contains('ins-jump')) return;
+        var b = document.createElement('button'); b.type = 'button'; b.className = a.className + ' ins-jump'; b.onclick = openPanel;
+        a.parentNode.insertBefore(b, a); a.classList.remove('btn-gold'); a.classList.add('btn-ghost');
+      });
     }
+    var sticky = document.querySelector('.bf-sticky-btn');
+    if (sticky) { sticky.textContent = L('Inscríbete en línea', 'Enroll online'); sticky.onclick = function (ev) { ev.preventDefault(); openPanel(); }; }
+    Array.prototype.forEach.call(document.querySelectorAll('.ins-jump'), function (b) { b.textContent = L('Inscríbete en línea', 'Enroll online'); });
     var c = info.curso;
-    opener.textContent = c.deposito_cents ? L('Inscríbete en línea · aparta con ' + money(c.deposito_cents), 'Enroll online · reserve with ' + money(c.deposito_cents)) : L('Inscríbete y paga en línea', 'Enroll and pay online');
+    opener.textContent = L('Inscríbete en línea', 'Enroll online');
     box.hidden = !st.open;
     if (!st.open) return;
     if (!c.deposito_cents) st.plan = 'completo';
@@ -130,6 +180,8 @@
     check();
   }
 
+  function openPanel() { st.open = true; render(); setTimeout(function () { box.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 30); }
+
   var ERR = {
     full: ['Ese grupo acaba de llenarse. Elige otro grupo.', 'That group just filled up. Please choose another.'],
     session: ['Ese grupo ya no está disponible. Elige otro.', 'That group is no longer available. Please choose another.'],
@@ -176,4 +228,29 @@
 
   // Cambio de idioma: se recargan textos, fechas y política en el idioma elegido
   new MutationObserver(function () { load(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+})();
+
+/* Página /cursos/: la línea de cada curso toma el próximo grupo desde Neon (si no hay grupos, queda el texto actual). */
+(function () {
+  'use strict';
+  var subs = document.querySelectorAll('[data-sub]');
+  if (!subs.length || !window.fetch) return;
+  var orig = [];
+  function L(es, en) { return document.documentElement.lang === 'en' ? en : es; }
+  function run() {
+    Array.prototype.forEach.call(subs, function (el, i) {
+      if (orig[i] == null) orig[i] = el.textContent;
+      fetch('/api/academia?curso=' + encodeURIComponent(el.getAttribute('data-sub')) + '&lang=' + L('es', 'en'), { cache: 'no-store' })
+        .then(function (r) { return r.json(); })
+        .then(function (j) {
+          var s = j && j.ok && j.sesiones && j.sesiones[0];
+          if (!s) return;
+          var parts = orig[i].split(' · ').filter(function (p) { return !/^Inicia /.test(p.trim()); });
+          parts.splice(Math.max(0, parts.length - 1), 0, L('Próximo grupo: ', 'Next group: ') + s.fechas);
+          el.textContent = parts.join(' · ');
+        }).catch(function () { /* queda el texto de la página */ });
+    });
+  }
+  run();
+  new MutationObserver(run).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 })();
