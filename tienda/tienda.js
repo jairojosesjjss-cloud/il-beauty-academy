@@ -193,6 +193,8 @@
   /* ---------- Página de producto ---------- */
   var pd = { id: null, img: 0, qty: 1, err: '' };
   var HOME_TITLE = document.title, META = document.querySelector('meta[name="description"]'), HOME_DESC = META ? META.content : '';
+  var HOME_TITLE_EN = 'Legacy Nails professional products in Antioch, CA | IL Beauty Academy', HOME_DESC_EN = 'Professional nail supplies: Legacy Nails gels, acrylics, treatments and kits. Pick up at IL Beauty Academy in Antioch, CA, or get free local delivery on orders of $50+.';
+  function homeMeta() { document.title = L(HOME_TITLE, HOME_TITLE_EN); if (META) META.content = L(HOME_DESC, HOME_DESC_EN); }
   function curId() { try { return new URLSearchParams(location.search).get('p'); } catch (e) { return null; } }
   function gallery(p) {
     var v = picked[p.id], f = (p.fotos || []).slice();
@@ -289,7 +291,7 @@
       renderPdp();
       if (scroll) window.scrollTo(0, 0);
     } else if (!cartOn) {
-      pd.id = null; document.title = HOME_TITLE; if (META) META.content = HOME_DESC;
+      pd.id = null; homeMeta();
     }
   }
   function fab() {
@@ -655,6 +657,7 @@
 
   /* ---------- Idioma ---------- */
   function renderLang() {
+    if (/[?&]carrito=/.test(location.search)) document.title = L('Tu carrito', 'Your cart') + ' | IL Beauty Academy'; else if (!pd.id) homeMeta();
     $('#q').placeholder = L('Buscar productos', 'Search products');
     $('#chips').setAttribute('aria-label', L('Filtrar por categoría', 'Filter by category'));
     $('#f-price').setAttribute('aria-label', L('Precio', 'Price'));

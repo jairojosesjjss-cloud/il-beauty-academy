@@ -122,7 +122,7 @@ fbq('track','PageView');
 <!-- CARRITO (/tienda/?carrito=1) -->
 <section class="cartv" id="cartv" hidden aria-labelledby="cart-title">
   <div class="wrap">
-    <h1 class="cv-h display"><svg class="ico" aria-hidden="true"><use href="#i-bag"/></svg><span id="cart-title">Tu carrito</span></h1>
+    <h2 class="cv-h display"><svg class="ico" aria-hidden="true"><use href="#i-bag"/></svg><span id="cart-title">Tu carrito</span></h2>
     <div class="cv-grid">
       <div class="cv-main">
         <div class="cv-box" id="cart-items"></div>
@@ -299,8 +299,8 @@ fbq('track','PageView');
 
 <!-- La lista base de productos, categorías y entrega está en /tienda/productos.js; los precios y existencias vienen de la base de datos -->
 <script src="/tienda/productos.js?v=3"></script>
-<script src="/lang.js?v=16"></script>
-<script src="/tienda/tienda.js?v=6"></script>
+<script src="/lang.js?v=18"></script>
+<script src="/tienda/tienda.js?v=8"></script>
 <script>
 document.addEventListener('click', function (e) {
   var a = e.target.closest('a[href*="wa.me"], a[href*="whatsapp.com"], a[href^="sms:"]');
