@@ -543,3 +543,23 @@ body.cart-empty-on .cv-sum{display:none;}
   .cartv .c-del{grid-area:del;}
   .cv-sum{padding:1.2rem 1rem;}
 }
+
+/* ---------- Celular: acceso rápido y detalles ---------- */
+.wa-fab{display:none;position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:150;width:56px;height:56px;border-radius:999px;background:var(--wa);color:#fff;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(21,128,61,.35);}
+.wa-fab .ico{width:28px;height:28px;stroke-width:1.7;}
+.pd-share{display:inline-flex;align-items:center;gap:.5rem;margin:1rem 1.2rem 0 0;background:none;border:0;font:600 .86rem 'Montserrat',sans-serif;color:var(--ink);cursor:pointer;min-height:44px;}
+.pd-share .ico{transform:rotate(-45deg);width:18px;height:18px;}
+@media (max-width:860px){
+  .wa-fab{display:flex;}
+  body.v-cart .wa-fab{display:none;}
+  body.v-pdp .wa-fab{bottom:calc(88px + env(safe-area-inset-bottom));}
+  html{scroll-padding-top:calc(var(--shh) + 8px);}
+  .sh-search input{font-size:16px;}
+  .c-in{font-size:16px;}
+  .pc-add{min-height:46px;}
+  .chips button{min-height:42px;}
+  .hero-btns .btn{width:100%;}
+  .close .hero-btns .btn{width:100%;}
+  .sf{padding-bottom:5.5rem;}
+}
+.c-link{min-height:44px;}
