@@ -119,6 +119,20 @@ fbq('track','PageView');
 <!-- PÁGINA DE PRODUCTO (/tienda/?p=<id>) -->
 <section class="pdp" id="pdp" hidden aria-live="polite"></section>
 
+<!-- CARRITO (/tienda/?carrito=1) -->
+<section class="cartv" id="cartv" hidden aria-labelledby="cart-title">
+  <div class="wrap">
+    <h1 class="cv-h display"><svg class="ico" aria-hidden="true"><use href="#i-bag"/></svg><span id="cart-title">Tu carrito</span></h1>
+    <div class="cv-grid">
+      <div class="cv-main">
+        <div class="cv-box" id="cart-items"></div>
+        <div class="cv-actions" id="cv-actions"></div>
+      </div>
+      <aside class="cv-sum" aria-label="Resumen del pedido"><h2 class="display" id="cv-sum-h">Resumen del pedido</h2><div id="cart-foot"></div></aside>
+    </div>
+  </div>
+</section>
+
 <!-- PORTADA -->
 <section class="hero" id="inicio">
   <div class="wrap hero-grid">
@@ -269,16 +283,6 @@ fbq('track','PageView');
 </section>
 
 </main>
-
-<!-- CARRITO -->
-<div class="cart" id="cart" hidden role="dialog" aria-modal="true" aria-labelledby="cart-title">
-  <div class="cart-bg" data-close></div>
-  <aside class="cart-panel">
-    <div class="cart-head"><h2 id="cart-title">Tu carrito</h2><button type="button" class="cart-x" data-close aria-label="Cerrar"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button></div>
-    <div class="cart-body" id="cart-items"></div>
-    <div class="cart-foot" id="cart-foot"></div>
-  </aside>
-</div>
 
 <footer class="sf">
   <div class="sf-in">

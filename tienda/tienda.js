@@ -274,14 +274,17 @@
     if (META) META.content = (ds(p) || nm(p)) + ' · ' + L('Recoge en Antioch, CA o entrega local gratis desde $', 'Pick up in Antioch, CA or free local delivery from $') + T.ENTREGA.minimo + '.';
   }
   function route(scroll) {
-    var id = VISTA ? null : curId(), on = !!id;
+    var cartOn = !VISTA && /[?&]carrito=1/.test(location.search);
+    document.body.classList.toggle('v-cart', cartOn); $('#cartv').hidden = !cartOn;
+    if (cartOn) { renderCart(); document.title = L('Tu carrito', 'Your cart') + ' | IL Beauty Academy'; if (scroll) window.scrollTo(0, 0); }
+    var id = VISTA || cartOn ? null : curId(), on = !!id;
     document.body.classList.toggle('v-pdp', on);
     $('#pdp').hidden = !on;
     if (on) {
       if (pd.id !== id) { pd = { id: id, img: null, qty: 1, err: '' }; }
       renderPdp();
       if (scroll) window.scrollTo(0, 0);
-    } else {
+    } else if (!cartOn) {
       pd.id = null; document.title = HOME_TITLE; if (META) META.content = HOME_DESC;
     }
   }
@@ -327,52 +330,68 @@
     b.textContent = n; b.hidden = !n;
     $('#open-cart').setAttribute('aria-label', L('Abrir carrito', 'Open cart') + (n ? ' (' + n + ')' : ''));
   }
+  function lineImg(p, v) {
+    // Foto de la línea: la de su variante o una general; nunca la de otra variante
+    var cf = (v && p.fotos_var && p.fotos_var[v]) || genPhoto(p);
+    return cf ? '<img src="' + esc(thumbOf(cf)) + '" alt="" width="96" height="96" loading="lazy"/>' : icon((catOf(p.categoria) || {icono: 'bag'}).icono);
+  }
   function renderCart() {
     renderCount();
-    $('#cart-title').textContent = L('Tu carrito', 'Your cart');
-    $$('#cart [data-close].cart-x').forEach(function (b) { b.setAttribute('aria-label', L('Cerrar', 'Close')); });
-    var box = $('#cart-items'), foot = $('#cart-foot');
+    var n = count();
+    $('#cart-title').textContent = L('Tu carrito', 'Your cart') + (n ? ' (' + n + ')' : '');
+    $('#cv-sum-h').textContent = L('Resumen del pedido', 'Order summary');
+    var box = $('#cart-items'), foot = $('#cart-foot'), act = $('#cv-actions');
+    document.body.classList.toggle('cart-empty-on', !st.items.length);
     if (!st.items.length) {
-      box.innerHTML = '<div class="cart-empty">' + icon('bag') + '<p>' + L('Tu carrito está vacío.', 'Your cart is empty.') + '</p><button type="button" class="btn btn-dark" data-close data-go="all">' + L('Explorar tienda', 'Shop now') + '</button></div>';
-      foot.innerHTML = ''; foot.hidden = true; return;
+      box.innerHTML = '<div class="cart-empty">' + icon('bag') + '<p>' + L('Tu carrito está vacío.', 'Your cart is empty.') + '</p><a class="btn btn-dark" href="/tienda/" data-home>' + L('Explorar la tienda', 'Shop now') + '</a></div>';
+      foot.innerHTML = ''; act.innerHTML = ''; return;
     }
-    foot.hidden = false;
-    box.innerHTML = st.items.map(function (it, i) {
-      var p = prod(it.id);
-      // Foto de la línea: la de su variante o una general; nunca la de otra variante
-      var gen = (p.fotos || []).filter(function (f) { return !f.v; })[0];
-      var cf = (it.v && p.fotos_var && p.fotos_var[it.v]) || (gen && gen.src) || (!(p.fotos || []).length ? p.foto : '');
-      if (cf && cf.indexOf('img=') >= 0 && cf.indexOf('&s=t') < 0) cf += '&s=t';
-      return '<div class="c-line" data-i="' + i + '"><div class="c-name">' + (cf ? '<img class="c-img" src="' + esc(cf) + '" alt="" width="48" height="48" loading="lazy">' : '') + esc(nm(p)) +
-        '<small>' + (it.v ? esc(it.v) + ' · ' : '') + (unitCents(p) < cents(p.precio) ? '<s>' + money(p.precio) + '</s> ' + money(unitPrice(p)) + ' · ' + L('precio alumna', 'student price') : money(unitPrice(p))) + (p.encargo ? ' · ' + L('por encargo', 'special order') : '') + (availFor(p, it.v) < it.qty ? ' · <b class="c-warn">' + L('solo quedan ', 'only ') + Math.max(0, availFor(p, it.v)) + L('', ' left') + '</b>' : '') + '</small></div>' +
-        '<div class="c-sum">' + money(unitPrice(p) * it.qty) + '</div>' +
-        '<div class="c-qty"><button type="button" data-q="-1" aria-label="' + L('Quitar uno', 'Remove one') + '">−</button><span>' + it.qty + '</span><button type="button" data-q="1" aria-label="' + L('Agregar uno', 'Add one') + '">+</button></div>' +
-        '<button type="button" class="c-del" data-del>' + L('Eliminar', 'Remove') + '</button></div>';
-    }).join('');
+    box.innerHTML = '<div class="cv-head" aria-hidden="true"><span>' + L('Producto', 'Product') + '</span><span>' + L('Precio', 'Price') + '</span><span>' + L('Cantidad', 'Quantity') + '</span><span>' + L('Subtotal', 'Subtotal') + '</span><span></span></div>' +
+      st.items.map(function (it, i) {
+        var p = prod(it.id), disc = unitCents(p) < cents(p.precio), max = Math.min(20, availFor(p, it.v));
+        return '<div class="c-line" data-i="' + i + '">' +
+          '<a class="c-im" href="' + pUrl(p.id) + '" data-pdp="' + esc(p.id) + '" tabindex="-1" aria-hidden="true">' + lineImg(p, it.v) + '</a>' +
+          '<div class="c-info"><a class="c-name" href="' + pUrl(p.id) + '" data-pdp="' + esc(p.id) + '">' + esc(nm(p)) + '</a>' +
+            (it.v ? '<span class="c-var">' + L('Opción: ', 'Option: ') + esc(it.v) + '</span>' : '') +
+            (p.encargo ? '<small>' + L('Por encargo', 'Special order') + '</small>' : '') +
+            (availFor(p, it.v) < it.qty ? '<small class="c-warn">' + L('Solo quedan ', 'Only ') + Math.max(0, availFor(p, it.v)) + L('', ' left') + '</small>' : '') + '</div>' +
+          '<div class="c-unit"><span class="c-lbl">' + L('Precio', 'Price') + '</span>' + (disc ? '<s>' + money(p.precio) + '</s>' : '') + '<b>' + money(unitPrice(p)) + '</b>' + (disc ? '<span class="tag">' + L('Alumna', 'Student') + '</span>' : '') + '</div>' +
+          '<div class="c-qty qty" role="group" aria-label="' + L('Cantidad', 'Quantity') + '"><button type="button" data-q="-1" aria-label="' + L('Quitar uno', 'Remove one') + '">' + icon('minus') + '</button><span>' + it.qty + '</span><button type="button" data-q="1" aria-label="' + L('Agregar uno', 'Add one') + '"' + (it.qty >= max ? ' disabled' : '') + '>' + icon('plus') + '</button></div>' +
+          '<div class="c-sum"><span class="c-lbl">' + L('Subtotal', 'Subtotal') + '</span>' + money(unitPrice(p) * it.qty) + '</div>' +
+          '<button type="button" class="c-del" data-del aria-label="' + L('Eliminar ', 'Remove ') + esc(nm(p)) + '">' + icon('trash') + '</button></div>';
+      }).join('');
+    act.innerHTML = '<a class="cv-link" href="/tienda/" data-home>' + icon('left') + L('Seguir comprando', 'Continue shopping') + '</a>' +
+      '<button type="button" class="cv-link" id="cv-empty">' + icon('trash') + L('Vaciar carrito', 'Empty cart') + '</button>';
 
-    var sub = subtotal(), min = T.ENTREGA.minimo, falt = min - sub;
+    var reg = regularCents(), subC = subtotalCents(), sub = subC / 100, min = T.ENTREGA.minimo, falt = min - sub;
     var prog = falt > 0
-      ? L('Te faltan <strong>' + money(falt) + '</strong> para entrega local', '<strong>' + money(falt) + '</strong> away from local delivery')
-      : L('Tu pedido califica para entrega local', 'Your order qualifies for local delivery');
+      ? L('Te faltan <strong>' + money(falt) + '</strong> para la entrega local gratis', '<strong>' + money(falt) + '</strong> away from free local delivery')
+      : L('¡Tu pedido califica para entrega local gratis!', 'Your order qualifies for free local delivery!');
     if (!minOk() && st.modo === 'entrega') st.modo = 'recoger';
     var err = '';
     if (st.modo === 'entrega' && st.zip.trim().length === 5 && !zipOk()) err = L('Por ahora solo entregamos en ' + T.ENTREGA.zonas + '. Puedes elegir recoger en Antioch.', 'For now we only deliver to ' + T.ENTREGA.zonas_en + '. You can choose pickup in Antioch.');
 
     foot.innerHTML =
-      (regularCents() > subtotalCents() ? '<div class="c-row c-disc"><span>' + L('Beneficio de alumna', 'Student benefit') + '</span><span>−' + money((regularCents() - subtotalCents()) / 100) + '</span></div>' : '') +
-      '<div class="c-row"><span>' + L('Subtotal', 'Subtotal') + '</span><strong>' + money(sub) + '</strong></div>' +
-      '<div class="c-prog">' + icon('truck') + '<span>' + prog + '</span></div>' +
-      '<div class="c-bar" aria-hidden="true"><i style="width:' + Math.min(100, sub / min * 100) + '%"></i></div>' +
-      '<label class="c-opt"><input type="radio" name="modo" value="recoger"' + (st.modo === 'recoger' ? ' checked' : '') + '/><span><b>' + L('Recoger en Antioch', 'Pickup in Antioch') + '</b><small>5065 Deer Valley Rd, Suite 205</small></span></label>' +
-      '<label class="c-opt' + (minOk() ? '' : ' off') + '"><input type="radio" name="modo" value="entrega"' + (st.modo === 'entrega' ? ' checked' : '') + (minOk() ? '' : ' disabled') + '/><span><b>' + L('Entrega local', 'Local delivery') + '</b><small>' + L('Compras desde $' + min + ' · ' + T.ENTREGA.zonas, 'Orders of $' + min + '+ · ' + T.ENTREGA.zonas_en) + '</small></span></label>' +
+      '<div class="c-row"><span>' + L('Subtotal (' + n + (n === 1 ? ' producto' : ' productos') + ')', 'Subtotal (' + n + (n === 1 ? ' item' : ' items') + ')') + '</span><span>' + money(reg / 100) + '</span></div>' +
+      (reg > subC ? '<div class="c-row c-disc"><span>' + icon('cap') + L('Descuento de alumna', 'Student discount') + '</span><span>−' + money((reg - subC) / 100) + '</span></div>' +
+        '<div class="c-row"><span>' + L('Subtotal con descuento', 'Subtotal after discount') + '</span><span>' + money(sub) + '</span></div>' : '') +
+      '<div class="c-row"><span>' + (st.modo === 'entrega' ? L('Entrega local', 'Local delivery') : L('Recogida en Antioch', 'Pickup in Antioch')) + '</span><span class="c-free">' + L('Gratis', 'Free') + '</span></div>' +
+      '<div class="c-row"><span>' + L('Impuestos (sales tax)', 'Sales tax') + '</span><span class="c-muted">' + L('Se calcula al pagar', 'Calculated at checkout') + '</span></div>' +
+      '<div class="c-row c-total"><span>' + L('Total', 'Total') + '<small>' + L('antes de impuestos', 'before tax') + '</small></span><strong>' + money(sub) + '</strong></div>' +
+      '<div class="c-deliv' + (falt > 0 ? '' : ' ok') + '"><div class="c-prog">' + icon(falt > 0 ? 'truck' : 'check') + '<span>' + prog + '</span></div>' +
+      '<div class="c-bar" role="progressbar" aria-valuemin="0" aria-valuemax="' + min + '" aria-valuenow="' + Math.min(min, sub).toFixed(2) + '" aria-label="' + L('Progreso hacia la entrega local gratis', 'Progress toward free local delivery') + '"><i style="width:' + Math.min(100, sub / min * 100) + '%"></i></div></div>' +
+      '<fieldset class="c-fs"><legend>' + L('¿Cómo lo recibes?', 'How do you want it?') + '</legend>' +
+      '<label class="c-opt"><input type="radio" name="modo" value="recoger"' + (st.modo === 'recoger' ? ' checked' : '') + '/><span><b>' + L('Recoger gratis en Antioch', 'Free pickup in Antioch') + '</b><small>5065 Deer Valley Rd, Suite 205 · ' + L('Lun–Sáb 9:00 AM – 5:00 PM', 'Mon–Sat 9:00 AM – 5:00 PM') + '</small></span></label>' +
+      '<label class="c-opt' + (minOk() ? '' : ' off') + '"><input type="radio" name="modo" value="entrega"' + (st.modo === 'entrega' ? ' checked' : '') + (minOk() ? '' : ' disabled') + '/><span><b>' + L('Entrega local gratis', 'Free local delivery') + '</b><small>' + L('Compras desde $' + min + ' · ' + T.ENTREGA.zonas, 'Orders of $' + min + '+ · ' + T.ENTREGA.zonas_en) + '</small></span></label>' +
       (st.modo === 'entrega' ? '<input class="c-in" id="c-zip" inputmode="numeric" maxlength="5" autocomplete="postal-code" placeholder="' + L('Código postal', 'ZIP code') + '" aria-label="' + L('Código postal', 'ZIP code') + '" value="' + esc(st.zip) + '"/>' : '') +
-      (err ? '<p class="c-err" role="alert">' + err + '</p>' : '') +
+      (st.modo === 'entrega' && zipOk() ? '<p class="c-okmsg">' + icon('check') + L('Entregamos en ese código postal.', 'We deliver to that ZIP code.') + '</p>' : '') +
+      (err ? '<p class="c-err" role="alert">' + err + '</p>' : '') + '</fieldset>' +
       '<input class="c-in" id="c-name" autocomplete="name" placeholder="' + L('Tu nombre (opcional)', 'Your name (optional)') + '" aria-label="' + L('Tu nombre (opcional)', 'Your name (optional)') + '" value="' + esc(st.nombre) + '"/>' +
       studentBlock() +
       payBlock() +
       '<a class="c-send" id="c-send" target="_blank" rel="noopener" href="#">' + icon('wa') + L('Enviar pedido por WhatsApp', 'Send order on WhatsApp') + '</a>' +
       '<p class="c-sms">' + L('¿Prefieres texto? ', 'Prefer text? ') + '<a id="c-sms" href="#">' + L('Envíalo por SMS', 'Send it by SMS') + '</a></p>' +
-      '<p class="c-note">' + (T.PAGO_EN_LINEA ? L('Por WhatsApp no se cobra nada aquí: te confirmamos impuestos, descuentos y total final.', 'On WhatsApp nothing is charged here: we confirm taxes, discounts and your final total.') : L('Tu pedido, impuestos, descuentos y total final se confirman por WhatsApp. No se cobra nada en esta página.', 'Your order, taxes, discounts and final total are confirmed on WhatsApp. Nothing is charged on this page.')) + '</p>';
+      '<p class="c-note">' + (T.PAGO_EN_LINEA ? L('Por WhatsApp o SMS no se cobra nada aquí: te confirmamos existencia, impuestos y total final.', 'On WhatsApp or SMS nothing is charged here: we confirm availability, taxes and your final total.') : L('Tu pedido, impuestos, descuentos y total final se confirman por WhatsApp. No se cobra nada en esta página.', 'Your order, taxes, discounts and final total are confirmed on WhatsApp. Nothing is charged on this page.')) + '</p>';
     updateLinks();
   }
   /* ---------- Beneficio de alumna (código personal + correo + verificación por correo) ---------- */
@@ -440,7 +459,7 @@
   function payBlock() {
     var b = onlineBlock(); if (b === null) return '';
     if (b) return '<p class="c-note">' + b + '</p>';
-    return '<button type="button" class="c-pay" id="c-pay"' + (paying ? ' disabled' : '') + '>' + icon('card') + (paying ? L('Abriendo pago seguro…', 'Opening secure checkout…') : L('Pagar con tarjeta', 'Pay by card') + ' · ' + money(subtotal())) + '</button>' +
+    return '<button type="button" class="c-pay" id="c-pay"' + (paying ? ' disabled' : '') + '>' + icon('lock') + (paying ? L('Abriendo pago seguro…', 'Opening secure checkout…') : L('Finalizar compra', 'Checkout') + ' · ' + money(subtotal())) + '</button>' +
       (payErr ? '<p class="c-err" role="alert">' + payErr + '</p>' : '') +
       '<p class="c-note c-secure">' + icon('lock') + L('Pago seguro procesado por Stripe. Tarjeta, Apple Pay y más opciones al pagar. El sales tax se calcula al pagar.', 'Secure payment processed by Stripe. Card, Apple Pay and more options at checkout. Sales tax is calculated at checkout.') +
       (st.alumna && !stu() ? ' ' + L('Sin verificar tu beneficio se cobra el precio regular.', 'Without verifying your benefit, the regular price applies.') : '') + '</p>' +
@@ -502,14 +521,14 @@
 
   /* ---------- Abrir / cerrar carrito ---------- */
   var lastFocus = null;
-  function openCart() { lastFocus = document.activeElement; renderCart(); $('#cart').hidden = false; document.body.style.overflow = 'hidden'; var x = $('#cart .cart-x'); if (x) x.focus(); }
-  function closeCart() { $('#cart').hidden = true; document.body.style.overflow = ''; if (lastFocus && lastFocus.focus) lastFocus.focus(); }
+  function openCart() { if (!document.body.classList.contains('v-cart')) navTo('/tienda/?carrito=1', true); var h = $('#cart-title'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); } }
+  function closeCart() { if (document.body.classList.contains('v-cart')) navTo('/tienda/', false); }
 
   /* ---------- Eventos ---------- */
   document.addEventListener('click', function (e) {
     var t = e.target;
     var pl = t.closest('[data-pdp]');
-    if (pl && !e.metaKey && !e.ctrlKey && !e.shiftKey && !VISTA) { e.preventDefault(); if (pl.closest('#cart')) closeCart(); navTo(pUrl(pl.getAttribute('data-pdp')), true); return; }
+    if (pl && !e.metaKey && !e.ctrlKey && !e.shiftKey && !VISTA) { e.preventDefault(); navTo(pUrl(pl.getAttribute('data-pdp')), true); return; }
     if (t.closest('[data-home]') && !e.metaKey && !e.ctrlKey) { e.preventDefault(); navTo("/tienda/", true); return; }
     var pq = t.closest('[data-pq]'); if (pq) { pd.qty = Math.max(1, pd.qty + +pq.getAttribute('data-pq')); renderPdp(); return; }
     var im = t.closest('[data-img]'); if (im) { pd.img = +im.getAttribute('data-img'); renderPdp(); return; }
@@ -531,11 +550,10 @@
       return;
     }
     var go2 = t.closest('[data-go]');
-    if (go2 && document.body.classList.contains('v-pdp')) { e.preventDefault(); history.pushState(null, '', '/tienda/'); route(false); }
+    if (go2 && (document.body.classList.contains('v-pdp') || document.body.classList.contains('v-cart'))) { e.preventDefault(); history.pushState(null, '', '/tienda/'); route(false); }
     var go = go2;
     if (go) {
       var g = go.getAttribute('data-go');
-      if (go.closest('#cart')) closeCart();
       closeMenu();
       if (g === 'alumnas' || g === 'promos') { e.preventDefault(); $(g === 'promos' ? '#promociones' : '#alumnas').scrollIntoView({behavior: 'smooth'}); return; }
       e.preventDefault(); setCat(g, true); return;
@@ -581,7 +599,7 @@
     if (t.closest('#sv-verify')) { svVerify(); return; }
     if (t.closest('#sv-back')) { sv.step = 'start'; sv.err = ''; renderCart(); return; }
     if (t.closest('#sv-off')) { st.stu = null; st.alumna = false; save(); renderAll(); return; }
-    if (t.closest('#cart [data-close]')) { closeCart(); return; }
+    if (t.closest('#cv-empty')) { if (window.confirm(L('¿Vaciar el carrito?', 'Empty your cart?'))) { st.items = []; st.att = null; save(); renderCart(); } return; }
     var line = t.closest('.c-line');
     if (line) {
       var it = st.items[+line.getAttribute('data-i')];
@@ -615,7 +633,7 @@
     }
   });
   $('#q').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); $('#q').blur(); $('#catalogo').scrollIntoView({behavior: 'smooth'}); } });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { if (!$('#cart').hidden) closeCart(); closeMenu(); } });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenu(); });
   /* Menú móvil */
   function openMenu() { $('#sh-drawer').hidden = false; $('#sh-menu').setAttribute('aria-expanded', 'true'); document.body.style.overflow = 'hidden'; var x = $('#sh-drawer [data-menu-close].sh-ico'); if (x) x.focus(); }
   function closeMenu() { var d = $('#sh-drawer'); if (!d || d.hidden) return; d.hidden = true; $('#sh-menu').setAttribute('aria-expanded', 'false'); document.body.style.overflow = ''; }
@@ -663,6 +681,6 @@
   // Al volver de un pago cancelado: se libera lo apartado y se abre el carrito
   if (/[?&]carrito=1/.test(location.search)) {
     if (st.att) { post({ action: 'cancel', attempt: st.att.id }, '/api/checkout').catch(function () {}); st.att = null; save(); }
-    openCart(); try { var u = new URL(location.href); u.searchParams.delete('carrito'); history.replaceState(null, '', u); } catch (e) {}
+    route(false);
   }
 })();
