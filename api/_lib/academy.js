@@ -275,6 +275,7 @@ async function emailData(db, e) {
 async function sendEmails(db, e, ref, kind) {
   const data = await emailData(db, e);
   data.tipo = kind;
+  if (/^\d+$/.test(String(ref))) { const pay = (await db.query('SELECT amount_cents FROM payments WHERE id = $1 AND enrollment_id = $2', [ref, e.id])).rows[0]; if (pay && pay.amount_cents > 0) data.monto_cents = pay.amount_cents; }
   const settings = await S.getSettings(db);
   const owner = settings.aviso_email || 'ilbeautyacademy.com@gmail.com';
   await M.sendOnce(db, 'enrollment_owner', e.id + ':' + ref, owner, M.T.enrollment_owner(data));
@@ -507,7 +508,12 @@ async function changeStatus(d, stripe, user, b) {
   await d.query(`UPDATE enrollment_links SET status = 'cancelled' WHERE enrollment_id = $1 AND status = 'open'`, [id]);
   await d.query(`UPDATE enrollments SET status = 'cancelled', updated_at = now() WHERE id = $1`, [id]);
   await audit(d, user, 'inscripcion_cancelada', id, { de: e.status, motivo: str(b.reason, 200) || null, pagado: e.pagado_cents });
-  return { ok: true };
+  // Aviso a la alumna solo si su inscripción estaba confirmada (no para intentos de pago sin terminar)
+  let email = 'skip';
+  if (['reserved', 'paid', 'review'].indexOf(e.status) >= 0) {
+    try { const x = await emailData(d, { ...e, status: 'cancelled' }); email = await M.sendOnce(d, 'enrollment_cancelled', id, e.email, M.T.enrollment_cancelled(x)); } catch (x) { console.error('correo cancelación', x && x.message); email = 'error'; }
+  }
+  return { ok: true, email };
 }
 
 async function moveSession(d, user, b) {
@@ -549,7 +555,12 @@ async function refund(d, stripe, user, b) {
     await tq('UPDATE enrollments SET pagado_cents = $2, status = $3, updated_at = now() WHERE id = $1', [id, pagado, status]);
     await tq('INSERT INTO audit_log (actor, action, entity, entity_id, data) VALUES ($1,$2,$3,$4,$5)', [user.username, 'reembolso', 'enrollment', String(id), JSON.stringify({ amount, pago: p.id, stripe: ref, cancelar: !!b.cancelar })]);
   });
-  return { ok: true, amount, stripe_refund: ref };
+  let email = 'error';
+  try {
+    const e2 = (await d.query('SELECT * FROM enrollments WHERE id = $1', [id])).rows[0];
+    email = await M.sendOnce(d, 'enrollment_refund', id + ':' + p.id + ':' + (prev + amount), e2.email, M.T.enrollment_refund(await emailData(d, e2), amount));
+  } catch (x) { console.error('correo reembolso curso', x && x.message); }
+  return { ok: true, amount, stripe_refund: ref, email };
 }
 
 async function benefit(d, user, b, helpers) {
@@ -568,7 +579,9 @@ async function benefit(d, user, b, helpers) {
   }
   await d.query('UPDATE enrollments SET student_id = $2 WHERE id = $1', [id, st.id]);
   await audit(d, user, 'beneficio_tienda', id, { student: st.id });
-  return { ok: true, student_id: Number(st.id), code: st.code };
+  let mailSt = 'error';
+  try { mailSt = await M.sendOnce(d, 'student_benefit', st.id + ':' + st.code, st.email, M.T.student_benefit({ nombre: st.nombre, email: st.email, code: st.code, pct: st.descuento_pct, kits: st.precios_kits, lang: e.lang })); } catch (x) { console.error('correo beneficio', x && x.message); }
+  return { ok: true, student_id: Number(st.id), code: st.code, email: mailSt };
 }
 
 async function adminAction(d, user, b, helpers) {

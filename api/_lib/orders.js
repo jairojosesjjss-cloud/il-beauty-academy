@@ -192,20 +192,19 @@ async function markPaid(db, orderId, s) {
 }
 
 // Dirección pública del sitio para las imágenes de los correos (Vercel la define en cada despliegue)
-function siteUrl() {
-  if (process.env.PUBLIC_SITE_URL) return process.env.PUBLIC_SITE_URL.replace(/\/$/, '');
-  if (process.env.VERCEL_ENV === 'production' && process.env.VERCEL_PROJECT_PRODUCTION_URL) return 'https://' + process.env.VERCEL_PROJECT_PRODUCTION_URL;
-  if (process.env.VERCEL_BRANCH_URL) return 'https://' + process.env.VERCEL_BRANCH_URL;
-  return null;
+const siteUrl = M.siteUrl;
+// Líneas del pedido con foto: la de su variante si existe, si no la principal del producto (miniatura)
+async function orderItems(db, orderId) {
+  const items = (await db.query(`SELECT oi.nombre, oi.variant, oi.qty, oi.unit_cents, oi.regular_cents, oi.rule,
+      (SELECT pi.id FROM product_images pi WHERE pi.product_id = oi.product_id AND (pi.variant IS NULL OR pi.variant = oi.variant) ORDER BY (pi.variant IS NULL), pi.orden, pi.id LIMIT 1) AS img
+    FROM order_items oi WHERE oi.order_id = $1 ORDER BY oi.id`, [orderId])).rows;
+  const site = siteUrl();
+  items.forEach((i) => { i.foto = i.img && site ? site + S.imgUrl(i.img, true) : null; });
+  return items;
 }
 async function sendOrderEmails(db, order) {
   if (!order) return;
-  // Foto de cada línea: la de su variante si existe, si no la principal del producto (miniatura)
-  const items = (await db.query(`SELECT oi.nombre, oi.variant, oi.qty, oi.unit_cents, oi.rule,
-      (SELECT pi.id FROM product_images pi WHERE pi.product_id = oi.product_id AND (pi.variant IS NULL OR pi.variant = oi.variant) ORDER BY (pi.variant IS NULL), pi.orden, pi.id LIMIT 1) AS img
-    FROM order_items oi WHERE oi.order_id = $1 ORDER BY oi.id`, [order.id])).rows;
-  const site = siteUrl();
-  items.forEach((i) => { i.foto = i.img && site ? site + S.imgUrl(i.img, true) : null; });
+  const items = await orderItems(db, order.id);
   if (order.student_id) {
     const st = (await db.query('SELECT nombre FROM students WHERE id = $1', [order.student_id])).rows[0];
     order.student_nombre = st && st.nombre;
@@ -214,6 +213,18 @@ async function sendOrderEmails(db, order) {
   const owner = settings.aviso_email || 'ilbeautyacademy.com@gmail.com';
   await M.sendOnce(db, 'order_owner', order.id, owner, M.T.order_owner(order, items));
   if (order.email) await M.sendOnce(db, 'order_customer', order.id, order.email, M.T.order_customer(order, items));
+}
+// Aviso a la clienta cuando el pedido está listo, va en camino o fue entregado (una sola vez por estado)
+async function sendStatusEmail(db, orderId, status) {
+  if (['ready', 'out_for_delivery', 'delivered'].indexOf(status) < 0) return 'skip';
+  const o = (await db.query('SELECT * FROM orders WHERE id = $1', [orderId])).rows[0];
+  if (!o || !o.email) return 'no_recipient';
+  return M.sendOnce(db, 'order_' + status, o.id, o.email, M.T.order_status(o, await orderItems(db, o.id), status));
+}
+async function sendRefundEmail(db, orderId, amount, full, ref) {
+  const o = (await db.query('SELECT * FROM orders WHERE id = $1', [orderId])).rows[0];
+  if (!o || !o.email) return 'no_recipient';
+  return M.sendOnce(db, 'order_refund', o.id + ':' + ref, o.email, M.T.order_refund(o, amount, full));
 }
 
 // Procesa eventos de sesiones de Checkout de la tienda (idempotente)
@@ -242,4 +253,4 @@ async function handleSessionEvent(db, stripe, type, s) {
   return { ignored: type };
 }
 
-module.exports = { stripeClient, createCheckout, cancelAttempt, handleSessionEvent, sendOrderEmails, sweepStale, markPaid };
+module.exports = { stripeClient, createCheckout, cancelAttempt, handleSessionEvent, sendOrderEmails, sendStatusEmail, sendRefundEmail, sweepStale, markPaid };

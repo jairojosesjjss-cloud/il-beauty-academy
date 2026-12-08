@@ -55,6 +55,11 @@
         });
       }, function () { throw { error: 'network' }; });
   }
+  // Resultado real del correo (nunca se dice "enviado" si Resend no lo aceptó)
+  function mailNote(r) {
+    var m = { sent: ' · correo enviado', duplicate: ' · el correo ya se había enviado antes', not_configured: ' · correo no configurado (no se envió)', error: ' · no se pudo enviar el correo', no_recipient: ' · sin correo de la clienta' };
+    return r && m[r.email] || '';
+  }
   function fail(e) { if (e && e.error === 'auth') return; toast(errMsg(e), true); }
 
   function dialog(html, onMount) {
@@ -227,7 +232,7 @@
       $$('[data-st]').forEach(function (b) {
         b.onclick = function () {
           var s = b.getAttribute('data-st');
-          var go2 = function (reason) { api('order_status', { id: o.id, status: s, reason: reason }).then(function () { toast('Estado actualizado'); render(); }).catch(fail); };
+          var go2 = function (reason) { api('order_status', { id: o.id, status: s, reason: reason }).then(function (r) { toast('Estado actualizado' + mailNote(r), r && (r.email === 'error' || r.email === 'not_configured')); render(); }).catch(fail); };
           if (s === 'review') dialog('<h3>Marcar para revisar</h3><div class="field"><label for="rr">Motivo</label><input id="rr" class="in" maxlength="200"></div><div class="btns"><button class="btn" data-ok>Guardar</button><button class="btn alt" data-close>Cancelar</button></div>',
             function (bg, close) { bg.querySelector('[data-ok]').onclick = function () { close(); go2(val('rr')); }; });
           else go2();
@@ -253,7 +258,7 @@
       bg.querySelector('[data-ok]').onclick = function () {
         var btn = this; btn.disabled = true;
         api('order_refund', { id: o.id, amount: val('ra'), method: val('rm') || undefined, restock: val('rk'), note: val('rn'), password: $('#rp').value })
-          .then(function (r) { close(); toast('Reembolso de ' + money(r.amount) + ' registrado'); render(); })
+          .then(function (r) { close(); toast('Reembolso de ' + money(r.amount) + ' registrado' + mailNote(r), r && (r.email === 'error' || r.email === 'not_configured')); render(); })
           .catch(function (e) { btn.disabled = false; fail(e); });
       };
     });
@@ -888,7 +893,7 @@
 
   /* ---------- Academia (se conecta en la etapa 4) ---------- */
   VIEWS.academia = function (arg) {
-    if (window.ILAcademy) return window.ILAcademy(arg, { api: api, shell: shell, esc: esc, ico: ico, money: money, dt: dt, day: day, toast: toast, fail: fail, dialog: dialog, confirmDlg: confirmDlg, go: go, val: val, $: $, $$: $$, histLine: histLine, render: render });
+    if (window.ILAcademy) return window.ILAcademy(arg, { api: api, shell: shell, esc: esc, ico: ico, money: money, dt: dt, day: day, toast: toast, mailNote: mailNote, fail: fail, dialog: dialog, confirmDlg: confirmDlg, go: go, val: val, $: $, $$: $$, histLine: histLine, render: render });
     shell('Academia', '<div class="empty">La sección de academia (cursos, fechas, cupos, inscripciones y pagos) se activa en la siguiente etapa.</div>');
   };
 

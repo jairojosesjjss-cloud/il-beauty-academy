@@ -175,7 +175,7 @@
       if (H.$('#lcp')) H.$('#lcp').onclick = function () { (navigator.clipboard ? navigator.clipboard.writeText(link.url) : Promise.reject()).then(function () { H.toast('Link copiado'); }, function () { H.toast('Cópialo manualmente'); }); };
       if (H.$('#lwa')) H.$('#lwa').href = 'https://wa.me/' + waNum(e.telefono) + '?text=' + encodeURIComponent('Hola ' + e.nombre.split(' ')[0] + ', aquí está el link para pagar el saldo de tu curso ' + c.nombre + ' (' + H.money(link.amount_cents) + '): ' + link.url);
       if (H.$('#rs')) H.$('#rs').onclick = function () { api('ac_resend', { id: e.id }).then(function () { H.toast('Confirmación enviada'); R(); }).catch(fail); };
-      if (H.$('#bn')) H.$('#bn').onclick = function () { api('ac_benefit', { id: e.id }).then(function (x) { H.toast('Beneficios activos · código ' + x.code); R(); }).catch(fail); };
+      if (H.$('#bn')) H.$('#bn').onclick = function () { api('ac_benefit', { id: e.id }).then(function (x) { H.toast('Beneficios activos · código ' + x.code + H.mailNote(x), x.email === 'error' || x.email === 'not_configured'); R(); }).catch(fail); };
       if (H.$('#mv')) H.$('#mv').onclick = function () {
         H.dialog('<h3>Cambiar de grupo</h3><div class="field"><label for="ms">Grupo</label><select id="ms" class="in">' + d.sessions.map(function (x) {
           return '<option value="' + x.id + '"' + (x.id === s.id ? ' selected' : '') + '>' + H.esc(x.nombre + ' · ' + x.fechas + ' (' + x.usados + '/' + x.capacidad + ')') + '</option>';
@@ -185,7 +185,7 @@
       };
       if (H.$('#cx')) H.$('#cx').onclick = function () {
         H.dialog('<h3>Cancelar inscripción</h3><p class="note warn">Se libera el cupo. ' + (e.pagado_cents > 0 ? 'Los pagos no se devuelven automáticamente: usa “Reembolsar” en cada pago si corresponde según la política.' : '') + '</p><div class="field"><label for="cr">Motivo</label><input id="cr" class="in" maxlength="200"></div><div class="btns"><button class="btn danger" data-ok>Cancelar inscripción</button><button class="btn alt" data-close>Volver</button></div>', function (bg, close) {
-          bg.querySelector('[data-ok]').onclick = function () { api('ac_status', { id: e.id, status: 'cancelled', reason: H.val('cr') }).then(function () { close(); H.toast('Inscripción cancelada'); R(); }).catch(fail); };
+          bg.querySelector('[data-ok]').onclick = function () { api('ac_status', { id: e.id, status: 'cancelled', reason: H.val('cr') }).then(function (x) { close(); H.toast('Inscripción cancelada' + H.mailNote(x), x && (x.email === 'error' || x.email === 'not_configured')); R(); }).catch(fail); };
         });
       };
       H.$$('[data-rf]').forEach(function (b) {
@@ -200,7 +200,7 @@
             bg.querySelector('[data-ok]').onclick = function () {
               var btn = this; btn.disabled = true;
               api('ac_refund', { id: e.id, payment_id: Number(b.getAttribute('data-rf')), amount: H.val('ra'), method: H.val('rm') || undefined, cancelar: H.val('rc'), note: H.val('rn'), password: H.$('#rp').value })
-                .then(function (x) { close(); H.toast('Reembolso de ' + H.money(x.amount) + ' registrado'); R(); }).catch(function (er) { btn.disabled = false; fail(er); });
+                .then(function (x) { close(); H.toast('Reembolso de ' + H.money(x.amount) + ' registrado' + H.mailNote(x), x.email === 'error' || x.email === 'not_configured'); R(); }).catch(function (er) { btn.disabled = false; fail(er); });
             };
           });
         };

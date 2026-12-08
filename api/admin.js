@@ -121,7 +121,9 @@ async function orderRefund(d, user, b) {
     }
     await tq('INSERT INTO audit_log (actor, action, entity, entity_id, data) VALUES ($1,$2,$3,$4,$5)', [user.username, 'reembolso', 'order', String(id), JSON.stringify({ amount, full, restock: !!b.restock, stripe: ref })]);
   });
-  return { ok: true, amount, full, stripe_refund: ref };
+  let email = 'error';
+  try { email = await O.sendRefundEmail(d, id, amount, full, refunded + amount); } catch (x) { console.error('correo reembolso', x && x.message); }
+  return { ok: true, amount, full, stripe_refund: ref, email };
 }
 
 /* ---------- Productos e inventario ---------- */
@@ -449,7 +451,10 @@ module.exports = async (req, res) => {
         if (!(MANUAL_NEXT[o.status] || []).includes(b.status)) return H.send(res, 400, { error: 'transition' });
         await d.query('UPDATE orders SET status = $2, updated_at = now(), review_reason = CASE WHEN $2 = \'review\' THEN COALESCE($3, review_reason) ELSE review_reason END WHERE id = $1', [int(b.id), b.status, str(b.reason, 200) || null]);
         await A.audit(d, u, 'estado', 'order', b.id, { de: o.status, a: b.status });
-        return H.send(res, 200, { ok: true });
+        // Aviso a la clienta (listo, en camino, entregado). Se informa el resultado real del envío.
+        let email = 'skip';
+        try { email = await O.sendStatusEmail(d, int(b.id), b.status); } catch (x) { console.error('correo estado', x && x.message); email = 'error'; }
+        return H.send(res, 200, { ok: true, email });
       }
       case 'order_note': {
         await d.query('UPDATE orders SET notes = $2, updated_at = now() WHERE id = $1', [int(b.id), str(b.notes, 1000) || null]);
