@@ -39,7 +39,7 @@
   var cats = T.CATEGORIAS.filter(function (c) { return T.MOSTRAR_NAVIDAD || c.id !== 'regalos'; });
 
   /* ---------- Estado ---------- */
-  var filt = { cat: 'all', price: 'all', avail: false, q: '' };
+  var filt = { cat: 'all', price: 'all', avail: false, q: '', sort: 'rel' };
   var picked = {}; // variante elegida por producto
   var st = { items: [], modo: 'recoger', zip: '', nombre: '', alumna: false, curso: '' };
   try { var saved = JSON.parse(localStorage.getItem(KEY) || 'null'); if (saved && saved.items) st = Object.assign(st, saved); } catch (e) {}
@@ -48,47 +48,102 @@
   function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
 
   /* ---------- Tarjeta de producto ---------- */
+  // Marca solo cuando se conoce: Legacy Nails (geles, acrílico, cuidado) o IL Beauty Academy (kits y sets propios)
+  function brand(p) {
+    if (p.categoria === 'kits' || p.categoria === 'regalos') return 'IL Beauty Academy';
+    if (p.categoria === 'geles' || p.categoria === 'acrilico' || p.categoria === 'cuidado') return 'Legacy Nails';
+    return '';
+  }
+  // Foto general (sin variante) o la de la variante elegida; nunca la de otra variante
+  function genPhoto(p) {
+    var f = p.fotos || [];
+    if (!f.length) return p.foto || '';
+    var g = f.filter(function (x) { return !x.v; })[0];
+    return g ? g.src : '';
+  }
+  function photoFor(p, v) { return (v && p.fotos_var && p.fotos_var[v]) || genPhoto(p) || ''; }
+  // Si el producto solo tiene fotos de variantes, la tarjeta muestra la de una variante con su nombre (sin elegirla)
+  function varPhoto(p) {
+    var vs = p.variantes || [];
+    for (var i = 0; i < vs.length; i++) if (p.fotos_var && p.fotos_var[vs[i]]) return { src: p.fotos_var[vs[i]], v: vs[i] };
+    return null;
+  }
+  function thumbOf(src) { return src && src.indexOf('img=') >= 0 && src.indexOf('&s=t') < 0 ? src + '&s=t' : src; }
+  // Precio en tarjeta: regular para todas; con beneficio verificado se muestra el precio de alumna (mismas reglas del servidor)
+  function priceHtml(p) {
+    var reg = cents(p.precio), u = unitCents(p);
+    if (u < reg) return '<div class="pc-price"><s>' + money(p.precio) + '</s>' + money(u / 100) + ' <span class="tag">' + L('Alumna', 'Student') + '</span></div>';
+    return '<div class="pc-price">' + money(p.precio) + '</div>' +
+      (p.alumna != null && !stu() ? '<div class="pc-stu">' + L('Alumnas verificadas: ', 'Verified students: ') + money(p.alumna) + '</div>' : '');
+  }
   function card(p) {
     var c = catOf(p.categoria) || {icono: 'bag'};
     var out = isOut(p);
     var badge = out ? '<span class="pc-badge">' + L('Agotado', 'Sold out') + '</span>'
-      : p.alumna ? '<span class="pc-badge gold">' + L('Precio alumna', 'Student price') + '</span>'
-      : p.encargo ? '<span class="pc-badge">' + L('Por encargo', 'Special order') + '</span>' : '';
-    var src = (picked[p.id] && p.fotos_var && p.fotos_var[picked[p.id]]) || p.foto;
+      : p.encargo ? '<span class="pc-badge">' + L('Por encargo', 'Special order') + '</span>'
+      : p.alumna != null ? '<span class="pc-badge gold">' + L('Precio alumna', 'Student price') + '</span>' : '';
+    var src = photoFor(p, picked[p.id]), vp = !src && !picked[p.id] ? varPhoto(p) : null;
+    if (vp) src = vp.src;
     var img = src
-      ? '<img src="' + esc(src) + '" alt="' + esc(nm(p)) + '" width="600" height="600" loading="lazy" decoding="async"/>'
-      : '<div class="pc-ph">' + icon(c.icono) + '</div>';
+      ? '<img src="' + esc(src) + '" alt="' + esc(nm(p) + (vp ? ' · ' + vp.v : '')) + '" width="600" height="600" loading="lazy" decoding="async"/>' + (vp ? '<span class="pc-vlab">' + L('Foto: ', 'Photo: ') + esc(vp.v) + '</span>' : '')
+      : '<div class="pc-ph">' + icon(c.icono) + '<small>' + esc(brand(p) || 'IL Beauty') + '</small></div>';
     var vars = '';
     if (p.variantes && p.variantes.length && !out) {
       vars = '<div class="pc-var" role="group" aria-label="' + L('Opciones', 'Options') + '">' + p.variantes.map(function (v) {
         return '<button type="button" data-var="' + esc(v) + '" aria-pressed="' + (picked[p.id] === v) + '">' + esc(v) + '</button>';
       }).join('') + '</div><div class="pc-hint" hidden>' + L('Elige una opción', 'Choose an option') + '</div>';
     }
-    var price = out ? '<span class="pc-out">' + L('Agotado – pregúntanos', 'Sold out – ask us') + '</span>'
-      : p.alumna ? '<div class="pc-price"><s>' + money(p.precio) + '</s>' + money(p.alumna) + ' <small>' + L('alumna', 'student') + '</small></div>'
-      : '<div class="pc-price">' + money(p.precio) + '</div>';
+    var price = out ? '<span class="pc-out">' + L('Agotado – pregúntanos', 'Sold out – ask us') + '</span>' : priceHtml(p);
     var btn;
     if (out) {
       var msg = L('Hola Lorena 👋 ¿Cuándo vuelve a estar disponible ' + p.nombre + '?', 'Hi Lorena 👋 When will ' + (p.name_en || p.nombre) + ' be back in stock?');
       btn = '<a class="pc-add alt" href="https://wa.me/' + WA + '?text=' + encodeURIComponent(msg) + '" target="_blank" rel="noopener">' + icon('wa') + L('Preguntar', 'Ask us') + '</a>';
     } else {
       var needs = p.variantes && p.variantes.length && !picked[p.id];
-      btn = '<button type="button" class="pc-add" data-add>' + (needs ? L('Seleccionar opciones', 'Select options') : L('Agregar al carrito', 'Add to cart')) + '</button>';
+      btn = '<button type="button" class="pc-add" data-add>' + (needs ? L('Seleccionar opciones', 'Select options') : icon('bag') + L('Agregar al carrito', 'Add to cart')) + '</button>';
     }
+    var b = brand(p);
     return '<article class="pc" data-id="' + esc(p.id) + '"><div class="pc-img">' + img + badge + '</div><div class="pc-body">' +
-      '<span class="pc-brand">' + (p.categoria === 'kits' ? 'IL Beauty Academy' : 'Legacy Nails') + '</span>' +
+      (b ? '<span class="pc-brand">' + esc(b) + '</span>' : '') +
       '<h3 class="pc-name">' + esc(nm(p)) + '</h3>' + (ds(p) ? '<p class="pc-desc">' + esc(ds(p)) + '</p>' : '') + vars +
       '<div class="pc-foot">' + price + btn + '</div></div></article>';
   }
 
   /* ---------- Categorías, temporada, catálogo ---------- */
+  // Producto cuya foto representa mejor cada categoría (si tiene foto oficial)
+  var CAT_PH = { geles: 'smart-builder-gel', acrilico: 'monomero', cuidado: 'hydrating-cream' };
+  function inCat(c) { return T.PRODUCTOS.filter(function (p) { return p.categoria === c.id && visible(p); }); }
+  function liveCats() { return cats.filter(function (c) { return inCat(c).length; }); }
   function renderCats() {
-    $('#cats').innerHTML = cats.map(function (c) {
-      var n = T.PRODUCTOS.filter(function (p) { return p.categoria === c.id; }).length;
+    $('#cats').innerHTML = liveCats().map(function (c) {
+      var list = inCat(c), n = list.length, ph = '';
+      var pref = prod(CAT_PH[c.id]); if (pref && visible(pref)) ph = genPhoto(pref) || (varPhoto(pref) || {}).src || '';
+      for (var i = 0; i < list.length && !ph; i++) ph = genPhoto(list[i]) || (varPhoto(list[i]) || {}).src || '';
+      ph = ph || c.foto;
       return '<button type="button" class="cat" data-cat="' + c.id + '"><span class="cat-img">' +
-        (c.foto ? '<img src="' + esc(c.foto) + '" alt="" width="300" height="300" loading="lazy"/>' : icon(c.icono)) +
+        (ph ? '<img src="' + esc(thumbOf(ph)) + '" alt="" width="400" height="400" loading="lazy" decoding="async"/>' : icon(c.icono)) +
         '</span><b>' + esc(catName(c)) + '</b><small>' + n + ' ' + (n === 1 ? L('producto', 'product') : L('productos', 'products')) + '</small></button>';
     }).join('');
+  }
+  // Destacados: productos disponibles con foto oficial (no es un ranking de ventas)
+  function renderFeat() {
+    var list = T.PRODUCTOS.filter(function (p) { return visible(p) && p.categoria !== 'regalos' && !isOut(p) && (genPhoto(p) || varPhoto(p)); });
+    if (list.length < 4) list = list.concat(T.PRODUCTOS.filter(function (p) { return visible(p) && p.categoria !== 'regalos' && !isOut(p) && list.indexOf(p) < 0; })).slice(0, 8);
+    $('#destacados').hidden = !list.length;
+    $('#grid-feat').innerHTML = list.slice(0, 10).map(card).join('');
+    railState();
+  }
+  function railState() {
+    var t = $('#grid-feat'); if (!t) return;
+    var pv = $('.rail-btn.prev'), nx = $('.rail-btn.next');
+    pv.disabled = t.scrollLeft < 8; nx.disabled = t.scrollLeft + t.clientWidth >= t.scrollWidth - 8;
+  }
+  // Promociones: precios de kits para alumnas y entrega local, siempre desde la base de datos
+  function renderPromos() {
+    var kits = T.PRODUCTOS.filter(function (p) { return p.categoria === 'kits' && p.alumna != null && visible(p) && p.disponible !== false; });
+    $('#kit-prices').innerHTML = kits.map(function (p) { return '<li><span>' + esc(nm(p)) + '</span><span><s>' + money(p.precio) + '</s><b>' + money(p.alumna) + '</b></span></li>'; }).join('');
+    $('#promo-min').textContent = '$' + T.ENTREGA.minimo;
+    $('#promo-zonas').textContent = L(T.ENTREGA.zonas, T.ENTREGA.zonas_en);
   }
   function renderSeason() {
     var sec = $('#temporada');
@@ -96,7 +151,7 @@
     $('#grid-season').innerHTML = T.PRODUCTOS.filter(function (p) { return p.categoria === 'regalos'; }).map(card).join('');
   }
   function renderChips() {
-    var all = [{id: 'all', label: L('Todos', 'All')}].concat(cats.map(function (c) { return {id: c.id, label: catName(c)}; }));
+    var all = [{id: 'all', label: L('Todos', 'All')}].concat(liveCats().map(function (c) { return {id: c.id, label: catName(c)}; }));
     $('#chips').innerHTML = all.map(function (c) { return '<button type="button" data-chip="' + c.id + '" aria-pressed="' + (filt.cat === c.id) + '">' + esc(c.label) + '</button>'; }).join('');
   }
   function norm(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
@@ -113,6 +168,14 @@
       if (q) { var c = catOf(p.categoria) || {}; if (norm([p.nombre, p.name_en, p.desc, p.desc_en, c.nombre, c.name_en, (p.variantes || []).join(' ')].join(' ')).indexOf(q) < 0) return false; }
       return true;
     });
+    var pos = {}; T.PRODUCTOS.forEach(function (p, i) { pos[p.id] = i; });
+    var cmp = {
+      'price-asc': function (a, b) { return a.precio - b.precio; },
+      'price-desc': function (a, b) { return b.precio - a.precio; },
+      'name': function (a, b) { return nm(a).localeCompare(nm(b), en() ? 'en' : 'es'); },
+      'avail': function (a, b) { return (isOut(a) - isOut(b)) || ((a.encargo ? 1 : 0) - (b.encargo ? 1 : 0)); }
+    }[filt.sort];
+    list.sort(function (a, b) { return (cmp ? cmp(a, b) : 0) || pos[a.id] - pos[b.id]; });
     $('#grid').innerHTML = list.length ? list.map(card).join('')
       : '<p class="empty">' + L('No encontramos productos con esos filtros. ', 'No products match those filters. ') + '<a href="https://wa.me/' + WA + '" target="_blank" rel="noopener">' + L('Pregúntanos por WhatsApp', 'Ask us on WhatsApp') + '</a></p>';
     $('#f-count').textContent = list.length + ' ' + (list.length === 1 ? L('producto', 'product') : L('productos', 'products'));
@@ -132,6 +195,7 @@
     st.items.forEach(function (it) { if (it.id + '|' + (it.v || '') === k) f = it; });
     if (f) f.qty++; else st.items.push({id: id, v: v || '', qty: 1});
     save(); renderCart();
+    var sc = $('#open-cart'); sc.classList.remove('bump'); void sc.offsetWidth; sc.classList.add('bump');
   }
   function minOk() { return subtotal() >= T.ENTREGA.minimo; }
   function zipOk() { return T.ENTREGA.zips.indexOf(String(st.zip).trim()) >= 0; }
@@ -274,7 +338,7 @@
     if (b) return '<p class="c-note">' + b + '</p>';
     return '<button type="button" class="c-pay" id="c-pay"' + (paying ? ' disabled' : '') + '>' + icon('card') + (paying ? L('Abriendo pago seguro…', 'Opening secure checkout…') : L('Pagar con tarjeta', 'Pay by card') + ' · ' + money(subtotal())) + '</button>' +
       (payErr ? '<p class="c-err" role="alert">' + payErr + '</p>' : '') +
-      '<p class="c-note c-secure">' + icon('lock') + L('Pago seguro procesado por Stripe. Tarjeta, Apple Pay o Google Pay. El sales tax se calcula al pagar.', 'Secure payment processed by Stripe. Card, Apple Pay or Google Pay. Sales tax is calculated at checkout.') +
+      '<p class="c-note c-secure">' + icon('lock') + L('Pago seguro procesado por Stripe. Tarjeta, Apple Pay y más opciones al pagar. El sales tax se calcula al pagar.', 'Secure payment processed by Stripe. Card, Apple Pay and more options at checkout. Sales tax is calculated at checkout.') +
       (st.alumna && !stu() ? ' ' + L('Sin verificar tu beneficio se cobra el precio regular.', 'Without verifying your benefit, the regular price applies.') : '') + '</p>' +
       '<p class="c-or"><span>' + L('o', 'or') + '</span></p>';
   }
@@ -344,7 +408,8 @@
     if (go) {
       var g = go.getAttribute('data-go');
       if (go.closest('#cart')) closeCart();
-      if (g === 'alumnas') { e.preventDefault(); $('#alumnas').scrollIntoView({behavior: 'smooth'}); return; }
+      closeMenu();
+      if (g === 'alumnas' || g === 'promos') { e.preventDefault(); $(g === 'promos' ? '#promociones' : '#alumnas').scrollIntoView({behavior: 'smooth'}); return; }
       e.preventDefault(); setCat(g, true); return;
     }
     var cat = t.closest('[data-cat]'); if (cat) { setCat(cat.getAttribute('data-cat'), true); return; }
@@ -356,10 +421,11 @@
       $$('.pc[data-id="' + id + '"]').forEach(function (el) {
         $$('.pc-var button', el).forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-var') === v)); });
         $('.pc-var', el).classList.remove('need'); $('.pc-hint', el).hidden = true;
-        $('[data-add]', el).textContent = L('Agregar al carrito', 'Add to cart');
+        $('[data-add]', el).innerHTML = icon('bag') + L('Agregar al carrito', 'Add to cart');
         // Foto de la variante elegida (si existe)
-        var pv = prod(id), im = $('.pc-img img', el), vs = pv && pv.fotos_var && pv.fotos_var[v];
-        if (im && (vs || pv.foto)) im.src = vs || pv.foto;
+        var pv = prod(id), im = $('.pc-img img', el), ns = photoFor(pv, v);
+        if (im && ns) im.src = ns;
+        var lab = $('.pc-vlab', el); if (lab) lab.remove();
       });
       return;
     }
@@ -373,10 +439,15 @@
       }
       addItem(pid, picked[pid]);
       add.classList.add('ok'); add.innerHTML = icon('check') + L('Agregado', 'Added');
-      setTimeout(function () { add.classList.remove('ok'); add.textContent = L('Agregar al carrito', 'Add to cart'); }, 1400);
+      setTimeout(function () { add.classList.remove('ok'); add.innerHTML = icon('bag') + L('Agregar al carrito', 'Add to cart'); }, 1400);
       return;
     }
     if (t.closest('#open-cart')) { openCart(); return; }
+    if (t.closest('#promo-stu')) { st.alumna = true; save(); openCart(); var em = $('#sv-email'); if (em) em.focus(); return; }
+    if (t.closest('#sh-menu')) { openMenu(); return; }
+    if (t.closest('[data-menu-close]')) { closeMenu(); if (!t.closest('a')) return; }
+    if (t.closest('#sh-find')) { var h = $('#sh'), o = !h.classList.contains('find-open'); h.classList.toggle('find-open', o); $('#sh-find').setAttribute('aria-expanded', String(o)); if (o) $('#q').focus(); return; }
+    var rb = t.closest('[data-rail]'); if (rb) { var tr = $('#grid-feat'); tr.scrollBy({ left: +rb.getAttribute('data-rail') * tr.clientWidth * .8, behavior: 'smooth' }); return; }
     if (t.closest('#c-pay')) { pay(); return; }
     if (t.closest('#sv-send')) { svSend(); return; }
     if (t.closest('#sv-verify')) { svVerify(); return; }
@@ -403,6 +474,7 @@
     else if (t.id === 'c-alumna') { st.alumna = t.checked; if (!t.checked) st.stu = null; save(); renderAll(); }
     else if (t.id === 'f-price') { filt.price = t.value; renderGrid(); }
     else if (t.id === 'f-avail') { filt.avail = t.checked; renderGrid(); }
+    else if (t.id === 'f-sort') { filt.sort = t.value; renderGrid(); }
   });
   document.addEventListener('input', function (e) {
     var t = e.target;
@@ -414,8 +486,13 @@
       if (st.zip.length === 5 || $('.c-err')) { renderCart(); var z = $('#c-zip'); z.focus(); z.setSelectionRange(5, 5); } else updateLinks();
     }
   });
-  $('#q').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); $('#catalogo').scrollIntoView({behavior: 'smooth'}); } });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('#cart').hidden) closeCart(); });
+  $('#q').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); $('#q').blur(); $('#catalogo').scrollIntoView({behavior: 'smooth'}); } });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { if (!$('#cart').hidden) closeCart(); closeMenu(); } });
+  /* Menú móvil */
+  function openMenu() { $('#sh-drawer').hidden = false; $('#sh-menu').setAttribute('aria-expanded', 'true'); document.body.style.overflow = 'hidden'; var x = $('#sh-drawer [data-menu-close].sh-ico'); if (x) x.focus(); }
+  function closeMenu() { var d = $('#sh-drawer'); if (!d || d.hidden) return; d.hidden = true; $('#sh-menu').setAttribute('aria-expanded', 'false'); document.body.style.overflow = ''; }
+  $('#grid-feat').addEventListener('scroll', function () { railState(); }, { passive: true });
+  window.addEventListener('resize', railState);
   window.addEventListener('storage', function (e) { if (e.key === KEY) { try { st = Object.assign(st, JSON.parse(e.newValue)); } catch (x) {} renderCart(); } });
 
   /* ---------- Idioma ---------- */
@@ -423,15 +500,17 @@
     $('#q').placeholder = L('Buscar productos', 'Search products');
     $('#chips').setAttribute('aria-label', L('Filtrar por categoría', 'Filter by category'));
     $('#f-price').setAttribute('aria-label', L('Precio', 'Price'));
+    $('#f-sort').setAttribute('aria-label', L('Ordenar por', 'Sort by'));
+    $('#sh-find').setAttribute('aria-label', L('Buscar', 'Search'));
+    $('#sh-menu').setAttribute('aria-label', L('Menú', 'Menu'));
+    $$('.rail-btn.prev').forEach(function (b) { b.setAttribute('aria-label', L('Anteriores', 'Previous')); });
+    $$('.rail-btn.next').forEach(function (b) { b.setAttribute('aria-label', L('Siguientes', 'Next')); });
     $$('.js-wa').forEach(function (a) { a.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(a.getAttribute(en() ? 'data-wa-en' : 'data-wa-es')); });
     renderAll();
   }
-  function renderAll() { renderCats(); renderSeason(); renderChips(); renderGrid(); renderCart(); }
+  function renderAll() { renderCats(); renderFeat(); renderPromos(); renderSeason(); renderChips(); renderGrid(); renderCart(); }
   $$('.lang-switch button').forEach(function (b) { b.addEventListener('click', function () { setTimeout(renderLang, 0); }); });
 
-  /* Altura real de la barra del sitio (para la barra fija de la tienda) */
-  function navH() { var n = $('nav'); if (n) document.documentElement.style.setProperty('--navh', n.offsetHeight + 'px'); }
-  window.addEventListener('resize', navH); navH();
 
   renderLang();
   // Vista previa desde el panel (/tienda/?vista=1): muestra el producto en edición tal como se vería, sin carrito ni pagos
