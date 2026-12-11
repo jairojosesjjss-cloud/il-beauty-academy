@@ -1,0 +1,15 @@
+{
+  "name": "il-beauty-academy",
+  "private": true,
+  "description": "Sitio estático de IL Beauty Academy con funciones de Vercel en /api",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "1.2.2",
+    "stripe": "23.2.0"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.6.2"
+  }
+}

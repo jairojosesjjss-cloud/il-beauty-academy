@@ -165,22 +165,30 @@ code{background:#0c0a08;padding:1px 6px;border-radius:6px;color:var(--gold2)}
 <script>
 (function(){
   var KEY='il-advent-admin', token=null, data=null, content=null, sel=1;
-  try{token=localStorage.getItem(KEY);}catch(e){}
+  try{var so=JSON.parse(localStorage.getItem(KEY)||'null'); if(so&&so.token&&so.exp>Date.now()) token=so.token; else localStorage.removeItem(KEY);}catch(e){try{localStorage.removeItem(KEY);}catch(x){}}
   function $(s){return document.querySelector(s);}
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
-  function api(method,body){
-    return fetch('/api/advent-admin',{method:method,cache:'no-store',headers:{'Authorization':'Bearer '+token,'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined})
+  function api(method,body,qs){
+    return fetch('/api/advent-admin'+(qs||''),{method:method,cache:'no-store',headers:{'Authorization':'Bearer '+token,'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined})
       .then(function(r){return r.json().catch(function(){return{};}).then(function(j){j._status=r.status;return j;});});
   }
   function msg(el,text,ok){el.textContent=text;el.className='msg on '+(ok?'ok':'bad');}
 
   function login(){
-    token=$('#pw').value; if(!token) return;
-    load().then(function(ok){ if(ok){ try{localStorage.setItem(KEY,token);}catch(e){} } });
+    var pw=$('#pw').value; if(!pw) return;
+    $('#btn-login').disabled=true;
+    fetch('/api/advent-admin',{method:'POST',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'login',password:pw})})
+      .then(function(r){return r.json().catch(function(){return{};}).then(function(j){return [r.status,j];});})
+      .then(function(x){
+        $('#btn-login').disabled=false; $('#pw').value='';
+        if(x[0]===200&&x[1].token){ token=x[1].token; try{localStorage.setItem(KEY,JSON.stringify({token:x[1].token,exp:x[1].exp}));}catch(e){} load(); }
+        else msg($('#login-msg'),x[0]===429?'Demasiados intentos. Espera 15 minutos.':x[0]===503?'Falta configurar ADVENT_ADMIN_PASSWORD en Vercel.':'Contraseña incorrecta.',false);
+      }).catch(function(){ $('#btn-login').disabled=false; msg($('#login-msg'),'Error de conexión.',false); });
   }
   function load(){
     return api('GET').then(function(j){
-      if(j._status===401){ msg($('#login-msg'),'Contraseña incorrecta.',false); show(false); return false; }
+      if(j._status===401){ token=null; try{localStorage.removeItem(KEY);}catch(e){} msg($('#login-msg'),'Tu sesión terminó. Vuelve a entrar.',false); show(false); return false; }
+      if(j._status===429){ msg($('#login-msg'),'Demasiadas solicitudes. Espera un minuto.',false); return false; }
       if(j._status===503){ msg($('#login-msg'),'Falta configurar ADVENT_CONTENT_KEY en Vercel.',false); show(false); return false; }
       if(j._status!==200){ msg($('#login-msg'),'No se pudo conectar ('+j._status+').',false); show(false); return false; }
       data=j; content=JSON.parse(JSON.stringify(j.content)); show(true); renderAll(); return true;
@@ -199,6 +207,7 @@ code{background:#0c0a08;padding:1px 6px;border-radius:6px;color:var(--gold2)}
 
   /* Estadísticas */
   var EV=[['visit','Visitas'],['open','Sobres abiertos'],['view','Sorpresas vistas'],['save','Tarjetas guardadas'],['share','Compartidos'],['whatsapp','WhatsApp'],['booking_click','Clics a Booksy']];
+
   function renderStats(){
     var st=data.stats;
     $('#stats-empty').classList.toggle('hide',!!st&&!st.error);
