@@ -34,8 +34,8 @@ window.IL_TIENDA = {
       nombre: 'Kit Acrílico Básico', nombre_en: 'Basic Acrylic Kit',
       precioAntes: 78.35, precio: 70, precioAlumna: 65,
       etiqueta: 'Ideal para el curso de Acrílico Básico', etiqueta_en: 'Perfect for the Basic Acrylic course',
-      descripcion: 'Incluye: Monómero 2 oz, polvo acrílico Clear 1 oz, White 1 oz y Cover Nude 1 oz, pincel acrílico #8, Nail Prep Dehydrator, primer sin ácido, limpiador de pinceles, 2 limas Zebra y bolsa Legacy Nails Education.',
-      descripcion_en: 'Includes: 2 oz monomer, 1 oz Clear, White and Cover Nude acrylic powders, #8 acrylic brush, Nail Prep Dehydrator, acid-free primer, brush cleaner, 2 Zebra files and a Legacy Nails Education bag.'
+      descripcion: 'Incluye: Monómero 2 oz, polvo acrílico Clear 1 oz, White 1 oz y Cover Nude 1 oz, pincel acrílico #8, Hybrid Dehydrator, primer sin ácido, limpiador de pinceles, 2 limas Zebra y bolsa Legacy Nails Education.',
+      descripcion_en: 'Includes: 2 oz monomer, 1 oz Clear, White and Cover Nude acrylic powders, #8 acrylic brush, Hybrid Dehydrator, acid-free primer, brush cleaner, 2 Zebra files and a Legacy Nails Education bag.'
     },
     {
       id: 'kit-reposicion-acrilico', categoria: 'kits', icono: 'kit', foto: '', disponible: true,
@@ -61,8 +61,8 @@ window.IL_TIENDA = {
       mensaje_en: "Hi Lorena 👋 I'd like the Prep Kit. Am I an IL Beauty student? (Yes/No): ",
       nombre: 'Kit Preparación', nombre_en: 'Prep Kit',
       precioAntes: 12.50, precio: 12, precioAlumna: 11,
-      descripcion: 'Incluye: Nail Prep Dehydrator + primer sin ácido.',
-      descripcion_en: 'Includes: Nail Prep Dehydrator + acid-free primer.'
+      descripcion: 'Incluye: Hybrid Dehydrator + primer sin ácido.',
+      descripcion_en: 'Includes: Hybrid Dehydrator + acid-free primer.'
     },
 
     /* ---------- ACRÍLICO ---------- */
@@ -83,8 +83,8 @@ window.IL_TIENDA = {
     { id: 'nail-prep-dehydrator', categoria: 'preparacion', icono: 'botella', disponible: true, precio: 6.25, precioAlumna: null,
       foto: '/img/tienda/productos/hybrid-dehydrator.webp',
       fotos: ['/img/tienda/productos/hybrid-dehydrator.webp', '/img/tienda/productos/hybrid-dehydrator-info-en.webp', '/img/tienda/productos/hybrid-dehydrator-info-es.webp'],
-      nombre: 'Nail Prep Dehydrator ½ oz', nombre_en: 'Nail Prep Dehydrator ½ oz',
-      descripcion: 'Hybrid Dehydrator de Legacy Nails, 0.5 fl oz (15 ml).', descripcion_en: 'Legacy Nails Hybrid Dehydrator, 0.5 fl oz (15 ml).',
+      nombre: 'Hybrid Dehydrator ½ oz', nombre_en: 'Hybrid Dehydrator ½ oz',
+      descripcion: 'Deshidratador de uñas Legacy Nails (Nail Prep), 0.5 fl oz (15 ml).', descripcion_en: 'Legacy Nails nail prep dehydrator, 0.5 fl oz (15 ml).',
       caracteristicas: [
         'Deshidrata la uña natural: elimina aceites y humedad para que el producto se adhiera mejor.',
         'Ayuda a la adhesión del acrílico o gel hasta por 4 semanas, sin levantamientos.',
