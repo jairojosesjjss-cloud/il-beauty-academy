@@ -49,12 +49,23 @@
     broca: '<path d="M10 2h4v6h-4z"/><path d="M10 8h4l-.5 3 .5 3-.5 3-1.5 5-1.5-5-.5-3 .5-3z"/>',
     gotero: '<path d="M12 3s5 6 5 10a5 5 0 0 1-10 0c0-4 5-10 5-10z"/>'
   };
-  function fotosDe(p) { return p.fotos && p.fotos.length ? p.fotos : (p.foto ? [p.foto] : []); }
+  /* Tono elegido con fotos propias: sus fotos + las extra (infografía). Si no, las fotos del producto. */
+  function tonoSel(p) { return p.tonos && SEL[p.id] != null ? p.tonos[SEL[p.id]] : null; }
+  function fotosDe(p) {
+    var t = tonoSel(p);
+    if (t && t.fotos && t.fotos.length) return t.fotos.concat(p.fotosExtra || []);
+    return p.fotos && p.fotos.length ? p.fotos : (p.foto ? [p.foto] : []);
+  }
+  /* Texto alternativo: nombre del producto y, si aplica, el tono de la foto */
+  function altDe(p) {
+    var t = tonoSel(p), tn = t && t.fotos ? t.nombre : p.tonoFoto;
+    return nom(p) + (tn ? L(' – tono ', ' – shade ') + tn : '');
+  }
   function foto(p) {
     var f = fotosDe(p);
-    if (f.length === 1) return '<div class="t-ph has-img"><button type="button" class="t-zoom" data-zoom="' + p.id + '" data-i="0" aria-label="' + esc(L('Ver foto en grande: ', 'View larger photo: ') + nom(p)) + '"><img src="' + esc(f[0]) + '" alt="' + esc(nom(p)) + '" loading="lazy" width="600" height="600"></button></div>';
+    if (f.length === 1) return '<div class="t-ph has-img"><button type="button" class="t-zoom" data-zoom="' + p.id + '" data-i="0" aria-label="' + esc(L('Ver foto en grande: ', 'View larger photo: ') + altDe(p)) + '"><img src="' + esc(f[0]) + '" alt="' + esc(altDe(p)) + '" loading="lazy" width="600" height="600"></button></div>';
     if (f.length > 1) return '<div class="t-ph has-img t-gal" data-gal="' + p.id + '"><div class="t-track">' +
-      f.map(function (src, i) { return '<button type="button" class="t-slide" data-zoom="' + p.id + '" data-i="' + i + '" aria-label="' + esc(L('Ver imagen ', 'View image ') + (i + 1) + L(' de ', ' of ') + f.length + ' · ' + nom(p)) + '"><img src="' + esc(src) + '" alt="' + esc(nom(p) + ' · ' + (i + 1) + '/' + f.length) + '" loading="lazy"></button>'; }).join('') +
+      f.map(function (src, i) { return '<button type="button" class="t-slide" data-zoom="' + p.id + '" data-i="' + i + '" aria-label="' + esc(L('Ver imagen ', 'View image ') + (i + 1) + L(' de ', ' of ') + f.length + ' · ' + altDe(p)) + '"><img src="' + esc(src) + '" alt="' + esc(altDe(p) + ' · ' + (i + 1) + '/' + f.length) + '" loading="lazy"></button>'; }).join('') +
       '</div><button type="button" class="t-nav prev" data-dir="-1" aria-label="' + L('Anterior', 'Previous') + '">‹</button><button type="button" class="t-nav next" data-dir="1" aria-label="' + L('Siguiente', 'Next') + '">›</button>' +
       '<div class="t-dots" aria-hidden="true">' + f.map(function (_, i) { return '<i' + (i ? '' : ' class="on"') + '></i>'; }).join('') + '</div></div>';
     return '<div class="t-ph" aria-hidden="true"><svg viewBox="0 0 24 24">' + (ICON[p.icono] || ICON.botella) + '</svg><span>' + esc(nom(p)) + '</span><small>Legacy Nails</small></div>';
@@ -76,7 +87,7 @@
     var f = fotosDe(p);
     if (!lb) { lb = document.createElement('div'); lb.className = 't-lb'; lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true'); document.body.appendChild(lb); }
     lb.innerHTML = '<button type="button" class="t-lb-x" aria-label="' + L('Cerrar', 'Close') + '">×</button>' +
-      '<div class="t-lb-track">' + f.map(function (src, i) { return '<div class="t-lb-s"><img src="' + esc(src) + '" alt="' + esc(nom(p) + ' · ' + (i + 1) + '/' + f.length) + '"></div>'; }).join('') + '</div>' +
+      '<div class="t-lb-track">' + f.map(function (src, i) { return '<div class="t-lb-s"><img src="' + esc(src) + '" alt="' + esc(altDe(p) + ' · ' + (i + 1) + '/' + f.length) + '"></div>'; }).join('') + '</div>' +
       (f.length > 1 ? '<button type="button" class="t-lb-nav prev" data-dir="-1" aria-label="' + L('Anterior', 'Previous') + '">‹</button><button type="button" class="t-lb-nav next" data-dir="1" aria-label="' + L('Siguiente', 'Next') + '">›</button><p class="t-lb-n"></p>' : '');
     lb.setAttribute('aria-label', nom(p));
     lb.hidden = false; document.body.style.overflow = 'hidden';
@@ -157,6 +168,13 @@
     Array.prototype.forEach.call(card.querySelectorAll('[data-op]'), function (x) { x.setAttribute('aria-pressed', String(+x.getAttribute('data-i') === SEL[id])); });
     card.querySelector('.t-op-info').innerHTML = opcInfo(p, o);
     card.querySelector('.t-wa').href = wa(msgProducto(p));
+    /* Cambia la foto al tono elegido */
+    if (p.tonos && p.fotosExtra) {
+      var ph = card.querySelector('.t-ph'), tmp = document.createElement('div');
+      tmp.innerHTML = foto(p); ph.parentNode.replaceChild(tmp.firstChild, ph);
+      var tr = card.querySelector('.t-gal .t-track');
+      if (tr) tr.addEventListener('scroll', function () { galSync(tr.parentNode); }, { passive: true });
+    }
   });
   function prodCard(p) {
     return '<article class="t-item' + (p.disponible ? '' : ' off') + '" id="' + p.id + '">' + foto(p) +
