@@ -136,6 +136,35 @@
   .t-student{display:flex;flex-direction:column;margin-left:auto;text-align:right;}
   .t-student small{font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--gold-deep);}
   .t-student b{font-size:1.7rem;line-height:1.1;}
+  /* Galería de fotos (se pasa hacia los lados) y vista en grande */
+  .t-zoom,.t-slide{display:block;width:100%;height:100%;border:0;background:none;padding:0;cursor:zoom-in;}
+  .t-zoom img,.t-slide img{width:100%;height:100%;object-fit:contain;}
+  .t-gal{position:relative;padding:0 !important;}
+  .t-track{display:flex;width:100%;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;}
+  .t-track::-webkit-scrollbar{display:none;}
+  .t-slide{flex:0 0 100%;scroll-snap-align:center;padding:.4rem;}
+  .t-nav{position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.92);color:var(--ink);font-size:1.3rem;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(20,17,13,.12);}
+  .t-nav.prev{left:6px;}.t-nav.next{right:6px;}
+  .t-dots{position:absolute;bottom:8px;left:0;right:0;display:flex;justify-content:center;gap:6px;pointer-events:none;}
+  .t-dots i{width:7px;height:7px;border-radius:50%;background:rgba(20,17,13,.22);}
+  .t-dots i.on{background:var(--gold-deep);}
+  .t-lb{position:fixed;inset:0;z-index:500;background:rgba(20,17,13,.94);display:flex;align-items:center;justify-content:center;}
+  .t-lb[hidden]{display:none;}
+  .t-lb-track{display:flex;width:100%;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;}
+  .t-lb-track::-webkit-scrollbar{display:none;}
+  .t-lb-s{flex:0 0 100%;scroll-snap-align:center;display:flex;align-items:center;justify-content:center;padding:3.6rem 1rem;}
+  .t-lb-s img{max-width:100%;max-height:100%;object-fit:contain;background:#fff;}
+  .t-lb-x{position:absolute;top:12px;right:12px;width:48px;height:48px;border:0;border-radius:50%;background:#fff;color:var(--ink);font-size:1.8rem;line-height:1;cursor:pointer;z-index:2;}
+  .t-lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border:0;border-radius:50%;background:rgba(255,255,255,.9);color:var(--ink);font-size:1.6rem;cursor:pointer;z-index:2;}
+  .t-lb-nav.prev{left:12px;}.t-lb-nav.next{right:12px;}
+  .t-lb-n{position:absolute;bottom:16px;left:0;right:0;text-align:center;color:#fff;font-size:.85rem;letter-spacing:.1em;}
+  @media (hover:none){ .t-nav{display:none;} }
+  @media (max-width:639px){
+    .t-lb-s{padding:4.2rem .6rem 5.4rem;}
+    .t-lb-nav{top:auto;bottom:14px;transform:none;}
+    .t-lb-nav.prev{left:calc(50% - 116px);}.t-lb-nav.next{right:calc(50% - 116px);}
+    .t-lb-n{bottom:28px;}
+  }
   .t-more{font-size:.8rem;}
   .t-grid:has(.t-more[open]){align-items:start;}
   .t-more summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:.3rem;min-height:40px;color:var(--gold-deep);font-weight:600;}
@@ -247,6 +276,8 @@
     .t-item .t-desc{font-size:.76rem;line-height:1.5;}
     .t-more{font-size:.74rem;}
     .t-item .t-ph.has-img{padding:.3rem;}
+    .t-item .t-ph.t-gal{aspect-ratio:1/1;}
+    .t-nav{width:30px;height:30px;font-size:1.1rem;}
     .t-item .t-price{font-size:1.02rem;}
     .t-item .t-wa{min-height:46px;padding:.55rem .4rem;font-size:.66rem;letter-spacing:.02em;line-height:1.25;text-align:center;gap:.35rem;}
     .t-item .t-wa svg{width:16px;height:16px;}
@@ -410,8 +441,8 @@ fbq('track','PageView');
 document.querySelectorAll('.nav-links a').forEach(function(a){a.addEventListener('click',function(){document.getElementById('navtog').checked=false;});});
 </script>
 <script src="/lang.js?v=18"></script>
-<script src="/tienda/inventario.js?v=4"></script>
-<script src="/tienda/tienda-wa.js?v=4"></script>
+<script src="/tienda/inventario.js?v=5"></script>
+<script src="/tienda/tienda-wa.js?v=6"></script>
 <script>
 document.addEventListener('click', function (e) {
   var a = e.target.closest('a[href*="wa.me"], a[href*="whatsapp.com"], a[href^="sms:"]');

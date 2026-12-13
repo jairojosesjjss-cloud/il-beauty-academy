@@ -31,10 +31,61 @@
     lima: '<rect x="9" y="2.5" width="6" height="19" rx="3" transform="rotate(30 12 12)"/>',
     gotero: '<path d="M12 3s5 6 5 10a5 5 0 0 1-10 0c0-4 5-10 5-10z"/>'
   };
+  function fotosDe(p) { return p.fotos && p.fotos.length ? p.fotos : (p.foto ? [p.foto] : []); }
   function foto(p) {
-    if (p.foto) return '<div class="t-ph has-img"><img src="' + esc(p.foto) + '" alt="' + esc(nom(p)) + '" loading="lazy" width="600" height="600"></div>';
+    var f = fotosDe(p);
+    if (f.length === 1) return '<div class="t-ph has-img"><button type="button" class="t-zoom" data-zoom="' + p.id + '" data-i="0" aria-label="' + esc(L('Ver foto en grande: ', 'View larger photo: ') + nom(p)) + '"><img src="' + esc(f[0]) + '" alt="' + esc(nom(p)) + '" loading="lazy" width="600" height="600"></button></div>';
+    if (f.length > 1) return '<div class="t-ph has-img t-gal" data-gal="' + p.id + '"><div class="t-track">' +
+      f.map(function (src, i) { return '<button type="button" class="t-slide" data-zoom="' + p.id + '" data-i="' + i + '" aria-label="' + esc(L('Ver imagen ', 'View image ') + (i + 1) + L(' de ', ' of ') + f.length + ' · ' + nom(p)) + '"><img src="' + esc(src) + '" alt="' + esc(nom(p) + ' · ' + (i + 1) + '/' + f.length) + '" loading="lazy"></button>'; }).join('') +
+      '</div><button type="button" class="t-nav prev" data-dir="-1" aria-label="' + L('Anterior', 'Previous') + '">‹</button><button type="button" class="t-nav next" data-dir="1" aria-label="' + L('Siguiente', 'Next') + '">›</button>' +
+      '<div class="t-dots" aria-hidden="true">' + f.map(function (_, i) { return '<i' + (i ? '' : ' class="on"') + '></i>'; }).join('') + '</div></div>';
     return '<div class="t-ph" aria-hidden="true"><svg viewBox="0 0 24 24">' + (ICON[p.icono] || ICON.botella) + '</svg><span>' + esc(nom(p)) + '</span><small>Legacy Nails</small></div>';
   }
+
+  /* Galería: puntos, flechas y vista en grande */
+  function galSync(g) {
+    var t = g.querySelector('.t-track'), i = Math.round(t.scrollLeft / Math.max(1, t.clientWidth));
+    Array.prototype.forEach.call(g.querySelectorAll('.t-dots i'), function (d, k) { d.className = k === i ? 'on' : ''; });
+  }
+  function bindGal() {
+    Array.prototype.forEach.call(document.querySelectorAll('.t-gal .t-track'), function (t) {
+      t.addEventListener('scroll', function () { galSync(t.parentNode); }, { passive: true });
+    });
+  }
+  var lb = null;
+  function openLb(id, start) {
+    var p = T.productos.filter(function (x) { return x.id === id; })[0]; if (!p) return;
+    var f = fotosDe(p);
+    if (!lb) { lb = document.createElement('div'); lb.className = 't-lb'; lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true'); document.body.appendChild(lb); }
+    lb.innerHTML = '<button type="button" class="t-lb-x" aria-label="' + L('Cerrar', 'Close') + '">×</button>' +
+      '<div class="t-lb-track">' + f.map(function (src, i) { return '<div class="t-lb-s"><img src="' + esc(src) + '" alt="' + esc(nom(p) + ' · ' + (i + 1) + '/' + f.length) + '"></div>'; }).join('') + '</div>' +
+      (f.length > 1 ? '<button type="button" class="t-lb-nav prev" data-dir="-1" aria-label="' + L('Anterior', 'Previous') + '">‹</button><button type="button" class="t-lb-nav next" data-dir="1" aria-label="' + L('Siguiente', 'Next') + '">›</button><p class="t-lb-n"></p>' : '');
+    lb.setAttribute('aria-label', nom(p));
+    lb.hidden = false; document.body.style.overflow = 'hidden';
+    var tr = lb.querySelector('.t-lb-track'), n = lb.querySelector('.t-lb-n');
+    var upd = function () { if (n) n.textContent = (Math.round(tr.scrollLeft / Math.max(1, tr.clientWidth)) + 1) + ' / ' + f.length; };
+    tr.addEventListener('scroll', upd, { passive: true });
+    requestAnimationFrame(function () { tr.scrollLeft = start * tr.clientWidth; upd(); });
+    lb.querySelector('.t-lb-x').focus();
+  }
+  function closeLb() { if (lb && !lb.hidden) { lb.hidden = true; document.body.style.overflow = ''; } }
+  document.addEventListener('click', function (e) {
+    var nav = e.target.closest('.t-nav');
+    if (nav) { var t = nav.parentNode.querySelector('.t-track'); t.scrollBy({ left: Number(nav.getAttribute('data-dir')) * t.clientWidth, behavior: 'smooth' }); return; }
+    var z = e.target.closest('[data-zoom]');
+    if (z) { openLb(z.getAttribute('data-zoom'), Number(z.getAttribute('data-i')) || 0); return; }
+    if (lb && !lb.hidden) {
+      var ln = e.target.closest('.t-lb-nav');
+      if (ln) { var tr = lb.querySelector('.t-lb-track'); tr.scrollBy({ left: Number(ln.getAttribute('data-dir')) * tr.clientWidth, behavior: 'smooth' }); return; }
+      if (e.target.closest('.t-lb-x') || !e.target.closest('img')) closeLb();
+    }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (!lb || lb.hidden) return;
+    if (e.key === 'Escape') closeLb();
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { var tr = lb.querySelector('.t-lb-track'); tr.scrollBy({ left: (e.key === 'ArrowRight' ? 1 : -1) * tr.clientWidth, behavior: 'smooth' }); }
+  });
+
   function botones(p, msg) {
     return '<div class="t-btns"><a class="t-wa" href="' + wa(msg) + '" target="_blank" rel="noopener">' +
       '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s1 2.5 1.1 2.7c.1.2 1.9 2.9 4.6 4 1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>' +
@@ -55,11 +106,9 @@
   }
   function mas(p) {
     var list = en() && p.caracteristicas_en ? p.caracteristicas_en : p.caracteristicas;
-    var info = en() && p.fotoInfo_en ? p.fotoInfo_en : p.fotoInfo;
-    if (!(list && list.length) && !info) return '';
+    if (!(list && list.length)) return '';
     return '<details class="t-more"><summary>' + L('Ver características', 'See features') + '</summary>' +
-      (list && list.length ? '<ul>' + list.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '') +
-      (info ? '<img src="' + esc(info) + '" alt="' + esc(L('Características de ', 'Features of ') + nom(p)) + '" loading="lazy" width="446" height="511">' : '') + '</details>';
+      '<ul>' + list.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></details>';
   }
   function prodCard(p) {
     return '<article class="t-item' + (p.disponible ? '' : ' off') + '" id="' + p.id + '">' + foto(p) +
@@ -94,6 +143,7 @@
     if (m) m.content = L('Monómero, polvos acrílicos, pinceles, tips y kits para manicuristas y alumnas. Pide por WhatsApp y recoge en IL Beauty Academy, Antioch, CA.',
       'Monomer, acrylic powders, brushes, tips and kits for nail techs and students. Order on WhatsApp and pick up at IL Beauty Academy, Antioch, CA.');
   }
-  render();
-  new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  function paint() { render(); bindGal(); }
+  paint();
+  new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 })();
