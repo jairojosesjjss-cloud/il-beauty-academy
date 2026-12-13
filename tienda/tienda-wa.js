@@ -1,4 +1,5 @@
-/* Tienda IL Beauty: pinta la lista de /tienda/inventario.js. Pedidos solo por WhatsApp o texto (sin carrito ni pago en línea). */
+/* Tienda IL Beauty: pinta la lista de /tienda/inventario.js. Lista de pedido guardada en el navegador;
+   el pedido se envía por WhatsApp o texto (sin pago en línea). */
 (function () {
   'use strict';
   var T = window.IL_TIENDA;
@@ -115,6 +116,7 @@
     if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { var tr = lb.querySelector('.t-lb-track'); tr.scrollBy({ left: (e.key === 'ArrowRight' ? 1 : -1) * tr.clientWidth, behavior: 'smooth' }); }
   });
 
+  var WA_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s1 2.5 1.1 2.7c.1.2 1.9 2.9 4.6 4 1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>';
   function botones(p, msg) {
     return '<div class="t-btns"><a class="t-wa" href="' + wa(msg) + '" target="_blank" rel="noopener">' +
       '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s1 2.5 1.1 2.7c.1.2 1.9 2.9 4.6 4 1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>' +
@@ -167,7 +169,7 @@
     var card = document.getElementById(id), o = opc(p);
     Array.prototype.forEach.call(card.querySelectorAll('[data-op]'), function (x) { x.setAttribute('aria-pressed', String(+x.getAttribute('data-i') === SEL[id])); });
     card.querySelector('.t-op-info').innerHTML = opcInfo(p, o);
-    card.querySelector('.t-wa').href = wa(msgProducto(p));
+    var av = card.querySelector('.t-add-msg'); if (av) av.textContent = '';
     /* Cambia la foto al tono elegido */
     if (p.tonos && p.fotosExtra) {
       var ph = card.querySelector('.t-ph'), tmp = document.createElement('div');
@@ -176,10 +178,143 @@
       if (tr) tr.addEventListener('scroll', function () { galSync(tr.parentNode); }, { passive: true });
     }
   });
+
+  /* ================= LISTA DE PEDIDO (se guarda en el navegador) ================= */
+  var KEY = 'il_tienda_pedido_v1', CART = [];
+  function prod(id) { return T.productos.filter(function (x) { return x.id === id; })[0]; }
+  function okLinea(l) {
+    var p = prod(l.id); if (!p || !p.disponible || p.categoria === 'kits') return false;
+    var o = opc(p);
+    if (o) { var t = o.lista[l.op]; return !!t && t.disponible !== false; }
+    return l.op == null;
+  }
+  function cargar() {
+    try { var a = JSON.parse(localStorage.getItem(KEY) || '[]'); if (Array.isArray(a)) CART = a.filter(function (l) { return l && okLinea(l) && l.q > 0; }).map(function (l) { return { id: l.id, op: l.op == null ? null : +l.op, q: Math.min(99, Math.max(1, Math.floor(l.q))) }; }); } catch (e) { CART = []; }
+  }
+  function guardar() { try { localStorage.setItem(KEY, JSON.stringify(CART)); } catch (e) {} }
+  function cuenta() { return CART.reduce(function (n, l) { return n + l.q; }, 0); }
+  function subtotal() { return CART.reduce(function (n, l) { return n + prod(l.id).precio * l.q; }, 0); }
+  function lineaOp(l, esp) {
+    var p = prod(l.id), o = opc(p); if (!o || l.op == null) return '';
+    var t = o.lista[l.op];
+    return esp ? (p.tonos ? 'tono ' : 'aroma ') + t.nombre : o.uno + ' ' + onom(t);
+  }
+  function msgPedido() {
+    var es = !en();
+    var lineas = CART.map(function (l) {
+      var p = prod(l.id), op = lineaOp(l, es);
+      return '• ' + l.q + ' x ' + (es ? p.nombre : nom(p)) + (op ? ' – ' + op : '') + ' (' + usd(p.precio * l.q) + ')';
+    }).join('\n');
+    return es
+      ? 'Hola Lorena 👋 Quiero hacer este pedido:\n' + lineas + '\nSubtotal: ' + usd(subtotal()) + ' (sin tax)\n¿Soy alumna IL Beauty? (Sí/No):\nMi nombre:'
+      : 'Hi Lorena 👋 I\'d like to place this order:\n' + lineas + '\nSubtotal: ' + usd(subtotal()) + ' (before tax)\nAm I an IL Beauty student? (Yes/No):\nMy name:';
+  }
+  function addBtn(p) {
+    if (!p.disponible) return '<div class="t-btns"><button type="button" class="t-add" disabled>' + L('No disponible', 'Not available') + '</button></div>';
+    return '<div class="t-btns"><button type="button" class="t-add" data-add="' + p.id + '">' +
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>' + L('Agregar al pedido', 'Add to order') + '</button>' +
+      '<p class="t-add-msg" aria-live="polite"></p></div>';
+  }
+  function agregar(p, card) {
+    var o = opc(p), op = o ? SEL[p.id] : null, msg = card.querySelector('.t-add-msg');
+    if (o && op == null) {
+      msg.className = 't-add-msg warn'; msg.textContent = L('Escoge un ' + o.uno + ' antes de agregar.', 'Choose a ' + o.uno + ' before adding.');
+      var box = card.querySelector('.t-op'); if (box) { box.classList.remove('pide'); void box.offsetWidth; box.classList.add('pide'); }
+      return;
+    }
+    if (o && o.lista[op].disponible === false) { msg.className = 't-add-msg warn'; msg.textContent = L('Ese ' + o.uno + ' está agotado.', 'That ' + o.uno + ' is sold out.'); return; }
+    var l = CART.filter(function (x) { return x.id === p.id && x.op === (op == null ? null : op); })[0];
+    if (l) l.q = Math.min(99, l.q + 1); else CART.push({ id: p.id, op: op == null ? null : op, q: 1 });
+    guardar(); pintarPedido(true);
+    msg.className = 't-add-msg ok'; msg.textContent = L('✓ Agregado a tu pedido', '✓ Added to your order');
+  }
+  var fab, panel, lastFocus;
+  function crearPedido() {
+    fab = document.createElement('button'); fab.type = 'button'; fab.className = 't-fab'; fab.setAttribute('aria-haspopup', 'dialog');
+    panel = document.createElement('div'); panel.className = 't-cart'; panel.hidden = true;
+    document.body.appendChild(fab); document.body.appendChild(panel); document.body.classList.add('con-pedido');
+    fab.addEventListener('click', abrirPedido);
+  }
+  function pintarPedido(bump) {
+    var n = cuenta();
+    fab.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>' +
+      '<span>' + L('Mi pedido', 'My order') + ' (' + n + ')' + (n ? ' · ' + usd(subtotal()) : '') + '</span>';
+    if (bump) { fab.classList.remove('bump'); void fab.offsetWidth; fab.classList.add('bump'); }
+    var m = msgPedido();
+    panel.innerHTML = '<div class="t-cart-bg" data-cart-x></div><div class="t-cart-in" role="dialog" aria-modal="true" aria-labelledby="t-cart-h">' +
+      '<div class="t-cart-top"><h2 id="t-cart-h">' + L('Mi pedido', 'My order') + '</h2><button type="button" class="t-cart-x" data-cart-x aria-label="' + L('Cerrar', 'Close') + '">×</button></div>' +
+      (n ? '<ul class="t-cart-list">' + CART.map(function (l, i) {
+        var p = prod(l.id), op = lineaOp(l, false);
+        return '<li><div class="t-cl-info"><b>' + esc(nom(p)) + '</b>' + (op ? '<span>' + esc(op.charAt(0).toUpperCase() + op.slice(1)) + '</span>' : '') + '<small>' + usd(p.precio) + L(' c/u', ' each') + '</small></div>' +
+          '<div class="t-cl-act"><div class="t-qty"><button type="button" data-q="' + i + '" data-d="-1" aria-label="' + esc(L('Quitar uno: ', 'One less: ') + nom(p)) + '">−</button><span aria-live="polite">' + l.q + '</span><button type="button" data-q="' + i + '" data-d="1" aria-label="' + esc(L('Agregar uno: ', 'One more: ') + nom(p)) + '">+</button></div>' +
+          '<b class="t-cl-tot">' + usd(p.precio * l.q) + '</b><button type="button" class="t-cl-rm" data-rm="' + i + '">' + L('Quitar', 'Remove') + '</button></div></li>';
+      }).join('') + '</ul>' : '<p class="t-cart-empty">' + L('Tu pedido está vacío. Toca «Agregar al pedido» en los productos que quieras.', 'Your order is empty. Tap “Add to order” on the products you want.') + '</p>') +
+      '<div class="t-cart-foot"><p class="t-cart-sub"><span>Subtotal</span><b>' + usd(subtotal()) + '</b></p>' +
+      '<p class="t-cart-note">' + L('Precios sin sales tax · Alumnas IL Beauty: 10% de descuento', 'Prices before sales tax · IL Beauty students: 10% off') + '</p>' +
+      (n ? '<a class="t-wa t-cart-send" href="' + wa(m) + '" target="_blank" rel="noopener">' + WA_SVG + L('Enviar pedido por WhatsApp', 'Send order on WhatsApp') + '</a>' +
+        '<a class="t-sms" href="sms:' + T.sms + '?&body=' + encodeURIComponent(m) + '">' + L('o envía un texto', 'or send a text') + '</a>'
+        : '<button type="button" class="t-add" data-cart-x>' + L('Ver productos', 'See products') + '</button>') +
+      '</div></div>';
+  }
+  function abrirPedido() {
+    lastFocus = document.activeElement; panel.hidden = false; document.body.style.overflow = 'hidden';
+    var x = panel.querySelector('.t-cart-x'); if (x) x.focus();
+  }
+  function cerrarPedido() { if (panel.hidden) return; panel.hidden = true; document.body.style.overflow = ''; if (lastFocus && lastFocus.focus) lastFocus.focus(); }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('[data-add]');
+    if (a) { var p = prod(a.getAttribute('data-add')); if (p && p.disponible) agregar(p, document.getElementById(p.id)); return; }
+    if (!panel || panel.hidden || !panel.contains(e.target)) return;
+    var q = e.target.closest('[data-q]'), rm = e.target.closest('[data-rm]');
+    if (q) {
+      var l = CART[+q.getAttribute('data-q')]; if (!l) return;
+      l.q += +q.getAttribute('data-d'); if (l.q < 1) CART.splice(CART.indexOf(l), 1); if (l.q > 99) l.q = 99;
+      guardar(); pintarPedido(); var f = panel.querySelector('[data-q="' + q.getAttribute('data-q') + '"][data-d="' + q.getAttribute('data-d') + '"]') || panel.querySelector('.t-cart-x'); f.focus(); return;
+    }
+    if (rm) { CART.splice(+rm.getAttribute('data-rm'), 1); guardar(); pintarPedido(); panel.querySelector('.t-cart-x').focus(); return; }
+    if (e.target.closest('[data-cart-x]')) cerrarPedido();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (!panel || panel.hidden) return;
+    if (e.key === 'Escape') { cerrarPedido(); return; }
+    if (e.key === 'Tab') { // mantiene el foco dentro del panel
+      var f = panel.querySelectorAll('button,a[href]'); if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+  window.addEventListener('storage', function (e) { if (e.key === KEY) { cargar(); pintarPedido(); } });
+
+  /* ================= BARRA DE CATEGORÍAS FIJA ================= */
+  function navH() { var n = document.querySelector('nav'); return n ? n.offsetHeight : 0; }
+  function ajustarBarra() {
+    var c = $('#t-chips'); if (!c) return;
+    c.style.top = navH() + 'px';
+    // La página ya deja espacio para el menú (scroll-padding-top); aquí se suma solo lo que falta
+    var pad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+    document.documentElement.style.setProperty('--t-off', Math.max(0, navH() + c.offsetHeight + 12 - pad) + 'px');
+  }
+  var actual = null;
+  function marcarCat() {
+    var c = $('#t-chips'); if (!c) return;
+    var lim = navH() + c.offsetHeight + 24, id = null;
+    Array.prototype.forEach.call(document.querySelectorAll('#kits:not([hidden]), .t-cat'), function (s) { if (s.getBoundingClientRect().top <= lim) id = s.id; });
+    var fin = $('#t-cats'); if (fin && fin.getBoundingClientRect().bottom < lim) id = null;
+    if (id === actual) return; actual = id;
+    Array.prototype.forEach.call(c.querySelectorAll('a'), function (a) {
+      var on = a.getAttribute('href') === '#' + id;
+      a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+      if (on && c.scrollWidth > c.clientWidth) c.scrollTo({ left: a.offsetLeft - (c.clientWidth - a.offsetWidth) / 2, behavior: 'smooth' });
+    });
+  }
+  window.addEventListener('scroll', marcarCat, { passive: true });
+  window.addEventListener('resize', function () { ajustarBarra(); actual = undefined; marcarCat(); });
+
   function prodCard(p) {
     return '<article class="t-item' + (p.disponible ? '' : ' off') + '" id="' + p.id + '">' + foto(p) +
       '<div class="t-body"><h3>' + esc(nom(p)) + '</h3>' + (desc(p) ? '<p class="t-desc">' + esc(desc(p)) + '</p>' : '') +
-      mas(p) + opciones(p) + '<p class="t-price">' + usd(p.precio) + '</p>' + agotado(p) + botones(p, msgProducto(p)) + '</div></article>';
+      mas(p) + opciones(p) + '<p class="t-price">' + usd(p.precio) + '</p>' + agotado(p) + addBtn(p) + '</div></article>';
   }
 
   function render() {
@@ -211,7 +346,7 @@
     if (m) m.content = L('Geles, monómero, polvos acrílicos, pinceles, tips y fresas para manicuristas y alumnas. Pide por WhatsApp y recoge en IL Beauty Academy, Antioch, CA.',
       'Gels, monomer, acrylic powders, brushes, tips and drill bits for nail techs and students. Order on WhatsApp and pick up at IL Beauty Academy, Antioch, CA.');
   }
-  function paint() { render(); bindGal(); }
-  paint();
+  function paint() { render(); bindGal(); pintarPedido(); ajustarBarra(); actual = undefined; marcarCat(); }
+  cargar(); crearPedido(); paint();
   new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 })();
