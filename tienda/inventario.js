@@ -5,6 +5,8 @@
    - disponible: true o false (false muestra "Agotado – pregúntanos").
    - mensaje (solo kits): texto exacto que se abre en WhatsApp.
    - caracteristicas / caracteristicas_en: lista opcional que se ve en «Ver características».
+   - tonos (opcional): lista de tonos; la clienta elige uno y va en el mensaje de WhatsApp.
+     Para marcar un tono agotado: { nombre: 'Susy', disponible: false }.
    - fotos: lista opcional de varias imágenes; se pasan hacia los lados y se abren en grande al tocarlas.
    - foto: deja '' hasta tener la imagen; luego pon la ruta, por ejemplo
      '/img/tienda/monomero-2oz.jpg' (cuadrada, mínimo 800×800).
@@ -19,9 +21,11 @@ window.IL_TIENDA = {
   categorias: [
     { id: 'kits', es: 'Kits', en: 'Kits' },
     { id: 'acrilico', es: 'Acrílico', en: 'Acrylic' },
+    { id: 'gel', es: 'Gel', en: 'Gel' },
     { id: 'preparacion', es: 'Preparación y acabado', en: 'Prep & finish' },
     { id: 'pinceles', es: 'Pinceles y limpieza', en: 'Brushes & cleaning' },
     { id: 'tips', es: 'Tips y limas', en: 'Tips & files' },
+    { id: 'brocas', es: 'Brocas para torno', en: 'Drill bits' },
     { id: 'clientas', es: 'Para clientas: cuidado en casa', en: 'For clients: at-home care' }
   ],
 
@@ -79,6 +83,17 @@ window.IL_TIENDA = {
     { id: 'acrylic-top-coat', categoria: 'acrilico', icono: 'botella', foto: '', disponible: true, precio: 7.00, precioAlumna: null,
       nombre: 'Acrylic Top Coat ½ oz', nombre_en: 'Acrylic Top Coat ½ oz', descripcion: 'Brillo para acrílico.', descripcion_en: 'High shine for acrylic.' },
 
+    /* ---------- GEL ---------- */
+    { id: 'hard-gel', categoria: 'gel', icono: 'frasco', foto: '', disponible: true, precio: 11.50, precioAlumna: null,
+      nombre: 'Hard Gel ½ oz', nombre_en: 'Hard Gel ½ oz', descripcion: '', descripcion_en: '',
+      tonos: [{ nombre: 'Cristy' }, { nombre: 'Blush Aura' }, { nombre: 'Esmeralda' }, { nombre: 'Susy' }, { nombre: 'Golden Sand' }, { nombre: 'Princess' }] },
+    { id: 'builder-gel-plus', categoria: 'gel', icono: 'botella', foto: '', disponible: true, precio: 11.50, precioAlumna: null,
+      nombre: 'Builder Gel+ Bottle Edition', nombre_en: 'Builder Gel+ Bottle Edition', descripcion: '', descripcion_en: '',
+      tonos: [{ nombre: 'Classy' }, { nombre: 'Silk' }, { nombre: 'Moni' }, { nombre: 'Blush' }, { nombre: 'Bloom' }, { nombre: 'Dream' }] },
+    { id: 'rubber-gel-base', categoria: 'gel', icono: 'botella', foto: '', disponible: true, precio: 11.25, precioAlumna: null,
+      nombre: 'Rubber Gel Base Coat', nombre_en: 'Rubber Gel Base Coat', descripcion: '', descripcion_en: '',
+      tonos: [{ nombre: 'Bare Cloud' }, { nombre: 'Silk Blossom' }, { nombre: 'Soft Peony' }, { nombre: 'Petal Bloom' }, { nombre: 'Terracota Blush' }, { nombre: 'Angela Luisa' }] },
+
     /* ---------- PREPARACIÓN Y ACABADO ---------- */
     { id: 'nail-prep-dehydrator', categoria: 'preparacion', icono: 'botella', disponible: true, precio: 6.25, precioAlumna: null,
       foto: '/img/tienda/productos/hybrid-dehydrator.webp',
@@ -119,11 +134,23 @@ window.IL_TIENDA = {
       nombre: 'Lima Zebra 100/100', nombre_en: 'Zebra file 100/100', descripcion: '', descripcion_en: '' },
     { id: 'lima-zebra-150', categoria: 'tips', icono: 'lima', foto: '', disponible: true, precio: 1.60, precioAlumna: null,
       nombre: 'Lima Zebra 150/180', nombre_en: 'Zebra file 150/180', descripcion: '', descripcion_en: '' },
+    { id: 'xtendpro-gel', categoria: 'tips', icono: 'botella', foto: '', disponible: true, precio: 11.95, precioAlumna: null,
+      nombre: 'XtendPro Gel – adhesivo para tips 0.5 oz', nombre_en: 'XtendPro Gel – nail tip adhesive 0.5 oz', descripcion: '', descripcion_en: '' },
+
+    /* ---------- BROCAS PARA TORNO ---------- */
+    { id: 'broca-precision-round', categoria: 'brocas', icono: 'broca', foto: '', disponible: true, precio: 21.95, precioAlumna: null,
+      nombre: 'Broca de carburo Precision Round', nombre_en: 'Precision Round carbide drill bit', descripcion: '', descripcion_en: '' },
+    { id: 'broca-precision-cuticle', categoria: 'brocas', icono: 'broca', foto: '', disponible: true, precio: 19.95, precioAlumna: null,
+      nombre: 'Broca de carburo Precision Cuticle', nombre_en: 'Precision Cuticle carbide drill bit', descripcion: '', descripcion_en: '' },
 
     /* ---------- PARA CLIENTAS ---------- */
     { id: 'aceite-cuticula-pina', categoria: 'clientas', icono: 'gotero', foto: '', disponible: true, precio: 6.75, precioAlumna: null,
       nombre: 'Aceite de cutícula de piña 1 oz', nombre_en: 'Pineapple cuticle oil 1 oz',
       descripcion: 'Hidrata tus cutículas y mantiene tu manicura linda por más tiempo.',
-      descripcion_en: 'Hydrates your cuticles and keeps your manicure looking beautiful for longer.' }
+      descripcion_en: 'Hydrates your cuticles and keeps your manicure looking beautiful for longer.' },
+    { id: 'serum-cuticula-peach', categoria: 'clientas', icono: 'gotero', foto: '', disponible: true, precio: 9.99, precioAlumna: null,
+      nombre: 'Sérum de cutícula Peach', nombre_en: 'Peach cuticle serum', descripcion: '', descripcion_en: '' },
+    { id: 'serum-cuticula-aloe', categoria: 'clientas', icono: 'gotero', foto: '', disponible: true, precio: 9.99, precioAlumna: null,
+      nombre: 'Sérum de cutícula con extracto de aloe vera', nombre_en: 'Aloe vera extract cuticle serum', descripcion: '', descripcion_en: '' }
   ]
 };
