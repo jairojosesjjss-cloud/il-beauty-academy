@@ -10,12 +10,14 @@
    - fotos: lista opcional de varias imágenes; se pasan hacia los lados y se abren en grande al tocarlas.
    - foto: deja '' hasta tener la imagen; luego pon la ruta, por ejemplo
      '/img/tienda/monomero-2oz.jpg' (cuadrada, mínimo 800×800).
+   - mostrarKits: false oculta la sección de kits (y su banner). Ponlo en true para volver a mostrarla.
    - Para ocultar el banner de temporada: temporada.mostrar = false
      (también se oculta solo después de la fecha "hasta").
    ===================================================================== */
 window.IL_TIENDA = {
   whatsapp: '19253908288',
   sms: '+19253908288',
+  mostrarKits: false,
   temporada: { mostrar: true, hasta: '2026-12-25', kit: 'kit-acrilico-basico' },
 
   categorias: [
