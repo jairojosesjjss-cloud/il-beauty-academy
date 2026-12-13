@@ -140,19 +140,21 @@
   }
 
   function render() {
-    var kits = T.productos.filter(function (p) { return p.categoria === 'kits'; });
+    var verKits = T.mostrarKits !== false;
+    var kits = verKits ? T.productos.filter(function (p) { return p.categoria === 'kits'; }) : [];
+    $('#kits').hidden = !kits.length;
     $('#t-kits').innerHTML = kits.map(kitCard).join('');
     $('#t-cats').innerHTML = T.categorias.filter(function (c) { return c.id !== 'kits'; }).map(function (c) {
       var items = T.productos.filter(function (p) { return p.categoria === c.id; });
       if (!items.length) return '';
       return '<section class="t-cat" id="cat-' + c.id + '"><h3 class="t-cat-h">' + esc(L(c.es, c.en)) + '</h3><div class="t-grid">' + items.map(prodCard).join('') + '</div></section>';
     }).join('');
-    $('#t-chips').innerHTML = T.categorias.map(function (c) {
+    $('#t-chips').innerHTML = T.categorias.filter(function (c) { return c.id !== 'kits' || kits.length; }).map(function (c) {
       return '<a href="#' + (c.id === 'kits' ? 'kits' : 'cat-' + c.id) + '">' + esc(L(c.es, c.en).replace(/:.*/, '')) + '</a>';
     }).join('');
     // Banner de temporada: se oculta solo después de la fecha "hasta"
     var t = T.temporada, ban = $('#t-season');
-    var vigente = t && t.mostrar && new Date() < new Date(t.hasta + 'T23:59:59-08:00');
+    var vigente = kits.length && t && t.mostrar && new Date() < new Date(t.hasta + 'T23:59:59-08:00');
     ban.hidden = !vigente;
     var kit = T.productos.filter(function (p) { return p.id === (t && t.kit); })[0];
     if (vigente && kit) $('#t-season-btn').setAttribute('href', '#' + kit.id);
