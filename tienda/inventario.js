@@ -5,7 +5,7 @@
    - disponible: true o false (false muestra "Agotado – pregúntanos").
    - mensaje (solo kits): texto exacto que se abre en WhatsApp.
    - caracteristicas / caracteristicas_en: lista opcional que se ve en «Ver características».
-   - fotoInfo / fotoInfo_en: imagen informativa opcional dentro de «Ver características».
+   - fotos: lista opcional de varias imágenes; se pasan hacia los lados y se abren en grande al tocarlas.
    - foto: deja '' hasta tener la imagen; luego pon la ruta, por ejemplo
      '/img/tienda/monomero-2oz.jpg' (cuadrada, mínimo 800×800).
    - Para ocultar el banner de temporada: temporada.mostrar = false
@@ -82,7 +82,7 @@ window.IL_TIENDA = {
     /* ---------- PREPARACIÓN Y ACABADO ---------- */
     { id: 'nail-prep-dehydrator', categoria: 'preparacion', icono: 'botella', disponible: true, precio: 6.25, precioAlumna: null,
       foto: '/img/tienda/productos/hybrid-dehydrator.webp',
-      fotoInfo: '/img/tienda/productos/hybrid-dehydrator-info-es.webp', fotoInfo_en: '/img/tienda/productos/hybrid-dehydrator-info-en.webp',
+      fotos: ['/img/tienda/productos/hybrid-dehydrator.webp', '/img/tienda/productos/hybrid-dehydrator-info-en.webp', '/img/tienda/productos/hybrid-dehydrator-info-es.webp'],
       nombre: 'Nail Prep Dehydrator ½ oz', nombre_en: 'Nail Prep Dehydrator ½ oz',
       descripcion: 'Hybrid Dehydrator de Legacy Nails, 0.5 fl oz (15 ml).', descripcion_en: 'Legacy Nails Hybrid Dehydrator, 0.5 fl oz (15 ml).',
       caracteristicas: [
