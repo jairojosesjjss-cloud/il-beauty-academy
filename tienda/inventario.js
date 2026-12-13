@@ -3,6 +3,7 @@
    Para editar:
    - precio / precioAlumna / precioAntes: números en dólares (sin sales tax).
    - disponible: true o false (false muestra "Agotado – pregúntanos").
+   - mensaje (solo kits): texto exacto que se abre en WhatsApp.
    - foto: deja '' hasta tener la imagen; luego pon la ruta, por ejemplo
      '/img/tienda/monomero-2oz.jpg' (cuadrada, mínimo 800×800).
    - Para ocultar el banner de temporada: temporada.mostrar = false
@@ -26,6 +27,8 @@ window.IL_TIENDA = {
     /* ---------- KITS ---------- */
     {
       id: 'kit-acrilico-basico', categoria: 'kits', icono: 'kit', foto: '', disponible: true,
+      mensaje: "Hola Lorena 👋 Quiero el Kit Acrílico Básico. ¿Soy alumna IL Beauty? (Sí/No): ",
+      mensaje_en: "Hi Lorena 👋 I'd like the Basic Acrylic Kit. Am I an IL Beauty student? (Yes/No): ",
       nombre: 'Kit Acrílico Básico', nombre_en: 'Basic Acrylic Kit',
       precioAntes: 78.35, precio: 70, precioAlumna: 65,
       etiqueta: 'Ideal para el curso de Acrílico Básico', etiqueta_en: 'Perfect for the Basic Acrylic course',
@@ -34,6 +37,8 @@ window.IL_TIENDA = {
     },
     {
       id: 'kit-reposicion-acrilico', categoria: 'kits', icono: 'kit', foto: '', disponible: true,
+      mensaje: "Hola Lorena 👋 Quiero el Kit Reposición Acrílico. Color del Cover (Nude o Almond): . ¿Soy alumna IL Beauty? (Sí/No): ",
+      mensaje_en: "Hi Lorena 👋 I'd like the Acrylic Refill Kit. Cover color (Nude or Almond): . Am I an IL Beauty student? (Yes/No): ",
       nombre: 'Kit Reposición Acrílico', nombre_en: 'Acrylic Refill Kit',
       precioAntes: 28.85, precio: 27, precioAlumna: 25,
       descripcion: 'Incluye: Monómero 2 oz + polvo Clear 1 oz + polvo Cover (Nude o Almond, a elegir) + 2 limas Zebra.',
@@ -41,6 +46,8 @@ window.IL_TIENDA = {
     },
     {
       id: 'kit-tips', categoria: 'kits', icono: 'kit', foto: '', disponible: true,
+      mensaje: "Hola Lorena 👋 Quiero el Kit Tips. Forma (Coffin o Square): . ¿Soy alumna IL Beauty? (Sí/No): ",
+      mensaje_en: "Hi Lorena 👋 I'd like the Tips Kit. Shape (Coffin or Square): . Am I an IL Beauty student? (Yes/No): ",
       nombre: 'Kit Tips', nombre_en: 'Tips Kit',
       precioAntes: 25.15, precio: 24, precioAlumna: 22,
       descripcion: 'Incluye: Tips Smart Shape XXL (Coffin o Square, 320 pzas) + Acrylic Top Coat + 2 limas Zebra.',
@@ -48,6 +55,8 @@ window.IL_TIENDA = {
     },
     {
       id: 'kit-preparacion', categoria: 'kits', icono: 'kit', foto: '', disponible: true,
+      mensaje: "Hola Lorena 👋 Quiero el Kit Preparación. ¿Soy alumna IL Beauty? (Sí/No): ",
+      mensaje_en: "Hi Lorena 👋 I'd like the Prep Kit. Am I an IL Beauty student? (Yes/No): ",
       nombre: 'Kit Preparación', nombre_en: 'Prep Kit',
       precioAntes: 12.50, precio: 12, precioAlumna: 11,
       descripcion: 'Incluye: Nail Prep Dehydrator + primer sin ácido.',
