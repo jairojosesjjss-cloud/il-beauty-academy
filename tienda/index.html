@@ -136,6 +136,16 @@
   .t-student{display:flex;flex-direction:column;margin-left:auto;text-align:right;}
   .t-student small{font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--gold-deep);}
   .t-student b{font-size:1.7rem;line-height:1.1;}
+  .t-more{font-size:.8rem;}
+  .t-grid:has(.t-more[open]){align-items:start;}
+  .t-more summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:.3rem;min-height:40px;color:var(--gold-deep);font-weight:600;}
+  .t-more summary::-webkit-details-marker{display:none;}
+  .t-more summary::after{content:"+";font-weight:400;font-size:1.05rem;}
+  .t-more[open] summary::after{content:"−";}
+  .t-more ul{list-style:none;display:grid;gap:.4rem;margin:.1rem 0 .7rem;}
+  .t-more li{position:relative;padding-left:1rem;color:var(--ink-soft);line-height:1.5;}
+  .t-more li::before{content:"";position:absolute;left:0;top:.55em;width:5px;height:5px;background:var(--gold);border-radius:50%;}
+  .t-more img{width:100%;height:auto;border:1px solid var(--line);margin-bottom:.4rem;}
   .t-price{font-size:1.15rem;font-weight:700;margin-top:auto;}
   .t-out{font-size:.78rem;font-weight:600;color:#a3361b;background:#fbe9e4;padding:.45rem .6rem;}
   .off .t-ph{opacity:.55;}
@@ -235,6 +245,8 @@
     .t-item .t-body{padding:.7rem .65rem .75rem;gap:.35rem;}
     .t-item .t-body h3{font-size:.8rem;line-height:1.35;}
     .t-item .t-desc{font-size:.76rem;line-height:1.5;}
+    .t-more{font-size:.74rem;}
+    .t-item .t-ph.has-img{padding:.3rem;}
     .t-item .t-price{font-size:1.02rem;}
     .t-item .t-wa{min-height:46px;padding:.55rem .4rem;font-size:.66rem;letter-spacing:.02em;line-height:1.25;text-align:center;gap:.35rem;}
     .t-item .t-wa svg{width:16px;height:16px;}
@@ -398,8 +410,8 @@ fbq('track','PageView');
 document.querySelectorAll('.nav-links a').forEach(function(a){a.addEventListener('click',function(){document.getElementById('navtog').checked=false;});});
 </script>
 <script src="/lang.js?v=18"></script>
-<script src="/tienda/inventario.js?v=3"></script>
-<script src="/tienda/tienda-wa.js?v=3"></script>
+<script src="/tienda/inventario.js?v=4"></script>
+<script src="/tienda/tienda-wa.js?v=4"></script>
 <script>
 document.addEventListener('click', function (e) {
   var a = e.target.closest('a[href*="wa.me"], a[href*="whatsapp.com"], a[href^="sms:"]');

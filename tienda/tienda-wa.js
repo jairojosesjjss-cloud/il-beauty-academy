@@ -53,10 +53,18 @@
         '<span class="t-student"><small>' + L('Precio alumna IL Beauty', 'IL Beauty student price') + '</small><b>' + usd(p.precioAlumna) + '</b></span>' +
       '</div>' + agotado(p) + botones(p, msgKit(p)) + '</div></article>';
   }
+  function mas(p) {
+    var list = en() && p.caracteristicas_en ? p.caracteristicas_en : p.caracteristicas;
+    var info = en() && p.fotoInfo_en ? p.fotoInfo_en : p.fotoInfo;
+    if (!(list && list.length) && !info) return '';
+    return '<details class="t-more"><summary>' + L('Ver características', 'See features') + '</summary>' +
+      (list && list.length ? '<ul>' + list.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '') +
+      (info ? '<img src="' + esc(info) + '" alt="' + esc(L('Características de ', 'Features of ') + nom(p)) + '" loading="lazy" width="446" height="511">' : '') + '</details>';
+  }
   function prodCard(p) {
     return '<article class="t-item' + (p.disponible ? '' : ' off') + '" id="' + p.id + '">' + foto(p) +
       '<div class="t-body"><h3>' + esc(nom(p)) + '</h3>' + (desc(p) ? '<p class="t-desc">' + esc(desc(p)) + '</p>' : '') +
-      '<p class="t-price">' + usd(p.precio) + '</p>' + agotado(p) + botones(p, msgProducto(p)) + '</div></article>';
+      mas(p) + '<p class="t-price">' + usd(p.precio) + '</p>' + agotado(p) + botones(p, msgProducto(p)) + '</div></article>';
   }
 
   function render() {
