@@ -17,8 +17,9 @@
       'Hi Lorena 👋 I\'d like to order: ' + nom(p) + ' (' + usd(p.precio) + '). Do you have it available?');
   }
   function msgKit(p) {
-    return L('Hola Lorena 👋 Quiero el ' + p.nombre + '. Soy alumna de [curso] / No soy alumna.',
-      'Hi Lorena 👋 I\'d like the ' + nom(p) + '. I\'m a student of [course] / I\'m not a student.');
+    if (p.mensaje) return L(p.mensaje, p.mensaje_en || p.mensaje);
+    return L('Hola Lorena 👋 Quiero el ' + p.nombre + '. ¿Soy alumna IL Beauty? (Sí/No): ',
+      'Hi Lorena 👋 I\'d like the ' + nom(p) + '. Am I an IL Beauty student? (Yes/No): ');
   }
 
   var ICON = {
