@@ -4,6 +4,8 @@
    - precio / precioAlumna / precioAntes: números en dólares (sin sales tax).
    - disponible: true o false (false muestra "Agotado – pregúntanos").
    - mensaje (solo kits): texto exacto que se abre en WhatsApp.
+   - caracteristicas / caracteristicas_en: lista opcional que se ve en «Ver características».
+   - fotoInfo / fotoInfo_en: imagen informativa opcional dentro de «Ver características».
    - foto: deja '' hasta tener la imagen; luego pon la ruta, por ejemplo
      '/img/tienda/monomero-2oz.jpg' (cuadrada, mínimo 800×800).
    - Para ocultar el banner de temporada: temporada.mostrar = false
@@ -78,8 +80,25 @@ window.IL_TIENDA = {
       nombre: 'Acrylic Top Coat ½ oz', nombre_en: 'Acrylic Top Coat ½ oz', descripcion: 'Brillo para acrílico.', descripcion_en: 'High shine for acrylic.' },
 
     /* ---------- PREPARACIÓN Y ACABADO ---------- */
-    { id: 'nail-prep-dehydrator', categoria: 'preparacion', icono: 'botella', foto: '', disponible: true, precio: 6.25, precioAlumna: null,
-      nombre: 'Nail Prep Dehydrator ½ oz', nombre_en: 'Nail Prep Dehydrator ½ oz', descripcion: '', descripcion_en: '' },
+    { id: 'nail-prep-dehydrator', categoria: 'preparacion', icono: 'botella', disponible: true, precio: 6.25, precioAlumna: null,
+      foto: '/img/tienda/productos/hybrid-dehydrator.webp',
+      fotoInfo: '/img/tienda/productos/hybrid-dehydrator-info-es.webp', fotoInfo_en: '/img/tienda/productos/hybrid-dehydrator-info-en.webp',
+      nombre: 'Nail Prep Dehydrator ½ oz', nombre_en: 'Nail Prep Dehydrator ½ oz',
+      descripcion: 'Hybrid Dehydrator de Legacy Nails, 0.5 fl oz (15 ml).', descripcion_en: 'Legacy Nails Hybrid Dehydrator, 0.5 fl oz (15 ml).',
+      caracteristicas: [
+        'Deshidrata la uña natural: elimina aceites y humedad para que el producto se adhiera mejor.',
+        'Ayuda a la adhesión del acrílico o gel hasta por 4 semanas, sin levantamientos.',
+        'Fórmula libre de ácido, suave con la uña natural.',
+        'Evaporación rápida, sin dejar residuos pegajosos ni grasosos.',
+        'Compatible con todos los sistemas de acrílico y gel.'
+      ],
+      caracteristicas_en: [
+        'Dehydrates the natural nail: removes oils and moisture for better product adhesion.',
+        'Helps acrylic or gel adhesion for up to 4 weeks, without lifting.',
+        'Acid-free formula, gentle on the natural nail.',
+        'Fast-evaporating, with no sticky or oily residue.',
+        'Compatible with all acrylic and gel systems.'
+      ] },
     { id: 'primer-sin-acido', categoria: 'preparacion', icono: 'botella', foto: '', disponible: true, precio: 6.25, precioAlumna: null,
       nombre: 'Primer sin ácido ½ oz', nombre_en: 'Acid-free primer ½ oz', descripcion: '', descripcion_en: '' },
     { id: 'wipe-finish-solution', categoria: 'preparacion', icono: 'botella', foto: '', disponible: true, precio: 10.00, precioAlumna: null,
