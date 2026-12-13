@@ -12,16 +12,25 @@
   function desc(p) { return en() && p.descripcion_en ? p.descripcion_en : p.descripcion; }
   function wa(text) { return 'https://wa.me/' + T.whatsapp + '?text=' + encodeURIComponent(text); }
 
-  function msgProducto(p, tono) {
-    if (p.tonos && p.tonos.length) {
-      return tono
-        ? L('Hola Lorena 👋 Quiero pedir: ' + p.nombre + ', tono ' + tono + ' (' + usd(p.precio) + '). ¿Lo tienes disponible?',
-            'Hi Lorena 👋 I\'d like to order: ' + nom(p) + ', shade ' + tono + ' (' + usd(p.precio) + '). Do you have it available?')
-        : L('Hola Lorena 👋 Quiero pedir: ' + p.nombre + ' (' + usd(p.precio) + '). Tono: ',
-            'Hi Lorena 👋 I\'d like to order: ' + nom(p) + ' (' + usd(p.precio) + '). Shade: ');
+  // Opciones (tonos con color o aromas): selección guardada por producto
+  var SEL = {};
+  function opc(p) {
+    if (p.tonos && p.tonos.length) return { lista: p.tonos, color: true, uno: L('tono', 'shade'), varios: L('tonos', 'shades'), titulo: L('Tono', 'Shade') };
+    if (p.aromas && p.aromas.length) return { lista: p.aromas, color: false, uno: L('aroma', 'scent'), varios: L('aromas', 'scents'), titulo: L('Aroma', 'Scent') };
+    return null;
+  }
+  function onom(o) { return en() && o.nombre_en ? o.nombre_en : o.nombre; }
+  function msgProducto(p) {
+    var o = opc(p), pr = ' (' + usd(p.precio) + ')';
+    if (o) {
+      var t = SEL[p.id] != null ? o.lista[SEL[p.id]] : null;
+      if (t) return L('Hola Lorena 👋 Quiero pedir: ' + p.nombre + ' – ' + o.uno + ' ' + t.nombre + pr + '. ¿Lo tienes disponible?',
+        'Hi Lorena 👋 I\'d like to order: ' + nom(p) + ' – ' + o.uno + ' ' + onom(t) + pr + '. Do you have it available?');
+      return L('Hola Lorena 👋 Quiero pedir: ' + p.nombre + pr + '. ¿Qué ' + o.varios + ' tienes disponibles?',
+        'Hi Lorena 👋 I\'d like to order: ' + nom(p) + pr + '. Which ' + o.varios + ' do you have available?');
     }
-    return L('Hola Lorena 👋 Quiero pedir: ' + p.nombre + ' (' + usd(p.precio) + '). ¿Lo tienes disponible?',
-      'Hi Lorena 👋 I\'d like to order: ' + nom(p) + ' (' + usd(p.precio) + '). Do you have it available?');
+    return L('Hola Lorena 👋 Quiero pedir: ' + p.nombre + pr + '. ¿Lo tienes disponible?',
+      'Hi Lorena 👋 I\'d like to order: ' + nom(p) + pr + '. Do you have it available?');
   }
   function msgKit(p) {
     if (p.mensaje) return L(p.mensaje, p.mensaje_en || p.mensaje);
@@ -119,24 +128,40 @@
     return '<details class="t-more"><summary>' + L('Ver características', 'See features') + '</summary>' +
       '<ul>' + list.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></details>';
   }
-  function tonos(p) {
-    if (!(p.tonos && p.tonos.length)) return '';
-    return '<label class="t-tono"><span>' + L('Tono', 'Shade') + '</span><select data-tono="' + p.id + '">' +
-      '<option value="">' + L('Elige un tono', 'Choose a shade') + '</option>' +
-      p.tonos.map(function (t) {
-        var off = t.disponible === false;
-        return '<option value="' + esc(t.nombre) + '"' + (off ? ' disabled' : '') + '>' + esc(t.nombre) + (off ? L(' (agotado)', ' (sold out)') : '') + '</option>';
-      }).join('') + '</select></label>';
+  function opcInfo(p, o) {
+    var i = SEL[p.id], t = i != null ? o.lista[i] : null;
+    if (!t) return '<span class="t-op-hint">' + L('Toca un ' + o.uno + ' para verlo.', 'Tap a ' + o.uno + ' to see it.') + '</span>';
+    var d = en() ? t.desc_en : t.desc;
+    return '<b>' + esc(onom(t)) + '</b>' + (d ? ' — ' + esc(d) : '') +
+      (t.disponible === false ? ' <span class="t-op-out">' + L('Agotado – pregúntanos', 'Sold out – ask us') + '</span>' : '');
   }
-  document.addEventListener('change', function (e) {
-    var sel = e.target.closest && e.target.closest('select[data-tono]'); if (!sel) return;
-    var p = T.productos.filter(function (x) { return x.id === sel.getAttribute('data-tono'); })[0]; if (!p) return;
-    var a = document.querySelector('#' + p.id + ' .t-wa'); if (a) a.href = wa(msgProducto(p, sel.value));
+  function opciones(p) {
+    var o = opc(p); if (!o) return '';
+    var btns = o.lista.map(function (t, i) {
+      var off = t.disponible === false, on = SEL[p.id] === i;
+      var lbl = onom(t) + (o.color && (en() ? t.desc_en : t.desc) ? ', ' + (en() ? t.desc_en : t.desc) : '') + (off ? L(' (agotado)', ' (sold out)') : '');
+      return o.color
+        ? '<button type="button" class="t-sw' + (off ? ' x' : '') + '" data-op="' + p.id + '" data-i="' + i + '" aria-pressed="' + on + '" aria-label="' + esc(lbl) + '" title="' + esc(lbl) + '" style="--c:' + esc(t.color) + '"></button>'
+        : '<button type="button" class="t-pill' + (off ? ' x' : '') + '" data-op="' + p.id + '" data-i="' + i + '" aria-pressed="' + on + '">' + esc(onom(t)) + (off ? L(' (agotado)', ' (sold out)') : '') + '</button>';
+    }).join('');
+    return '<div class="t-op" role="group" aria-label="' + esc(o.titulo + ' · ' + nom(p)) + '"><span class="t-op-t">' + o.titulo + '</span>' +
+      '<div class="t-op-list">' + btns + '</div><p class="t-op-info" aria-live="polite">' + opcInfo(p, o) + '</p>' +
+      (o.color ? '<p class="t-op-note">' + L('Los colores pueden variar según la pantalla.', 'Colors may vary depending on your screen.') + '</p>' : '') + '</div>';
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-op]'); if (!b) return;
+    var id = b.getAttribute('data-op'), i = +b.getAttribute('data-i');
+    var p = T.productos.filter(function (x) { return x.id === id; })[0]; if (!p) return;
+    SEL[id] = SEL[id] === i ? null : i;
+    var card = document.getElementById(id), o = opc(p);
+    Array.prototype.forEach.call(card.querySelectorAll('[data-op]'), function (x) { x.setAttribute('aria-pressed', String(+x.getAttribute('data-i') === SEL[id])); });
+    card.querySelector('.t-op-info').innerHTML = opcInfo(p, o);
+    card.querySelector('.t-wa').href = wa(msgProducto(p));
   });
   function prodCard(p) {
     return '<article class="t-item' + (p.disponible ? '' : ' off') + '" id="' + p.id + '">' + foto(p) +
       '<div class="t-body"><h3>' + esc(nom(p)) + '</h3>' + (desc(p) ? '<p class="t-desc">' + esc(desc(p)) + '</p>' : '') +
-      mas(p) + tonos(p) + '<p class="t-price">' + usd(p.precio) + '</p>' + agotado(p) + botones(p, msgProducto(p)) + '</div></article>';
+      mas(p) + opciones(p) + '<p class="t-price">' + usd(p.precio) + '</p>' + agotado(p) + botones(p, msgProducto(p)) + '</div></article>';
   }
 
   function render() {
@@ -163,10 +188,10 @@
     Array.prototype.forEach.call(document.querySelectorAll('[data-wa-general]'), function (a) { a.href = gen; });
     var ask = wa(L('Hola Lorena 👋 No sé qué necesito, ¿me ayudas a armar mi kit?', 'Hi Lorena 👋 I\'m not sure what I need. Can you help me put together my kit?'));
     Array.prototype.forEach.call(document.querySelectorAll('[data-wa-ayuda]'), function (a) { a.href = ask; });
-    document.title = L('Productos de acrílico Legacy Nails en Antioch, CA | IL Beauty Academy', 'Legacy Nails acrylic products in Antioch, CA | IL Beauty Academy');
+    document.title = L('Productos Legacy Nails en Antioch, CA | IL Beauty Academy', 'Legacy Nails Products in Antioch, CA | IL Beauty Academy');
     var m = document.querySelector('meta[name="description"]');
-    if (m) m.content = L('Monómero, polvos acrílicos, pinceles, tips y kits para manicuristas y alumnas. Pide por WhatsApp y recoge en IL Beauty Academy, Antioch, CA.',
-      'Monomer, acrylic powders, brushes, tips and kits for nail techs and students. Order on WhatsApp and pick up at IL Beauty Academy, Antioch, CA.');
+    if (m) m.content = L('Geles, monómero, polvos acrílicos, pinceles, tips y fresas para manicuristas y alumnas. Pide por WhatsApp y recoge en IL Beauty Academy, Antioch, CA.',
+      'Gels, monomer, acrylic powders, brushes, tips and drill bits for nail techs and students. Order on WhatsApp and pick up at IL Beauty Academy, Antioch, CA.');
   }
   function paint() { render(); bindGal(); }
   paint();
