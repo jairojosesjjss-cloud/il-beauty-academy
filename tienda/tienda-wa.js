@@ -12,7 +12,14 @@
   function desc(p) { return en() && p.descripcion_en ? p.descripcion_en : p.descripcion; }
   function wa(text) { return 'https://wa.me/' + T.whatsapp + '?text=' + encodeURIComponent(text); }
 
-  function msgProducto(p) {
+  function msgProducto(p, tono) {
+    if (p.tonos && p.tonos.length) {
+      return tono
+        ? L('Hola Lorena 👋 Quiero pedir: ' + p.nombre + ', tono ' + tono + ' (' + usd(p.precio) + '). ¿Lo tienes disponible?',
+            'Hi Lorena 👋 I\'d like to order: ' + nom(p) + ', shade ' + tono + ' (' + usd(p.precio) + '). Do you have it available?')
+        : L('Hola Lorena 👋 Quiero pedir: ' + p.nombre + ' (' + usd(p.precio) + '). Tono: ',
+            'Hi Lorena 👋 I\'d like to order: ' + nom(p) + ' (' + usd(p.precio) + '). Shade: ');
+    }
     return L('Hola Lorena 👋 Quiero pedir: ' + p.nombre + ' (' + usd(p.precio) + '). ¿Lo tienes disponible?',
       'Hi Lorena 👋 I\'d like to order: ' + nom(p) + ' (' + usd(p.precio) + '). Do you have it available?');
   }
@@ -29,6 +36,8 @@
     pincel: '<path d="M14 4l6 6-7 7-6-6 7-7z"/><path d="M7 11l-3 3 3 3 3-3"/><path d="M4 20l3-3"/>',
     tips: '<path d="M8 21V10a4 4 0 0 1 8 0v11"/><path d="M8 16h8"/>',
     lima: '<rect x="9" y="2.5" width="6" height="19" rx="3" transform="rotate(30 12 12)"/>',
+    frasco: '<rect x="6" y="11" width="12" height="9" rx="2"/><rect x="7" y="6" width="10" height="5" rx="1"/>',
+    broca: '<path d="M10 2h4v6h-4z"/><path d="M10 8h4l-.5 3 .5 3-.5 3-1.5 5-1.5-5-.5-3 .5-3z"/>',
     gotero: '<path d="M12 3s5 6 5 10a5 5 0 0 1-10 0c0-4 5-10 5-10z"/>'
   };
   function fotosDe(p) { return p.fotos && p.fotos.length ? p.fotos : (p.foto ? [p.foto] : []); }
@@ -110,10 +119,24 @@
     return '<details class="t-more"><summary>' + L('Ver características', 'See features') + '</summary>' +
       '<ul>' + list.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></details>';
   }
+  function tonos(p) {
+    if (!(p.tonos && p.tonos.length)) return '';
+    return '<label class="t-tono"><span>' + L('Tono', 'Shade') + '</span><select data-tono="' + p.id + '">' +
+      '<option value="">' + L('Elige un tono', 'Choose a shade') + '</option>' +
+      p.tonos.map(function (t) {
+        var off = t.disponible === false;
+        return '<option value="' + esc(t.nombre) + '"' + (off ? ' disabled' : '') + '>' + esc(t.nombre) + (off ? L(' (agotado)', ' (sold out)') : '') + '</option>';
+      }).join('') + '</select></label>';
+  }
+  document.addEventListener('change', function (e) {
+    var sel = e.target.closest && e.target.closest('select[data-tono]'); if (!sel) return;
+    var p = T.productos.filter(function (x) { return x.id === sel.getAttribute('data-tono'); })[0]; if (!p) return;
+    var a = document.querySelector('#' + p.id + ' .t-wa'); if (a) a.href = wa(msgProducto(p, sel.value));
+  });
   function prodCard(p) {
     return '<article class="t-item' + (p.disponible ? '' : ' off') + '" id="' + p.id + '">' + foto(p) +
       '<div class="t-body"><h3>' + esc(nom(p)) + '</h3>' + (desc(p) ? '<p class="t-desc">' + esc(desc(p)) + '</p>' : '') +
-      mas(p) + '<p class="t-price">' + usd(p.precio) + '</p>' + agotado(p) + botones(p, msgProducto(p)) + '</div></article>';
+      mas(p) + tonos(p) + '<p class="t-price">' + usd(p.precio) + '</p>' + agotado(p) + botones(p, msgProducto(p)) + '</div></article>';
   }
 
   function render() {
