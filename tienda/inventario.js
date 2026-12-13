@@ -35,21 +35,21 @@ window.IL_TIENDA = {
     {
       id: 'kit-reposicion-acrilico', categoria: 'kits', icono: 'kit', foto: '', disponible: true,
       nombre: 'Kit Reposición Acrílico', nombre_en: 'Acrylic Refill Kit',
-      precioAntes: 28.85, precio: null, precioAlumna: 25,
+      precioAntes: 28.85, precio: 27, precioAlumna: 25,
       descripcion: 'Incluye: Monómero 2 oz + polvo Clear 1 oz + polvo Cover (Nude o Almond, a elegir) + 2 limas Zebra.',
       descripcion_en: 'Includes: 2 oz monomer + 1 oz Clear powder + Cover powder (Nude or Almond, your choice) + 2 Zebra files.'
     },
     {
       id: 'kit-tips', categoria: 'kits', icono: 'kit', foto: '', disponible: true,
       nombre: 'Kit Tips', nombre_en: 'Tips Kit',
-      precioAntes: 25.15, precio: null, precioAlumna: 22,
+      precioAntes: 25.15, precio: 24, precioAlumna: 22,
       descripcion: 'Incluye: Tips Smart Shape XXL (Coffin o Square, 320 pzas) + Acrylic Top Coat + 2 limas Zebra.',
       descripcion_en: 'Includes: Smart Shape XXL tips (Coffin or Square, 320 pcs) + Acrylic Top Coat + 2 Zebra files.'
     },
     {
       id: 'kit-preparacion', categoria: 'kits', icono: 'kit', foto: '', disponible: true,
       nombre: 'Kit Preparación', nombre_en: 'Prep Kit',
-      precioAntes: 12.50, precio: null, precioAlumna: 11,
+      precioAntes: 12.50, precio: 12, precioAlumna: 11,
       descripcion: 'Incluye: Nail Prep Dehydrator + primer sin ácido.',
       descripcion_en: 'Includes: Nail Prep Dehydrator + acid-free primer.'
     },

@@ -76,7 +76,7 @@
     var kit = T.productos.filter(function (p) { return p.id === (t && t.kit); })[0];
     if (vigente && kit) $('#t-season-btn').setAttribute('href', '#' + kit.id);
     // Botón general del hero y del cierre
-    var gen = wa(L('Hola Lorena 👋 Quiero pedir productos Legacy Nails.', 'Hi Lorena 👋 I\'d like to order Legacy Nails products.'));
+    var gen = wa(L('Hola Lorena 👋 Vi la tienda en la página web y quiero pedir productos Legacy Nails. ¿Me ayudas?', 'Hi Lorena 👋 I saw the shop on the website and I\'d like to order Legacy Nails products. Can you help me?'));
     Array.prototype.forEach.call(document.querySelectorAll('[data-wa-general]'), function (a) { a.href = gen; });
     var ask = wa(L('Hola Lorena 👋 No sé qué necesito, ¿me ayudas a armar mi kit?', 'Hi Lorena 👋 I\'m not sure what I need. Can you help me put together my kit?'));
     Array.prototype.forEach.call(document.querySelectorAll('[data-wa-ayuda]'), function (a) { a.href = ask; });
