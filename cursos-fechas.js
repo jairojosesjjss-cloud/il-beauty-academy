@@ -15,7 +15,7 @@ window.IL_CURSOS = {
   pro:      { es: "Manicura Rusa Pro",       en: "Russian Manicure Pro",      precio: "$1,100", color: "#C9A84C", url: "/manicura-rusa-pro/" },
   completa: { es: "Manicura Rusa Completa",  en: "Complete Russian Manicure", precio: "$1,550", color: "#C77D8F", url: "/manicura-rusa-completa/" },
   acrilico: { es: "Acrílico Básico",         en: "Basic Acrylic",             precio: "$850",   color: "#8C6FB3", url: "/acrilico-basico/" },
-  pedicura: { es: "Pedicura en Seco",        en: "Dry Pedicure",              precio: "$1,250", color: "#5E9C8F", url: "/cursos/#curso-pedicura" }
+  pedicura: { es: "Pedicura en Seco",        en: "Dry Pedicure",              precio: "$1,250", color: "#5E9C8F", url: "/pedicura-en-seco/" }
 };
 
 window.IL_FECHAS = [

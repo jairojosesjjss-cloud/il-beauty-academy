@@ -305,6 +305,10 @@
     .brand-plate::before,.brand-plate::after{max-width:22px;}
     .brand-plate span{font-size:0.75rem;letter-spacing:0.16em;}
   }
+  a.course-img{display:block;}
+  .course-link{color:inherit;text-decoration:none;}
+  .course-link:hover{color:var(--gold-deep);}
+  .course-more{text-decoration:none;}
 </style>
 <link rel="stylesheet" href="/typography.css?v=2"/>
 <link rel="stylesheet" href="/site.css?v=20"/>
@@ -351,308 +355,48 @@ fbq('track','PageView');
     <div class="courses-grid">
 
       <article class="course reveal course-signature" id="curso-unas">
-        <div class="course-img"><span class="course-tag">Desde cero</span><img loading="lazy" src="/img/curso-acrilico.jpg" alt="Curso de Uñas Profesional en IL Beauty Academy"/></div>
+        <a class="course-img" href="/acrilico-basico/"><span class="course-tag">Desde cero</span><img loading="lazy" src="/img/curso-acrilico.jpg" alt="Curso de Uñas Profesional en IL Beauty Academy"/></a>
         <div class="course-body">
-          <h3>Acrílico Básico</h3>
+          <h3><a class="course-link" href="/acrilico-basico/">Acrílico Básico</a></h3>
           <div class="course-sub">3 clases de 5 horas en días seguidos o 1 por semana + práctica con modelo · Inicia el 15 de febrero · Grupos de 4 · Cupos limitados</div>
           <div class="course-price">$850</div>
           <p class="course-short">Domina el arte del acrílico profesional, sin importar si comienzas desde cero o buscas perfeccionar tu técnica actual. Aprenderás la preparación correcta de la uña natural, la aplicación impecable del producto, estructuras comerciales y acabados de alta gama. Eleva la calidad de tu técnica y gana seguridad en cada aplicación.</p>
-          <input type="checkbox" id="unas-toggle" class="curriculum-check"/>
-          <label for="unas-toggle" class="curriculum-btn">
-            <span class="curriculum-btn-show">Ver temario</span>
-            <span class="curriculum-btn-hide">Ocultar temario</span>
-            <svg class="curriculum-arrow" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </label>
-          <div class="curriculum-panel">
-            <div class="curriculum-inner">
-              <div class="curriculum-block">
-                <div class="curriculum-title">📅 Día 1</div>
-                <ul class="curriculum-list">
-                  <li>Presentación</li>
-                  <li>Materiales y herramientas</li>
-                  <li>Introducción química de los productos</li>
-                  <li>Pincel Kolinsky y sus partes</li>
-                  <li>Proporción y aplicación del producto</li>
-                  <li>Equilibrio del polímero/monómero (Calibración de perlas)</li>
-                </ul>
-              </div>
-              <div class="curriculum-block">
-                <div class="curriculum-title">📅 Día 2</div>
-                <ul class="curriculum-list">
-                  <li>Aplicación del producto sobre tips de práctica</li>
-                  <li>Anatomía de la uña natural</li>
-                  <li>Tipos de uñas naturales</li>
-                  <li>Preparación de la uña natural</li>
-                  <li>Kapping o revestimiento de acrílico sobre uña natural</li>
-                </ul>
-              </div>
-              <div class="curriculum-block">
-                <div class="curriculum-title">📅 Día 3</div>
-                <ul class="curriculum-list">
-                  <li>Tipos de estructuras artificiales (Square, Coffin, Almond y Stiletto)</li>
-                  <li>Ángulos de observación</li>
-                  <li>Técnica de limado</li>
-                  <li>Colocación correcta de tips Curva C</li>
-                  <li>Aplicación de tips French</li>
-                </ul>
-              </div>
-              <div class="curriculum-block">
-                <div class="curriculum-title">📅 Día 4</div>
-                <ul class="curriculum-list">
-                  <li>Práctica completa sobre modelo</li>
-                  <li>Corrección de errores</li>
-                  <li>Perfeccionamiento de estructuras</li>
-                  <li>Acabado profesional</li>
-                  <li>Evaluación final y entrega de certificados</li>
-                </ul>
-              </div>
-              <div class="curriculum-block">
-                <div class="curriculum-title">🎁 Incluye</div>
-                <ul class="curriculum-list check-list">
-                  <li>✅ Kit básico profesional</li>
-                  <li>✅ Guía teórica y práctica</li>
-                  <li>✅ Material prestable durante las clases</li>
-                  <li>✅ Certificado de participación</li>
-                  <li>✅ Coffee Break</li>
-                  <li>✅ Acompañamiento posterior durante 1 mes</li>
-                </ul>
-              </div>
-              <div class="curriculum-block">
-                <div class="curriculum-title">🎁 Bonus Extra</div>
-                <ul class="curriculum-list check-list">
-                  <li>✅ Fotografía profesional para uñas</li>
-                  <li>✅ Edición de fotografías</li>
-                  <li>✅ Tu página web profesional (diseño + guía para publicarla)</li>
-                </ul>
-              </div>
-              <div class="curriculum-cta">
-                <a class="modal-wa" href="https://wa.me/19253908288?text=Hola%2C%20quiero%20reservar%20mi%20lugar%20en%20el%20Curso%20de%20Acr%C3%ADlico%20B%C3%A1sico" target="_blank">Reservar por WhatsApp</a>
-                <a class="curriculum-back" href="#curso-unas" onclick="document.getElementById('unas-toggle').checked=false;">↑ Volver a los cursos</a>
-              </div>
-            </div>
-          </div>
+          <a class="curriculum-btn course-more" href="/acrilico-basico/">Ver información del curso <span aria-hidden="true">→</span></a>
         </div>
       </article>
 
       <article class="course reveal course-signature" id="curso-manicure">
-        <div class="course-img"><span class="course-tag">Ideal si ya haces uñas · También desde cero</span><img loading="lazy" src="/img/curso-manicura-completa.jpg" alt="Curso de Manicura Rusa Pro"/></div>
+        <a class="course-img" href="/manicura-rusa-pro/"><span class="course-tag">Ideal si ya haces uñas · También desde cero</span><img loading="lazy" src="/img/curso-manicura-completa.jpg" alt="Curso de Manicura Rusa Pro"/></a>
         <div class="course-body">
-          <h3>Manicura Rusa Pro</h3>
+          <h3><a class="course-link" href="/manicura-rusa-pro/">Manicura Rusa Pro</a></h3>
           <div class="course-sub">3 clases de 5 horas en días seguidos o 1 por semana + práctica con modelo · Inicia el 11 de enero · Grupos de 4 · Cupos limitados</div>
           <div class="course-price">$1,100</div>
           <p class="course-diff">Domina la técnica: torno, fresas, builder gel y aplicación bajo cutícula.</p>
           <p class="course-short">Perfecciona la técnica de Manicura Rusa más solicitada del momento, ideal tanto para quienes comienzan como para profesionales que buscan refinar su trabajo. Aprenderás preparación impecable de la uña, uso experto del torno, nivelación con gel y aplicación bajo cutícula con resultados de salón. Una formación práctica para elevar la calidad y la precisión de tu trabajo.</p>
-          <input type="checkbox" id="curriculum-toggle" class="curriculum-check"/>
-          <label for="curriculum-toggle" class="curriculum-btn">
-            <span class="curriculum-btn-show">Ver temario</span>
-            <span class="curriculum-btn-hide">Ocultar temario</span>
-            <svg class="curriculum-arrow" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </label>
-          <div class="curriculum-panel">
-            <div class="curriculum-inner">
-              <div class="curriculum-block">
-                <div class="curriculum-title">📅 Día 1</div>
-                <ul class="curriculum-list">
-                  <li>Anatomía de la uña natural</li>
-                  <li>Preparación adecuada de la uña</li>
-                  <li>Uso seguro y profesional de la lima eléctrica</li>
-                  <li>Selección y uso correcto de fresas</li>
-                  <li>Manicura Rusa paso a paso</li>
-                  <li>Preparación del gel</li>
-                </ul>
-              </div>
-              <div class="curriculum-block">
-                <div class="curriculum-title">📅 Día 2</div>
-                <ul class="curriculum-list">
-                  <li>Aplicación de Builder Gel</li>
-                  <li>Aplicación bajo cutícula</li>
-                  <li>Nivelación y estructura natural</li>
-                  <li>Limado y refinado adecuado</li>
-                  <li>Sellado y acabado profesional</li>
-                  <li>Práctica con modelo real</li>
-                </ul>
-              </div>
-              <div class="curriculum-block">
-                <div class="curriculum-title">📅 Día 3 – Perfeccionamiento y Práctica</div>
-                <ul class="curriculum-list">
-                  <li>Perfeccionamiento de la técnica</li>
-                  <li>Corrección de errores más comunes</li>
-                  <li>Acabado profesional</li>
-                  <li>Práctica completa en modelo real</li>
-                </ul>
-              </div>
-              <div class="curriculum-block">
-                <div class="curriculum-title">🎁 Incluye</div>
-                <ul class="curriculum-list check-list">
-                  <li>✅ Kit Profesional</li>
-                  <li>✅ Manual de Estudio</li>
-                  <li>✅ Materiales de Práctica</li>
-                  <li>✅ Certificado de participación</li>
-                  <li>✅ Coffee Break</li>
-                  <li>✅ Soporte Post-curso</li>
-                </ul>
-              </div>
-              <div class="curriculum-block">
-                <div class="curriculum-title">🎁 Bonus Extra</div>
-                <ul class="curriculum-list check-list">
-                  <li>✅ Fotografía profesional para uñas</li>
-                  <li>✅ Edición de fotografías</li>
-                  <li>✅ Tu página web profesional (diseño + guía para publicarla)</li>
-                </ul>
-              </div>
-              <div class="curriculum-cta">
-                <a class="modal-wa" href="https://wa.me/19253908288?text=Hola%2C%20quiero%20info%20del%20curso%20Manicura%20Rusa%20Pro" target="_blank">Reservar por WhatsApp</a>
-                <a class="curriculum-back" href="#curso-manicure" onclick="document.getElementById('curriculum-toggle').checked=false;">↑ Volver a los cursos</a>
-              </div>
-            </div>
-          </div>
+          <a class="curriculum-btn course-more" href="/manicura-rusa-pro/">Ver información del curso <span aria-hidden="true">→</span></a>
         </div>
       </article>
 
       <article class="course reveal course-signature" id="curso-pedicura">
-        <div class="course-img"><span class="course-tag">Desde cero</span><img loading="lazy" src="/img/curso-pedicura.jpg" alt="Curso Profesional de Pedicura en Seco"/></div>
+        <a class="course-img" href="/pedicura-en-seco/"><span class="course-tag">Desde cero</span><img loading="lazy" src="/img/curso-pedicura.jpg" alt="Curso Profesional de Pedicura en Seco"/></a>
         <div class="course-body">
-          <h3>Curso Profesional de Pedicura en Seco</h3>
+          <h3><a class="course-link" href="/pedicura-en-seco/">Curso Profesional de Pedicura en Seco</a></h3>
           <div class="course-sub">3 días seguidos o 1 por semana · 5 horas por día · Inicia el 11 de enero · Grupos de 4 · Cupos limitados</div>
           <div class="course-price">$1,250</div>
           <p class="course-short">Aprende la pedicura en seco, la técnica moderna que hoy piden las clientas más exigentes. Apta para principiantes y profesionales, dominarás bioseguridad, exfoliación, corrección de errores y acabados de larga duración con máxima higiene. Perfecciona tu técnica con los más altos estándares de higiene.</p>
-          <input type="checkbox" id="pedicura-toggle" class="curriculum-check"/>
-          <label for="pedicura-toggle" class="curriculum-btn">
-            <span class="curriculum-btn-show">Ver Temario</span>
-            <span class="curriculum-btn-hide">Ocultar temario</span>
-            <svg class="curriculum-arrow" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </label>
-          <div class="curriculum-panel">
-            <div class="curriculum-inner">
-              <div class="curriculum-block">
-                <div class="curriculum-title">📅 Día 1 – Fundamentos y Bioseguridad</div>
-                <ul class="curriculum-list">
-                  <li>Anatomía de la uña y la piel</li>
-                  <li>Bioseguridad y desinfección</li>
-                  <li>Contraindicaciones</li>
-                  <li>Uso correcto del torno (E-file)</li>
-                  <li>Conocimiento y uso de las brocas</li>
-                  <li>Preparación adecuada del pie</li>
-                </ul>
-              </div>
-              <div class="curriculum-block">
-                <div class="curriculum-title">📅 Día 2 – Técnica Profesional</div>
-                <ul class="curriculum-list">
-                  <li>Preparación de la cutícula</li>
-                  <li>Eliminación segura de piel muerta y callosidades</li>
-                  <li>Técnica de pedicura en seco paso a paso</li>
-                  <li>Exfoliación e hidratación profesional</li>
-                  <li>Aplicación correcta de gel semipermanente</li>
-                </ul>
-              </div>
-              <div class="curriculum-block">
-                <div class="curriculum-title">📅 Día 3 – Perfeccionamiento y Práctica</div>
-                <ul class="curriculum-list">
-                  <li>Perfeccionamiento de la técnica</li>
-                  <li>Corrección de errores más comunes</li>
-                  <li>Acabado profesional</li>
-                  <li>Práctica completa en modelo real</li>
-                </ul>
-              </div>
-              <div class="curriculum-block">
-                <div class="curriculum-title">🎁 Incluye</div>
-                <ul class="curriculum-list check-list">
-                  <li>✅ Kit profesional</li>
-                  <li>✅ Manual de estudio</li>
-                  <li>✅ Material de práctica</li>
-                  <li>✅ Certificado de participación</li>
-                  <li>✅ Coffee Break</li>
-                  <li>✅ Práctica en modelo real</li>
-                  <li>✅ Acompañamiento después de la capacitación</li>
-                </ul>
-              </div>
-              <div class="curriculum-block">
-                <div class="curriculum-title">🎁 Bonus Extra</div>
-                <ul class="curriculum-list check-list">
-                  <li>✅ Fotografía profesional para uñas</li>
-                  <li>✅ Edición de fotografías</li>
-                  <li>✅ Tu página web profesional (diseño + guía para publicarla)</li>
-                </ul>
-              </div>
-              <div class="curriculum-cta">
-                <a class="modal-wa" href="https://wa.me/19253908288?text=Hola%2C%20quiero%20reservar%20mi%20lugar%20en%20el%20Curso%20de%20Pedicura%20en%20Seco" target="_blank">Reservar por WhatsApp</a>
-                <a class="curriculum-back" href="#curso-pedicura" onclick="document.getElementById('pedicura-toggle').checked=false;">↑ Volver a los cursos</a>
-              </div>
-            </div>
-          </div>
+          <a class="curriculum-btn course-more" href="/pedicura-en-seco/">Ver información del curso <span aria-hidden="true">→</span></a>
         </div>
       </article>
 
       <article class="course reveal course-signature" id="curso-mastery">
-        <div class="course-img"><span class="course-tag">Desde cero</span><img loading="lazy" src="/img/manicura-rusa.jpg?v=2" alt="Curso de Manicura Rusa Completa"/></div>
+        <a class="course-img" href="/manicura-rusa-completa/"><span class="course-tag">Desde cero</span><img loading="lazy" src="/img/manicura-rusa.jpg?v=2" alt="Curso de Manicura Rusa Completa"/></a>
         <div class="course-body">
-          <h3>Manicura Rusa Completa</h3>
+          <h3><a class="course-link" href="/manicura-rusa-completa/">Manicura Rusa Completa</a></h3>
           <div class="course-sub">3 clases de 5 horas en días seguidos o 1 por semana + práctica con modelo · Inicia el 11 de enero · Grupos de 4 · Cupos limitados</div>
           <div class="course-price">$1,550</div>
           <p class="course-diff">Todo lo de Pro + Rubber Base, Polygel, estructuras de salón y diseños.</p>
           <p class="course-short">El programa más completo para dominar la Manicura Rusa desde cero o perfeccionar tu técnica actual, sin importar tu nivel de experiencia. Aprenderás Rubber Base, Builder Gel, Polygel, estructuras de salón y diseños, además de fotografía profesional para tus trabajos. Formación integral para perfeccionar tu técnica y presentar tu trabajo con calidad.</p>
-          <input type="checkbox" id="opciones-toggle" class="curriculum-check"/>
-          <label for="opciones-toggle" class="curriculum-btn">
-            <span class="curriculum-btn-show">Ver Opciones</span>
-            <span class="curriculum-btn-hide">Ocultar opciones</span>
-            <svg class="curriculum-arrow" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </label>
-          <div class="curriculum-panel">
-            <div class="curriculum-inner">
-              <div class="curriculum-block">
-                <div class="curriculum-title">📅 Día 1</div>
-                <ul class="curriculum-list">
-                  <li>Preparación perfecta de la uña natural</li>
-                  <li>Manicura rusa con torno</li>
-                  <li>Rubber Base</li>
-                  <li>Nivelación con gel</li>
-                </ul>
-              </div>
-              <div class="curriculum-block">
-                <div class="curriculum-title">📅 Día 2</div>
-                <ul class="curriculum-list">
-                  <li>Builder Gel</li>
-                  <li>Polygel</li>
-                  <li>Estructuras de salón</li>
-                  <li>Aplicación bajo cutícula</li>
-                </ul>
-              </div>
-              <div class="curriculum-block">
-                <div class="curriculum-title">📅 Día 3</div>
-                <ul class="curriculum-list">
-                  <li>Diseños</li>
-                  <li>Fotografía profesional para uñas</li>
-                  <li>Edición de fotografías</li>
-                  <li>Práctica final</li>
-                  <li>Resolución de dudas</li>
-                  <li>Entrega de certificados</li>
-                </ul>
-              </div>
-              <div class="curriculum-block">
-                <div class="curriculum-title">🎁 Incluye</div>
-                <ul class="curriculum-list check-list">
-                  <li>✅ Kit Profesional</li>
-                  <li>✅ Manual de Estudio</li>
-                  <li>✅ Material de Práctica</li>
-                  <li>✅ Certificado de participación</li>
-                  <li>✅ Coffee Break</li>
-                  <li>✅ Acompañamiento Posterior</li>
-                </ul>
-              </div>
-              <div class="curriculum-block">
-                <div class="curriculum-title">🎁 Bonus Extra</div>
-                <ul class="curriculum-list check-list">
-                  <li>✅ Fotografía profesional para uñas</li>
-                  <li>✅ Edición de fotografías</li>
-                  <li>✅ Tu página web profesional (diseño + guía para publicarla)</li>
-                </ul>
-              </div>
-              <div class="curriculum-cta">
-                <a class="modal-wa" href="https://wa.me/19253908288?text=Hola%2C%20quiero%20reservar%20mi%20lugar%20en%20Manicura%20Rusa%20Completa" target="_blank">Reservar por WhatsApp</a>
-                <a class="curriculum-back" href="#curso-mastery" onclick="document.getElementById('opciones-toggle').checked=false;">↑ Volver a los cursos</a>
-              </div>
-            </div>
-          </div>
+          <a class="curriculum-btn course-more" href="/manicura-rusa-completa/">Ver información del curso <span aria-hidden="true">→</span></a>
         </div>
       </article>
 
@@ -746,8 +490,8 @@ document.querySelectorAll('.nav-links a').forEach(function(a){a.addEventListener
   new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)start();else if(v.src)v.pause();});},{threshold:.25}).observe(v);
 })();
 </script>
-<script src="/lang.js?v=16"></script>
-<script src="/cursos-fechas.js?v=1"></script>
+<script src="/lang.js?v=18"></script>
+<script src="/cursos-fechas.js?v=2"></script>
 <script src="/calendario.js?v=1"></script>
 <script>
 document.addEventListener('click', function (e) {
