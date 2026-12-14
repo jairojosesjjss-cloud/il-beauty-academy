@@ -26,9 +26,9 @@
       groups: 'Grupos ya armados', groupsHint: 'O elige un grupo con fechas ya puestas:',
       useGroup: 'Elegir este grupo', chosen: 'Elegido',
       legendPick: 'Tus días', legendGroup: 'Día con clase', legendOff: 'Sin clase',
-      spots: function (n) { return n === 1 ? 'Queda 1 cupo' : 'Quedan ' + n + ' cupos'; },
+      spots: function (n) { return n >= 3 ? 'Cupos limitados' : n === 1 ? 'Queda 1 cupo' : 'Quedan ' + n + ' cupos'; },
       full: 'Lleno', more: 'Ver el curso',
-      confirm: 'Te confirmamos el cupo por WhatsApp. Máximo 4 personas por clase.',
+      confirm: 'Te confirmamos el cupo por WhatsApp.',
       seeCal: 'Escoger mis días en el calendario →',
       msg: function (c, d) { return 'Hola, quiero reservar mi lugar en ' + c + '. Mis días de clase: ' + d + '. ¿Hay cupo?'; }
     },
@@ -50,9 +50,9 @@
       groups: 'Ready-made groups', groupsHint: 'Or pick a group with dates already set:',
       useGroup: 'Choose this group', chosen: 'Chosen',
       legendPick: 'Your days', legendGroup: 'Class day', legendOff: 'No class',
-      spots: function (n) { return n === 1 ? '1 spot left' : n + ' spots left'; },
+      spots: function (n) { return n >= 3 ? 'Limited spots' : n === 1 ? '1 spot left' : n + ' spots left'; },
       full: 'Full', more: 'See the course',
-      confirm: "We'll confirm your spot on WhatsApp. Up to 4 people per class.",
+      confirm: "We'll confirm your spot on WhatsApp.",
       seeCal: 'Choose my days on the calendar →',
       msg: function (c, d) { return "Hi, I'd like to save my spot in " + c + '. My class days: ' + d + '. Is there space?'; }
     }
@@ -177,14 +177,16 @@
   '.ilc-g .ilc-btn.is-chosen{background:#e7f2ea;color:#2f6b45 !important;pointer-events:none;}' +
   '.ilc-sub{font-size:.8rem;color:var(--ilc-soft);margin:-.3rem 0 .2rem;}' +
   '.ilc-badge{display:inline-block;font-size:.58rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.28rem .5rem;border-radius:999px;background:#e7f2ea;color:#2f6b45;}' +
-  '.ilc-badge.is-low{background:#fdf0dc;color:#9a5b00;}' +
-  '.ilc-badge.is-full{background:#f6e1e1;color:#9b2c2c;}' +
+  '.ilc-badge.is-low{background:#fde4e1;color:#b42318;}' +
+  '.ilc-badge.is-full{background:#ece9e3;color:#6b655a;}' +
   '.il-cal-next{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.5rem;margin:0 0 .75rem;}' +
   '.il-cal-next a.opt{background:var(--paper-2,#faf7f1);border-radius:8px;padding:.5rem .7rem;display:flex;flex-direction:column;gap:.15rem;text-decoration:none;color:#14110d;border:1px solid transparent;transition:border-color .2s;}' +
   '.il-cal-next a.opt:hover{border-color:var(--gold,#C9A84C);}' +
   '.il-cal-next a.opt strong{font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-deep,#9c7823);}' +
   '.il-cal-next a.opt span{font-size:.86rem;font-weight:600;line-height:1.35;}' +
   '.il-cal-next a.opt em{font-style:normal;font-size:.7rem;color:#4a4438;}' +
+  '.il-cal-next a.opt em.is-low{color:#b42318;font-weight:700;}' +
+  '.il-cal-next a.opt em.is-full{color:#6b655a;font-weight:700;}' +
   '.il-cal-next .all{grid-column:1/-1;font-size:.8rem;font-weight:700;color:var(--gold-deep,#9c7823);text-decoration:none;}' +
   '@keyframes ilcShake{0%,100%{transform:none}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}' +
   '.ilc-shake{animation:ilcShake .3s;}' +
@@ -324,7 +326,7 @@
     var up = upcoming(c).slice(0, n), h = '';
     up.forEach(function (g) {
       var d = parse(g.start);
-      h += '<a class="opt" href="' + target + '" data-g="' + g.id + '"><strong>' + t.months[d.getMonth()] + ' ' + d.getFullYear() + '</strong><span>' + fmtRange(g.clases, l, true) + '</span><em>' + (g.cupos > 0 ? t.spots(g.cupos) : t.full) + '</em></a>';
+      h += '<a class="opt" href="' + target + '" data-g="' + g.id + '"><strong>' + t.months[d.getMonth()] + ' ' + d.getFullYear() + '</strong><span>' + fmtRange(g.clases, l, true) + '</span><em class="' + (g.cupos <= 0 ? 'is-full' : g.cupos <= 2 ? 'is-low' : '') + '">' + (g.cupos > 0 ? t.spots(g.cupos) : t.full) + '</em></a>';
     });
     h += '<a class="all" href="' + target + '">📅 ' + t.seeCal + '</a>';
     el.innerHTML = h;

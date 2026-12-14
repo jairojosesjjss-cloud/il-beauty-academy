@@ -11,7 +11,13 @@
    IL_FECHAS: los grupos / días de clase del año
      curso:  "pro" | "completa" | "acrilico" | "pedicura"
      clases: los días de clase, en formato "AAAA-MM-DD"
-     cupos:  lugares que quedan (0 = Lleno: esos días ya no se pueden escoger)
+     cupos:  lugares REALES que quedan libres en ese grupo.
+             Bájalo a mano cada vez que alguien pague su depósito de $200
+             (4 -> 3 -> 2 ...). En la página se ve así:
+               3 o más  = "Cupos limitados" (no se muestra el número)
+               2        = "Quedan 2 cupos" (en rojo)
+               1        = "Queda 1 cupo"   (en rojo)
+               0        = "Lleno" (esos días ya no se pueden escoger)
 
    Para agregar días, copia una línea y cambia los datos.
    ========================================================== */
