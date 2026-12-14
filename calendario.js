@@ -6,8 +6,6 @@
    Idioma: sigue el atributo lang de <html> que cambia lang.js. */
 (function () {
   var C = window.IL_CURSOS || {}, F = window.IL_FECHAS || [];
-  var BLOCK = {}; (window.IL_BLOQUEADOS || []).forEach(function (d) { BLOCK[d] = 1; });
-  var CLOSED = window.IL_DIAS_CERRADOS || [];
   var WA = '19253908288';
   var T = {
     es: {
@@ -20,13 +18,14 @@
       yourDays: function (n) { return '2. Escoge tus ' + n + ' días de clase'; },
       left: function (n) { return n === 1 ? 'Te falta 1 día' : 'Te faltan ' + n + ' días'; },
       ready: '¡Listo! Ya escogiste tus días.',
-      tapHint: 'Toca los días en el calendario. Pueden ser días seguidos o 1 por semana.',
+      noDates: 'Pronto publicaremos nuevas fechas para este curso. Escríbenos por WhatsApp.',
+      tapHint: 'Toca los días marcados en el calendario: son los días en que hay clase de este curso.',
       maxed: function (n) { return 'Ya escogiste ' + n + ' días. Quita uno para cambiarlo.'; },
       day: 'Día', empty: 'Sin escoger', remove: 'Quitar',
       book: 'Reservar estos días', clear: 'Borrar',
       groups: 'Grupos ya armados', groupsHint: 'O elige un grupo con fechas ya puestas:',
       useGroup: 'Elegir este grupo', chosen: 'Elegido',
-      legendPick: 'Tus días', legendGroup: 'Grupo armado', legendOff: 'No disponible',
+      legendPick: 'Tus días', legendGroup: 'Día con clase', legendOff: 'Sin clase',
       spots: function (n) { return n === 1 ? 'Queda 1 cupo' : 'Quedan ' + n + ' cupos'; },
       full: 'Lleno', more: 'Ver el curso',
       confirm: 'Te confirmamos el cupo por WhatsApp. Máximo 4 personas por clase.',
@@ -43,13 +42,14 @@
       yourDays: function (n) { return '2. Choose your ' + n + ' class days'; },
       left: function (n) { return n === 1 ? '1 day left to choose' : n + ' days left to choose'; },
       ready: 'All set! You chose your days.',
-      tapHint: 'Tap the days on the calendar. They can be consecutive or 1 per week.',
+      noDates: 'New dates for this course are coming soon. Message us on WhatsApp.',
+      tapHint: 'Tap the highlighted days on the calendar: those are the days this course has classes.',
       maxed: function (n) { return 'You already chose ' + n + ' days. Remove one to change it.'; },
       day: 'Day', empty: 'Not chosen', remove: 'Remove',
       book: 'Book these days', clear: 'Clear',
       groups: 'Ready-made groups', groupsHint: 'Or pick a group with dates already set:',
       useGroup: 'Choose this group', chosen: 'Chosen',
-      legendPick: 'Your days', legendGroup: 'Ready-made group', legendOff: 'Not available',
+      legendPick: 'Your days', legendGroup: 'Class day', legendOff: 'No class',
       spots: function (n) { return n === 1 ? '1 spot left' : n + ' spots left'; },
       full: 'Full', more: 'See the course',
       confirm: "We'll confirm your spot on WhatsApp. Up to 4 people per class.",
@@ -77,17 +77,14 @@
 
   function cname(c, l) { return C[c][l] || C[c].es; }
   function nClases(c) { return +C[c].clases || 3; }
-  function firstDay(c) { var d = C[c].desde || tomorrow; return d > tomorrow ? d : tomorrow; }
-  function fullDays(c) {
+  /* Solo se pueden escoger los días en que hay clase de ese curso (con cupo) */
+  function classDays(c) {
     var o = {};
-    groups.forEach(function (g) { if (g.curso === c && g.cupos <= 0) g.clases.forEach(function (d) { o[d] = 1; }); });
+    groups.forEach(function (g) { if (g.curso === c && g.cupos > 0) g.clases.forEach(function (d) { if (d >= tomorrow) o[d] = 1; }); });
     return o;
   }
-  function available(c, k) {
-    if (k < firstDay(c) || BLOCK[k]) return false;
-    if (CLOSED.indexOf(parse(k).getDay()) >= 0) return false;
-    return !fullDays(c)[k];
-  }
+  function firstDay(c) { var k = Object.keys(classDays(c)).sort()[0]; return k || tomorrow; }
+  function available(c, k) { return !!classDays(c)[k]; }
   function fmtDay(s, l) { var d = parse(s), t = T[l]; return t.days[(d.getDay() + 6) % 7] + ' ' + d.getDate() + ' ' + t.mShort[d.getMonth()]; }
   function fmtRange(list, l, noMonth) {
     return list.map(function (s, i) {
@@ -227,7 +224,6 @@
   };
   Cal.prototype.range = function () {
     var lo = now.getFullYear() * 12 + now.getMonth(), hi = lo + 12;
-    var f = parse(firstDay(this.course)); hi = Math.max(hi, f.getFullYear() * 12 + f.getMonth() + 11);
     groups.forEach(function (g) { var d = parse(g.end); hi = Math.max(hi, d.getFullYear() * 12 + d.getMonth()); });
     return [lo, hi];
   };
@@ -252,8 +248,6 @@
   };
   Cal.prototype.render = function () {
     var l = lang(), t = T[l], self = this, c = this.course, n = nClases(c), col = C[c].color;
-    var grpDays = {};
-    upcoming(c).forEach(function (g) { if (g.cupos > 0) g.clases.forEach(function (d) { grpDays[d] = 1; }); });
     var r = this.range(), cur = this.y * 12 + this.m;
     var h = '';
 
@@ -276,15 +270,15 @@
     for (var i = 0; i < lead; i++) h += '<span></span>';
     for (var d = 1; d <= dim; d++) {
       var k = key(new Date(this.y, this.m, d)), ok = available(c, k), pi = this.picks.indexOf(k);
-      var cls = 'ilc-day' + (ok ? ' ok' : ' off') + (grpDays[k] && ok ? ' grp' : '') + (pi >= 0 ? ' pick' : '') + (k === today ? ' today' : '');
+      var cls = 'ilc-day' + (ok ? ' ok' : ' off') + (pi >= 0 ? ' pick' : '') + (k === today ? ' today' : '');
       h += ok
         ? '<button type="button" class="' + cls + '" data-act="day" data-day="' + k + '" aria-pressed="' + (pi >= 0) + '" aria-label="' + esc(fmtLong(k, l, true)) + '">' + d + (pi >= 0 ? '<b>' + (pi + 1) + '</b>' : '') + '</button>'
         : '<span class="' + cls + '">' + d + '</span>';
     }
     h += '</div><div class="ilc-legend">';
     h += '<span><b style="background:' + col + '"></b>' + t.legendPick + '</span>';
-    if (Object.keys(grpDays).length) h += '<span><b class="dot" style="background:' + col + '"></b>' + t.legendGroup + '</span>';
-    h += '<span><b style="background:#fff;border:1px solid rgba(20,17,13,.15)"></b>' + t.legendOff + '</span>';
+    h += '<span><b style="background:#faf7f1;border:1px solid rgba(20,17,13,.15)"></b>' + t.legendGroup + '</span>';
+    h += '<span><b style="background:#fff;border:1px dashed rgba(20,17,13,.15)"></b>' + t.legendOff + '</span>';
     h += '</div></div>';
 
     /* Panel: tus días */
@@ -299,7 +293,8 @@
     }
     h += '</ul>';
     var stCls = this.msg === 'max' ? ' warn' : ready ? ' done' : '';
-    var stTxt = this.msg === 'max' ? t.maxed(n) : ready ? t.ready : (have ? t.left(n - have) : t.tapHint);
+    var none = !Object.keys(classDays(c)).length;
+    var stTxt = this.msg === 'max' ? t.maxed(n) : ready ? t.ready : (have ? t.left(n - have) : none ? t.noDates : t.tapHint);
     h += '<p class="ilc-status' + stCls + '" aria-live="polite">' + stTxt + '</p>';
     h += '<div class="ilc-actions"><a class="ilc-btn big' + (ready ? '' : ' is-off') + '"' + (ready ? ' href="' + waLink(c, this.picks, l) + '" target="_blank" rel="noopener"' : ' aria-disabled="true"') + '>' + t.book + '</a>';
     if (have) h += '<button type="button" class="ilc-btn ghost sm" data-act="clear">' + t.clear + '</button>';
