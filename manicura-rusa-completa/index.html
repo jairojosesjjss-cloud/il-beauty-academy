@@ -537,10 +537,7 @@ fbq('track','ViewContent',{content_name:'Manicura Rusa Completa',content_categor
 
       <div class="bf-flex bf-start">
         <div class="bf-start-top"><strong data-en="📅 Starts Monday, January 11, 2027">📅 Inicia el lunes 11 de enero de 2027</strong><span data-en="Max. 4 per group · Limited spots">Máx. 4 por grupo · Cupos limitados</span></div>
-        <div class="bf-sched">
-          <div class="bf-sched-opt"><strong data-en="Group 1 · January">Grupo 1 · Enero</strong><span data-en="Mon 11 · Tue 12 · Wed 13">Lun 11 · Mar 12 · Mié 13</span></div>
-          <div class="bf-sched-opt"><strong data-en="Group 2 · January">Grupo 2 · Enero</strong><span data-en="Fri 15 · Sat 16 · Sun 17">Vie 15 · Sáb 16 · Dom 17</span></div>
-        </div>
+        <div class="il-cal-next" data-course="completa" data-count="2"></div>
         <ul class="bf-start-notes">
           <li data-en="🔁 Can’t do 3 days in a row? Take &lt;strong&gt;1 class per week&lt;/strong&gt; (the day depends on course availability).">🔁 ¿No puedes 3 días seguidos? Toma <strong>1 clase por semana</strong> (el día depende de la disponibilidad del curso).</li>
           <li data-en="💅 Your practice with a model is scheduled around your model, no later than February 7.">💅 Tu práctica con modelo se agenda según tu modelo, a más tardar el 7 de febrero.</li>
@@ -554,6 +551,18 @@ fbq('track','ViewContent',{content_name:'Manicura Rusa Completa',content_categor
   </div>
 </section>
 
+
+<!-- CALENDARIO DE CURSOS (fechas en /cursos-fechas.js) -->
+<section id="fechas" style="background:var(--paper-2,#faf7f1);">
+  <div class="wrap">
+    <div class="head center reveal" style="margin-bottom:2.2rem;">
+      <span class="eyebrow" data-en="Calendar">Calendario</span>
+      <h2 class="display" data-en="Choose your <em>date</em>">Escoge tu <em>fecha</em></h2>
+      <div class="rule"></div>
+    </div>
+    <div class="il-cal" data-course="completa"></div>
+  </div>
+</section>
 
 <section id="detalles" class="bf-details">
   <div class="wrap">
@@ -947,7 +956,9 @@ document.querySelectorAll('.nav-links a').forEach(function(a){a.addEventListener
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!lb.hidden)close();});
 })();
 </script>
-<script src="/lang.js?v=17"></script>
+<script src="/lang.js?v=18"></script>
+<script src="/cursos-fechas.js?v=2"></script>
+<script src="/calendario.js?v=1"></script>
 <script src="/reviews-live.js?v=1"></script>
 <script>
 document.addEventListener('click', function (e) {
