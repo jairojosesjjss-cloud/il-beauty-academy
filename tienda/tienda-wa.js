@@ -48,7 +48,8 @@
     lima: '<rect x="9" y="2.5" width="6" height="19" rx="3" transform="rotate(30 12 12)"/>',
     frasco: '<rect x="6" y="11" width="12" height="9" rx="2"/><rect x="7" y="6" width="10" height="5" rx="1"/>',
     broca: '<path d="M10 2h4v6h-4z"/><path d="M10 8h4l-.5 3 .5 3-.5 3-1.5 5-1.5-5-.5-3 .5-3z"/>',
-    gotero: '<path d="M12 3s5 6 5 10a5 5 0 0 1-10 0c0-4 5-10 5-10z"/>'
+    gotero: '<path d="M12 3s5 6 5 10a5 5 0 0 1-10 0c0-4 5-10 5-10z"/>',
+    herramienta: '<path d="M7 21l6-12"/><path d="M17 21l-6-12"/><path d="M11 9l1-6 1 6"/>'
   };
   /* Tono elegido con fotos propias: sus fotos + las extra (infografía). Si no, las fotos del producto. */
   function tonoSel(p) { return p.tonos && SEL[p.id] != null ? p.tonos[SEL[p.id]] : null; }
@@ -183,7 +184,7 @@
   var KEY = 'il_tienda_pedido_v1', CART = [];
   function prod(id) { return T.productos.filter(function (x) { return x.id === id; })[0]; }
   function okLinea(l) {
-    var p = prod(l.id); if (!p || !p.disponible || p.categoria === 'kits') return false;
+    var p = prod(l.id); if (!p || p.activo === false || !p.disponible || p.categoria === 'kits') return false;
     var o = opc(p);
     if (o) { var t = o.lista[l.op]; return !!t && t.disponible !== false; }
     return l.op == null;
@@ -263,7 +264,7 @@
   function cerrarPedido() { if (panel.hidden) return; panel.hidden = true; document.body.style.overflow = ''; if (lastFocus && lastFocus.focus) lastFocus.focus(); }
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('[data-add]');
-    if (a) { var p = prod(a.getAttribute('data-add')); if (p && p.disponible) agregar(p, document.getElementById(p.id)); return; }
+    if (a) { var p = prod(a.getAttribute('data-add')); if (p && p.disponible && p.activo !== false) agregar(p, document.getElementById(p.id)); return; }
     if (!panel || panel.hidden || !panel.contains(e.target)) return;
     var q = e.target.closest('[data-q]'), rm = e.target.closest('[data-rm]');
     if (q) {
@@ -319,15 +320,16 @@
 
   function render() {
     var verKits = T.mostrarKits !== false;
-    var kits = verKits ? T.productos.filter(function (p) { return p.categoria === 'kits'; }) : [];
+    var VIS = T.productos.filter(function (p) { return p.activo !== false; }); // activo:false = archivado
+    var kits = verKits ? VIS.filter(function (p) { return p.categoria === 'kits'; }) : [];
     $('#kits').hidden = !kits.length;
     $('#t-kits').innerHTML = kits.map(kitCard).join('');
     $('#t-cats').innerHTML = T.categorias.filter(function (c) { return c.id !== 'kits'; }).map(function (c) {
-      var items = T.productos.filter(function (p) { return p.categoria === c.id; });
+      var items = VIS.filter(function (p) { return p.categoria === c.id; });
       if (!items.length) return '';
       return '<section class="t-cat" id="cat-' + c.id + '"><h3 class="t-cat-h">' + esc(L(c.es, c.en)) + '</h3><div class="t-grid">' + items.map(prodCard).join('') + '</div></section>';
     }).join('');
-    $('#t-chips').innerHTML = T.categorias.filter(function (c) { return c.id !== 'kits' || kits.length; }).map(function (c) {
+    $('#t-chips').innerHTML = T.categorias.filter(function (c) { return c.id === 'kits' ? kits.length : VIS.some(function (p) { return p.categoria === c.id; }); }).map(function (c) {
       return '<a href="#' + (c.id === 'kits' ? 'kits' : 'cat-' + c.id) + '">' + esc(L(c.es, c.en).replace(/:.*/, '')) + '</a>';
     }).join('');
     // Banner de temporada: se oculta solo después de la fecha "hasta"
@@ -343,8 +345,8 @@
     Array.prototype.forEach.call(document.querySelectorAll('[data-wa-ayuda]'), function (a) { a.href = ask; });
     document.title = L('Productos Legacy Nails en Antioch, CA | IL Beauty Academy', 'Legacy Nails Products in Antioch, CA | IL Beauty Academy');
     var m = document.querySelector('meta[name="description"]');
-    if (m) m.content = L('Geles, monómero, polvos acrílicos, pinceles, tips y fresas para manicuristas y alumnas. Pide por WhatsApp y recoge en IL Beauty Academy, Antioch, CA.',
-      'Gels, monomer, acrylic powders, brushes, tips and drill bits for nail techs and students. Order on WhatsApp and pick up at IL Beauty Academy, Antioch, CA.');
+    if (m) m.content = L('Monómero, polvos acrílicos, preparación, pinceles, tips y herramientas para manicuristas y alumnas. Pide por WhatsApp y recoge en IL Beauty Academy, Antioch, CA.',
+      'Monomer, acrylic powders, prep, brushes, tips and tools for nail techs and students. Order on WhatsApp and pick up at IL Beauty Academy, Antioch, CA.');
   }
   function paint() { render(); bindGal(); pintarPedido(); ajustarBarra(); actual = undefined; marcarCat(); }
   cargar(); crearPedido(); paint();
