@@ -183,7 +183,7 @@ window.IL_TIENDA = {
     { id: 'pinza-ys', categoria: 'herramientas', icono: 'herramienta', foto: '', disponible: true, precio: 16.50, precioAlumna: null,
       nombre: 'Pinza profesional YS Products', nombre_en: 'YS Products professional tweezer',
       descripcion: 'Pinza profesional de la marca YS Products.', descripcion_en: 'Professional tweezer by YS Products.' },
-    { id: 'rounded-pusher-ys', categoria: 'herramientas', icono: 'herramienta', foto: '', disponible: true, precio: 18.99, precioAlumna: null,
+    { id: 'rounded-pusher-ys', categoria: 'herramientas', icono: 'herramienta', foto: '/tienda/fotos/herramientas/rounded-pusher-ys-1.webp', disponible: true, precio: 18.99, precioAlumna: null,
       nombre: 'Rounded Pusher YS Products', nombre_en: 'YS Products Rounded Pusher',
       descripcion: 'Empujador de cutículas de doble extremo.', descripcion_en: 'Double-ended cuticle pusher.' },
 
