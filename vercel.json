@@ -1,21 +1,52 @@
 {
   "outputDirectory": ".",
   "redirects": [
-    { "source": "/api/_advent/:path*", "destination": "/navidad/", "permanent": false }
+    {
+      "source": "/api/_advent/:path*",
+      "destination": "/navidad/",
+      "permanent": false
+    },
+    {
+      "source": "/:pagina(acrilico-basico|citas|curso-manicura-rusa|cursos|links|manicura-rusa-antioch|manicura-rusa-completa|manicura-rusa-pro|navidad|pedicura-antioch|pedicura-en-seco|pedicure-antioch|russian-manicure-antioch)",
+      "destination": "/:pagina/",
+      "permanent": true
+    },
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/il-beauty-academy.html",
+      "destination": "/",
+      "permanent": true
+    }
   ],
   "headers": [
     {
       "source": "/api/advent(.*)",
       "headers": [
-        { "key": "Cache-Control", "value": "no-store, no-cache, must-revalidate, private" },
-        { "key": "X-Robots-Tag", "value": "noindex" }
+        {
+          "key": "Cache-Control",
+          "value": "no-store, no-cache, must-revalidate, private"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
       ]
     },
     {
       "source": "/navidad/admin(.*)",
       "headers": [
-        { "key": "X-Robots-Tag", "value": "noindex, nofollow" },
-        { "key": "Cache-Control", "value": "no-store" }
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
       ]
     }
   ]
