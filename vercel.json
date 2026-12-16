@@ -7,8 +7,23 @@
       "permanent": false
     },
     {
-      "source": "/:pagina(acrilico-basico|citas|curso-manicura-rusa|cursos|links|manicura-rusa-antioch|manicura-rusa-completa|manicura-rusa-pro|navidad|pedicura-antioch|pedicura-en-seco|pedicure-antioch|russian-manicure-antioch)",
+      "source": "/:pagina(acrilico-basico|citas|cursos|links|manicura-rusa-antioch|manicura-rusa-completa|manicura-rusa-pro|navidad|pedicura-antioch|pedicura-en-seco|pedicure-antioch|russian-manicure-antioch)",
       "destination": "/:pagina/",
+      "permanent": true
+    },
+    {
+      "source": "/curso-manicura-rusa",
+      "destination": "/cursos/",
+      "permanent": true
+    },
+    {
+      "source": "/curso-manicura-rusa/",
+      "destination": "/cursos/",
+      "permanent": true
+    },
+    {
+      "source": "/curso-manicura-rusa/:resto*",
+      "destination": "/cursos/",
       "permanent": true
     },
     {
