@@ -230,7 +230,12 @@ async function main() {
     result.reason = 'Sin envío: el despliegue no cambió páginas públicas.'; notice(result.reason); return finish(0);
   }
 
-  const key = await fetch(KEY_LOCATION, { headers: { 'User-Agent': UA } }).then(async (r) => ({ s: r.status, t: (await r.text()).trim() })).catch((e) => ({ s: 0, t: String(e) }));
+  let key;
+  for (let i = 0; i < 8; i++) { // el dominio público puede tardar en servir el despliegue nuevo
+    key = await fetch(KEY_LOCATION, { headers: { 'User-Agent': UA } }).then(async (r) => ({ s: r.status, t: (await r.text()).trim() })).catch((e) => ({ s: 0, t: String(e) }));
+    if (DRY || (key.s === 200 && key.t === KEY)) break;
+    await sleep(15000);
+  }
   if (!DRY && (key.s !== 200 || key.t !== KEY)) { result.reason = `El archivo de clave no responde bien (${KEY_LOCATION} → HTTP ${key.s}).`; fail(result.reason); return finish(1); }
 
   const v = await verifyUpdated(updated);
