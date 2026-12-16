@@ -1,7 +1,6 @@
 # IL Beauty Academy · Antioch, CA
 # Buscadores y asistentes (Google, Bing, ChatGPT, etc.) pueden leer todo el sitio público.
 User-agent: *
-Allow: /
 Disallow: /api/
 Disallow: /admin/
 Disallow: /navidad/admin
