@@ -2,6 +2,8 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8"/>
+<!-- copia antigua de la portada: no se indexa -->
+<meta name="robots" content="noindex, follow"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <meta name="color-scheme" content="light only"/>
 <meta name="supported-color-schemes" content="light"/>
@@ -538,7 +540,7 @@ document.querySelectorAll('.nav-links a').forEach(function(a){a.addEventListener
   new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)start();else if(v.src)v.pause();});},{threshold:.25}).observe(v);
 })();
 </script>
-<script src="/lang.js?v=19"></script>
+<script src="/lang.js?v=20"></script>
 <script src="/reviews-live.js?v=1"></script>
 <script>
 /* "Abierto ahora / Cerrado ahora" según la hora de Antioch (lun–sáb 9 AM–5 PM) */
