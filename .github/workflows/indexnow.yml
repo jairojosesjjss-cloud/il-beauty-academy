@@ -1,0 +1,71 @@
+name: IndexNow
+
+# Avisa a IndexNow (Bing, Yandex, Seznam, Naver…) de las páginas públicas que
+# cambian en cada despliegue de producción exitoso de Vercel.
+on:
+  deployment_status:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "full = todas las URL del sitemap · diff = solo los cambios desde base"
+        type: choice
+        options: [full, diff]
+        default: full
+      base:
+        description: "Commit base (solo para diff)"
+        required: false
+      dry_run:
+        description: "Solo mostrar las URL, sin enviarlas"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  deployments: read
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+
+jobs:
+  notificar:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.deployment_status.state == 'success' &&
+       startsWith(github.event.deployment.environment, 'Production'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.deployment.sha || github.sha }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Enviar URL afectadas a IndexNow
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          DEPLOY_ID: ${{ github.event.deployment.id }}
+          DEPLOY_STATUS_ID: ${{ github.event.deployment_status.id }}
+          DEPLOY_ENV: ${{ github.event.deployment.environment }}
+          HEAD_SHA: ${{ github.event.deployment.sha || github.sha }}
+          MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.mode || 'auto' }}
+          BASE: ${{ inputs.base }}
+          DRY: ${{ inputs.dry_run && 'true' || 'false' }}
+        run: |
+          set -- --mode "$MODE" --head "$HEAD_SHA" --out indexnow-result.json
+          [ -n "$BASE" ] && set -- "$@" --base "$BASE"
+          [ "$DRY" = "true" ] && set -- "$@" --dry-run
+          node scripts/indexnow.mjs "$@"
+
+      - name: Guardar registro
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: indexnow-${{ github.run_id }}
+          path: indexnow-result.json
+          if-no-files-found: ignore
+          retention-days: 90
