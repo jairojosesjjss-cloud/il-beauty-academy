@@ -20,6 +20,12 @@
 <meta property="og:image:height" content="630"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="description" content="Curso de Manicura Rusa Completa en Antioch, CA: 20 horas de clase y práctica, 3 clases en días seguidos + 1 día de práctica con tu modelo. Rubber Base, Builder Gel, Polygel, estructuras de salón, diseños y fotografía profesional. Kit profesional incluido. $1,550."/>
+<script>
+/* Promoción de enero: termina el 8 de enero de 2027, 11:59:59 PM hora de California.
+   Al pasar esa fecha la página vuelve sola al precio normal. */
+window.PROMO_END=Date.parse('2027-01-08T23:59:59-08:00');
+if(Date.now()>=window.PROMO_END)document.documentElement.classList.add('promo-over');
+</script>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
 <style>
   :root{
@@ -484,6 +490,65 @@
   .mr-roi-sec .mr-roi-btn{display:inline-block;min-width:min(100%,340px);}
   .mr-roi-sec .mr-roi-note{max-width:640px;margin-left:auto;margin-right:auto;}
   @media (min-width:641px){ .mr-roi-sec .mr-roi-card{align-items:center;text-align:center;} }
+
+  /* ---------- PROMOCIÓN DE ENERO ---------- */
+  html.promo-over .pe-on{display:none !important;}
+  html:not(.promo-over) .pe-off{display:none !important;}
+  .pe{position:relative;overflow:hidden;margin:0 0 1.5rem;padding:1.6rem 1.6rem 1.4rem;border-radius:18px;color:#fff;
+    background:radial-gradient(120% 90% at 100% 0%,rgba(201,168,76,.22),rgba(201,168,76,0) 55%),linear-gradient(160deg,#1d1914 0%,#0f0d0a 100%);
+    border:1px solid rgba(201,168,76,.6);box-shadow:0 22px 50px rgba(20,17,13,.28);}
+  .pe::before{content:"";position:absolute;inset:7px;border:1px solid rgba(201,168,76,.28);border-radius:13px;pointer-events:none;}
+  .pe::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;pointer-events:none;
+    background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,236,190,.10),rgba(255,255,255,0));transform:skewX(-18deg);animation:pe-shine 6s ease-in-out infinite;}
+  @keyframes pe-shine{0%,60%{left:-60%;}100%{left:130%;}}
+  .pe-top{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap;margin-bottom:1rem;position:relative;}
+  .pe-tag{display:inline-flex;align-items:center;gap:.4rem;background:linear-gradient(135deg,#e6c977,#C9A84C 55%,#a8862f);color:#14110d;
+    font-size:.68rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;padding:.45rem .85rem;border-radius:999px;}
+  .pe-ends{font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:#d9cfb6;font-weight:600;}
+  .pe-clock{display:grid;grid-template-columns:repeat(4,1fr);gap:.55rem;position:relative;}
+  .pe-clock div{text-align:center;padding:.75rem .2rem .6rem;border-radius:12px;background:rgba(255,255,255,.045);border:1px solid rgba(201,168,76,.35);}
+  .pe-clock b{display:block;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:2.6rem;line-height:1;font-variant-numeric:lining-nums tabular-nums;
+    background:linear-gradient(180deg,#f5e3ad,#C9A84C 70%,#a8862f);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .pe-clock span{display:block;margin-top:.35rem;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:#cfc4a8;}
+  .pe-price{display:flex;align-items:baseline;flex-wrap:wrap;gap:.3rem .9rem;margin:1.3rem 0 .4rem;position:relative;}
+  .pe-old{font-size:1.25rem;color:#9d9483;text-decoration:line-through;text-decoration-color:rgba(201,168,76,.8);}
+  .pe-new{font-family:var(--font-reading,Arial);font-size:3rem;font-weight:700;line-height:1;color:#fff;letter-spacing:-.01em;}
+  .pe-save{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#14110d;background:#C9A84C;padding:.35rem .6rem;border-radius:4px;}
+  .pe-note{font-size:.88rem;color:#e9e3d6;line-height:1.6;position:relative;}
+  .pe-note strong{color:#f1dc9c;}
+  .pe-bono{display:flex;gap:.9rem;align-items:flex-start;margin-top:1.1rem;padding-top:1.1rem;border-top:1px dashed rgba(201,168,76,.45);position:relative;}
+  .pe-bono-ic{flex:none;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.3rem;background:rgba(201,168,76,.16);border:1px solid rgba(201,168,76,.5);}
+  .pe-bono strong{display:block;font-size:.95rem;letter-spacing:.04em;color:#f1dc9c;}
+  .pe-bono div span{display:block;font-size:.82rem;color:#d9d2c3;line-height:1.55;margin-top:.15rem;}
+  .pe-dates{margin-top:1rem;font-size:.86rem;color:#fff;font-weight:600;position:relative;}
+  .pe-cta{background:linear-gradient(135deg,#e6c977,#C9A84C 55%,#a8862f) !important;color:#14110d !important;box-shadow:0 10px 26px rgba(156,120,35,.35);}
+  .pe-cta:hover{filter:brightness(1.05);}
+  .pe-mini{font-variant-numeric:tabular-nums;color:var(--gold-deep);font-weight:700;}
+  @media (max-width:480px){
+    .pe{padding:1.3rem 1.05rem 1.15rem;border-radius:16px;}
+    .pe-clock{gap:.4rem;}
+    .pe-clock b{font-size:2.15rem;}
+    .pe-clock span{font-size:.56rem;letter-spacing:.14em;}
+    .pe-new{font-size:2.6rem;}
+  }
+  @media (prefers-reduced-motion:reduce){ .pe::after{animation:none;display:none;} }
+
+  /* ---------- GALERÍA DE TRABAJOS Y VIDEOS ---------- */
+  .mr-res-grid.mr-gal{display:flex;flex-wrap:wrap;justify-content:center;}
+  .mr-gal .mr-res{flex:0 0 calc((100% - 3.3rem)/4);}
+  @media (max-width:1000px){ .mr-gal .mr-res{flex-basis:calc((100% - 1.1rem)/2);} }
+  @media (max-width:640px){
+    .mr-res-grid.mr-gal{flex-wrap:nowrap;justify-content:flex-start;}
+    .mr-gal .mr-res{flex:0 0 78%;}
+  }
+  .mr-more{margin-top:3.6rem;}
+  .mr-more-head{text-align:center;margin-bottom:1.6rem;}
+  .mr-more-sub{max-width:52ch;margin:.8rem auto 0;font-size:.92rem;color:var(--ink-soft);line-height:1.7;}
+  .mr-more-head h3{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(1.6rem,3vw,2.2rem);margin-top:.6rem;}
+  .mr-more-grid{display:grid;grid-template-columns:repeat(2,minmax(0,300px));gap:1.4rem;justify-content:center;}
+  .mr-more-grid figure{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--gold-line);background:#000;aspect-ratio:9/16;box-shadow:0 14px 34px rgba(20,17,13,.16);}
+  .mr-more-grid video{display:block;width:100%;height:100%;object-fit:cover;}
+  @media (max-width:640px){ .mr-more-grid{grid-template-columns:repeat(2,1fr);gap:.7rem;} .mr-more-grid figure{border-radius:12px;} }
 </style>
 <link rel="stylesheet" href="/typography.css?v=2"/>
 <link rel="stylesheet" href="/site.css?v=20"/>
@@ -499,7 +564,7 @@ t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
 document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('init',window.IL_PIXEL_ID);
 fbq('track','PageView');
-fbq('track','ViewContent',{content_name:'Manicura Rusa Completa',content_category:'Curso',value:1550,currency:'USD'});
+fbq('track','ViewContent',{content_name:'Manicura Rusa Completa',content_category:'Curso',value:(Date.now()<window.PROMO_END?1050:1550),currency:'USD'});
 }
 </script>
 <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1121499000759709&ev=PageView&noscript=1"/></noscript>
@@ -534,18 +599,32 @@ fbq('track','ViewContent',{content_name:'Manicura Rusa Completa',content_categor
       <h1 class="display" data-en="Russian Manicure <em>Complete</em>">Manicura Rusa <em>Completa</em></h1>
       <p class="bf-highlight" data-en="20 hours of class and practice · Professional kit included">20 horas de clase y práctica · Kit profesional incluido</p>
       <p class="bf-format" data-en="3 classes on consecutive days (or 1 per week) · 5 hours per day&lt;br/&gt;&lt;strong&gt;+ 1 extra practice day at the academy with your model&lt;/strong&gt;">3 clases en días seguidos (o 1 por semana) · 5 horas por día<br/><strong>+ 1 día extra de práctica en la academia con tu modelo</strong></p>
-      <div class="bf-price"><span class="bf-new">$1,550</span></div>
+      <div class="pe pe-on" role="region" aria-label="Promoción de enero">
+        <div class="pe-top"><span class="pe-tag" data-en="✦ January promotion">✦ Promoción de enero</span><span class="pe-ends" data-en="Ends in">Termina en</span></div>
+        <div class="pe-clock" role="timer" aria-label="Tiempo restante de la promoción">
+          <div><b id="pe-d">--</b><span data-en="days">días</span></div>
+          <div><b id="pe-h">--</b><span data-en="hours">horas</span></div>
+          <div><b id="pe-m">--</b><span data-en="min">min</span></div>
+          <div><b id="pe-s">--</b><span data-en="sec">seg</span></div>
+        </div>
+        <div class="pe-price"><span class="pe-old" aria-label="Precio normal $1,550">$1,550</span><span class="pe-new">$1,050</span><span class="pe-save" data-en="You save $500">Ahorras $500</span></div>
+        <p class="pe-note" data-en="Reserve your spot with &lt;strong&gt;$200&lt;/strong&gt; · &lt;strong&gt;10% extra discount&lt;/strong&gt; if you pay in full">Reserva tu cupo con <strong>$200</strong> · <strong>10% de descuento adicional</strong> si pagas completo</p>
+        <div class="pe-bono"><span class="pe-bono-ic" aria-hidden="true">🎁</span><div><strong data-en="BONUS: FREE GEL-X class">BONO: Clase de GEL-X GRATIS</strong><span data-en="Valued at $800 · taught by an international master educator, our guest from Colombia">Valorada en $800 · impartida por una máster educadora internacional invitada desde Colombia</span></div></div>
+        <p class="pe-dates" data-en="📅 Classes from January 10 to February 11, 2027">📅 Clases del 10 de enero al 11 de febrero de 2027</p>
+      </div>
+      <div class="bf-price pe-off"><span class="bf-new">$1,550</span></div>
       <p class="bf-deposit" data-en="💳 Reserve your spot with &lt;strong&gt;$200&lt;/strong&gt;. Pay the rest by your second class.">💳 Separa tu cupo con <strong>$200</strong>. El resto lo pagas a más tardar en tu segunda clase.</p>
 
       <div class="bf-flex bf-start">
-        <div class="bf-start-top"><strong data-en="📅 Ask us for the next dates on WhatsApp">📅 Consulta las próximas fechas por WhatsApp</strong><span data-en="Max. 4 per group · Limited spots">Máx. 4 por grupo · Cupos limitados</span></div>
+        <div class="bf-start-top"><strong class="pe-off" data-en="📅 Ask us for the next dates on WhatsApp">📅 Consulta las próximas fechas por WhatsApp</strong><span data-en="Max. 4 per group · Limited spots">Máx. 4 por grupo · Cupos limitados</span></div>
         <ul class="bf-start-notes">
           <li data-en="🔁 Can’t do 3 days in a row? Take &lt;strong&gt;1 class per week&lt;/strong&gt; (the day depends on course availability).">🔁 ¿No puedes 3 días seguidos? Toma <strong>1 clase por semana</strong> (el día depende de la disponibilidad del curso).</li>
           <li data-en="💅 Your practice with a model is scheduled around your model.">💅 Tu práctica con modelo se agenda según tu modelo.</li>
         </ul>
       </div>
       <div class="bf-ctas">
-        <a class="btn btn-gold" href="https://wa.me/19253908288?text=Hola%2C%20quiero%20reservar%20mi%20lugar%20en%20Manicura%20Rusa%20Completa" target="_blank" rel="noopener">Reservar por WhatsApp</a>
+        <a class="btn btn-gold pe-cta pe-on" href="https://wa.me/19253908288?text=MANICURA%20RUSA" target="_blank" rel="noopener" data-en="I want my discounted spot">Quiero mi cupo con descuento</a>
+        <a class="btn btn-gold pe-off" href="https://wa.me/19253908288?text=Hola%2C%20quiero%20reservar%20mi%20lugar%20en%20Manicura%20Rusa%20Completa" target="_blank" rel="noopener">Reservar por WhatsApp</a>
         <a class="btn btn-ghost" href="sms:+19253908288">Enviar texto · (925) 390-8288</a>
       </div>
     </div>
@@ -718,7 +797,57 @@ fbq('track','ViewContent',{content_name:'Manicura Rusa Completa',content_categor
       <div class="rule"></div>
       <p class="bf-intro" data-en="This is what a well-done Russian manicure looks like: clean cuticles, color from the base and a flawless finish. It is the level of work you will learn to deliver.">Así se ve una manicura rusa bien hecha: cutículas limpias, color desde la base y un acabado impecable. Es el nivel de trabajo que vas a aprender a entregar.</p>
     </div>
-    <div class="mr-res-grid reveal">
+    <div class="mr-res-grid mr-gal reveal">
+      <figure class="mr-res">
+        <button type="button" class="mr-res-btn" data-full="/img/manicura-rusa/galeria/trabajo-01.jpg" aria-label="Uñas cortas almendradas en rosa neón con brillo intenso" data-en-label="Short almond nails in neon pink with a high shine">
+          <img loading="lazy" src="/img/manicura-rusa/galeria/trabajo-01.jpg" alt="Uñas cortas almendradas en rosa neón con brillo intenso" width="900" height="1200"/>
+        </button>
+      </figure>
+      <figure class="mr-res">
+        <button type="button" class="mr-res-btn" data-full="/img/manicura-rusa/galeria/trabajo-02.jpg" aria-label="Uñas largas en blanco con glitter iridiscente y flor en relieve" data-en-label="Long white nails with iridescent glitter and a 3D flower">
+          <img loading="lazy" src="/img/manicura-rusa/galeria/trabajo-02.jpg" alt="Uñas largas en blanco con glitter iridiscente y flor en relieve" width="900" height="1200"/>
+        </button>
+      </figure>
+      <figure class="mr-res">
+        <button type="button" class="mr-res-btn" data-full="/img/manicura-rusa/galeria/trabajo-03.jpg" aria-label="Uñas almendradas con francés blanco sobre rosa y piedras doradas" data-en-label="Almond nails with a white French tip over pink and gold stones">
+          <img loading="lazy" src="/img/manicura-rusa/galeria/trabajo-03.jpg" alt="Uñas almendradas con francés blanco sobre rosa y piedras doradas" width="900" height="1200"/>
+        </button>
+      </figure>
+      <figure class="mr-res">
+        <button type="button" class="mr-res-btn" data-full="/img/manicura-rusa/galeria/trabajo-04.jpg" aria-label="Uñas cortas en negro con degradado de glitter plateado" data-en-label="Short black nails with a silver glitter fade">
+          <img loading="lazy" src="/img/manicura-rusa/galeria/trabajo-04.jpg" alt="Uñas cortas en negro con degradado de glitter plateado" width="900" height="1200"/>
+        </button>
+      </figure>
+      <figure class="mr-res">
+        <button type="button" class="mr-res-btn" data-full="/img/manicura-rusa/galeria/trabajo-05.jpg" aria-label="Francés blanco en uñas almendradas y cuadradas" data-en-label="White French tips on almond and square nails">
+          <img loading="lazy" src="/img/manicura-rusa/galeria/trabajo-05.jpg" alt="Francés blanco en uñas almendradas y cuadradas" width="900" height="1200"/>
+        </button>
+      </figure>
+      <figure class="mr-res">
+        <button type="button" class="mr-res-btn" data-full="/img/manicura-rusa/galeria/trabajo-06.jpg" aria-label="Uñas almendradas nude con brillo y degradado blanco" data-en-label="Nude almond nails with shimmer and a white fade">
+          <img loading="lazy" src="/img/manicura-rusa/galeria/trabajo-06.jpg" alt="Uñas almendradas nude con brillo y degradado blanco" width="720" height="1280"/>
+        </button>
+      </figure>
+      <figure class="mr-res">
+        <button type="button" class="mr-res-btn" data-full="/img/manicura-rusa/galeria/trabajo-07.jpg" aria-label="Uñas cortas cuadradas en nude con brillo sutil" data-en-label="Short square nude nails with subtle shimmer">
+          <img loading="lazy" src="/img/manicura-rusa/galeria/trabajo-07.jpg" alt="Uñas cortas cuadradas en nude con brillo sutil" width="900" height="1200"/>
+        </button>
+      </figure>
+      <figure class="mr-res">
+        <button type="button" class="mr-res-btn" data-full="/img/manicura-rusa/galeria/trabajo-08.jpg" aria-label="Uñas cortas en rojo clásico con acabado brillante" data-en-label="Short classic red nails with a glossy finish">
+          <img loading="lazy" src="/img/manicura-rusa/galeria/trabajo-08.jpg" alt="Uñas cortas en rojo clásico con acabado brillante" width="900" height="1200"/>
+        </button>
+      </figure>
+      <figure class="mr-res">
+        <button type="button" class="mr-res-btn" data-full="/img/manicura-rusa/galeria/trabajo-09.jpg" aria-label="Uñas cortas en blanco lechoso con glitter rosa" data-en-label="Short milky white nails with pink glitter">
+          <img loading="lazy" src="/img/manicura-rusa/galeria/trabajo-09.jpg" alt="Uñas cortas en blanco lechoso con glitter rosa" width="900" height="1200"/>
+        </button>
+      </figure>
+      <figure class="mr-res">
+        <button type="button" class="mr-res-btn" data-full="/img/manicura-rusa/galeria/trabajo-10.jpg" aria-label="Uñas largas almendradas en rosa con brillo y foil" data-en-label="Long pink almond nails with shimmer and foil">
+          <img loading="lazy" src="/img/manicura-rusa/galeria/trabajo-10.jpg" alt="Uñas largas almendradas en rosa con brillo y foil" width="900" height="1200"/>
+        </button>
+      </figure>
       <figure class="mr-res">
         <button type="button" class="mr-res-btn" data-full="/img/manicura-rusa/resultado-1.jpg" aria-label="Manicura rusa en tono verde con cutículas impecables y acabado perfecto" data-en-label="Russian manicure in green with flawless cuticles and a perfect finish">
           <img loading="lazy" src="/img/manicura-rusa/resultado-1.jpg" alt="Manicura rusa en tono verde con cutículas impecables y acabado perfecto" width="900" height="1125"/>
@@ -741,6 +870,17 @@ fbq('track','ViewContent',{content_name:'Manicura Rusa Completa',content_categor
       </figure>
     </div>
     <p class="mr-res-hint" aria-hidden="true" data-en="Swipe to see more · tap to enlarge →">Desliza para ver más · toca para ampliar →</p>
+    <div class="mr-more reveal">
+      <div class="mr-more-head">
+        <span class="eyebrow" data-en="Guest educator">Educadora invitada</span>
+        <h3 data-en="Meet the work of our &lt;em&gt;guest educator&lt;/em&gt;">Conoce el trabajo de nuestra <em>educadora invitada</em></h3>
+        <p class="mr-more-sub" data-en="International master educator, our guest from Colombia. &lt;span class=&quot;pe-on&quot;&gt;She teaches the free Gel-X class included in the January promotion.&lt;/span&gt;">Máster educadora internacional invitada desde Colombia. <span class="pe-on">Ella imparte la clase de Gel-X gratis incluida en la promoción de enero.</span></p>
+      </div>
+      <div class="mr-more-grid">
+        <figure><video controls muted loop playsinline preload="none" poster="/img/tecnica-video-1.jpg" data-src="/media/tecnica-video-1.mp4" width="464" height="832" aria-label="Video de la educadora invitada"></video></figure>
+        <figure><video controls muted loop playsinline preload="none" poster="/img/tecnica-video-2.jpg" data-src="/media/tecnica-video-2.mp4" width="464" height="824" aria-label="Video de la educadora invitada"></video></figure>
+      </div>
+    </div>
   </div>
 </section>
 <div class="mr-lb" id="mr-lb" hidden role="dialog" aria-modal="true" aria-label="Imagen ampliada">
@@ -883,8 +1023,10 @@ fbq('track','ViewContent',{content_name:'Manicura Rusa Completa',content_categor
 
 <!-- Barra fija para reservar (solo celular) -->
 <div class="bf-sticky" role="region" aria-label="Reservar">
-  <span class="bf-sticky-txt" data-en="Russian Manicure Complete · $1,550">Manicura Rusa Completa · $1,550</span>
-  <a class="bf-sticky-btn" href="https://wa.me/19253908288?text=Hola%2C%20quiero%20reservar%20mi%20lugar%20en%20Manicura%20Rusa%20Completa" target="_blank" rel="noopener">Reservar por WhatsApp</a>
+  <span class="bf-sticky-txt pe-off" data-en="Russian Manicure Complete · $1,550">Manicura Rusa Completa · $1,550</span>
+  <span class="bf-sticky-txt pe-on"><span data-en="January promo · &lt;strong&gt;$1,050&lt;/strong&gt;">Promo enero · <strong>$1,050</strong></span><br/><span class="pe-mini" id="pe-mini"></span></span>
+  <a class="bf-sticky-btn pe-on" href="https://wa.me/19253908288?text=MANICURA%20RUSA" target="_blank" rel="noopener">Reservar por WhatsApp</a>
+  <a class="bf-sticky-btn pe-off" href="https://wa.me/19253908288?text=Hola%2C%20quiero%20reservar%20mi%20lugar%20en%20Manicura%20Rusa%20Completa" target="_blank" rel="noopener">Reservar por WhatsApp</a>
 </div>
 
 
@@ -944,6 +1086,32 @@ document.querySelectorAll('.nav-links a').forEach(function(a){a.addEventListener
   document.querySelectorAll('.mr-res-btn').forEach(function(b){b.addEventListener('click',function(){last=b;im.src=b.getAttribute('data-full');im.alt=b.querySelector('img').alt;lb.hidden=false;document.body.style.overflow='hidden';lb.querySelector('.mr-lb-close').focus();});});
   lb.addEventListener('click',function(e){if(e.target!==im)close();});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!lb.hidden)close();});
+})();
+</script>
+<script>
+/* Conteo de la promoción hacia una fecha fija: no se reinicia al recargar */
+(function(){
+  var END=window.PROMO_END,root=document.documentElement;
+  var d=document.getElementById('pe-d'),h=document.getElementById('pe-h'),m=document.getElementById('pe-m'),s=document.getElementById('pe-s'),mini=document.getElementById('pe-mini');
+  if(!d)return;
+  function pad(n){return (n<10?'0':'')+n;}
+  var t;
+  function tick(){
+    var left=END-Date.now();
+    if(!(left>0)){root.classList.add('promo-over');clearInterval(t);return;}
+    var x=Math.floor(left/1000),dd=Math.floor(x/86400),hh=pad(Math.floor(x%86400/3600)),mm=pad(Math.floor(x%3600/60)),ss=pad(x%60);
+    d.textContent=dd;h.textContent=hh;m.textContent=mm;s.textContent=ss;
+    if(mini)mini.textContent='⏰ '+dd+'d '+hh+':'+mm+':'+ss;
+  }
+  tick();t=setInterval(tick,1000);setTimeout(tick,0);
+  [].forEach.call(document.querySelectorAll('.lang-switch button'),function(b){b.addEventListener('click',function(){setTimeout(tick,0);});});
+})();
+/* Videos de técnica: se cargan y reproducen solo cuando están a la vista */
+(function(){var vs=document.querySelectorAll('.mr-more-grid video');if(!vs.length)return;
+  function start(v){if(!v.src){v.src=v.getAttribute('data-src');}var p=v.play();if(p&&p.catch)p.catch(function(){});}
+  if(!('IntersectionObserver' in window)){[].forEach.call(vs,function(v){v.src=v.getAttribute('data-src');});return;}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)start(e.target);else if(e.target.src)e.target.pause();});},{threshold:.35});
+  [].forEach.call(vs,function(v){io.observe(v);});
 })();
 </script>
 <script src="/lang.js?v=20"></script>
