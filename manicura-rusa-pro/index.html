@@ -20,6 +20,12 @@
 <meta property="og:image:height" content="630"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="description" content="Curso de Manicura Rusa Pro en Antioch, CA: 20 horas de clase y práctica, 3 clases en días seguidos + 1 día de práctica con tu modelo. Kit profesional incluido. $1,100."/>
+<script>
+/* Promoción de enero 2027 de Manicura Rusa Completa: termina el 8 de enero de 2027, 11:59:59 PM hora de California.
+   Al pasar esa fecha la página muestra sola el precio regular ($1,300). */
+window.PROMO_END=Date.parse('2027-01-08T23:59:59-08:00');
+if(Date.now()>=window.PROMO_END)document.documentElement.classList.add('promo-over');
+</script>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
 <style>
   :root{
@@ -482,6 +488,10 @@
   .mr-roi-sec .mr-roi-btn{display:inline-block;min-width:min(100%,340px);}
   .mr-roi-sec .mr-roi-note{max-width:640px;margin-left:auto;margin-right:auto;}
   @media (min-width:641px){ .mr-roi-sec .mr-roi-card{align-items:center;text-align:center;} }
+  html.promo-over .pe-on{display:none !important;}
+  html:not(.promo-over) .pe-off{display:none !important;}
+  .cmp-table td.cmp-txt{font-size:.8rem;line-height:1.45;color:var(--ink-soft);text-align:center;}
+  .cmp-old{color:var(--gray);font-weight:400;font-size:.8em;margin-right:.25rem;}
 </style>
 <link rel="stylesheet" href="/typography.css?v=2"/>
 <link rel="stylesheet" href="/site.css?v=20"/>
@@ -639,29 +649,29 @@ fbq('track','ViewContent',{content_name:'Manicura Rusa Pro',content_category:'Cu
       <span class="eyebrow" data-en="Compare">Compara</span>
       <h2 class="display" data-en="Pro or Complete: &lt;em&gt;which one is for you?&lt;/em&gt;">Pro o Completa: <em>¿cuál es para ti?</em></h2>
       <div class="rule"></div>
-      <p class="bf-intro" data-en="Both courses have the same schedule, kit, certificate and bonuses. For just $450 more, Complete adds four techniques so you can offer more services and charge more per client.">Los dos cursos tienen el mismo horario, kit, certificado y bonus. Por solo $450 más, la Completa agrega cuatro técnicas para que ofrezcas más servicios y cobres más por clienta.</p>
+      <p class="bf-intro" data-en="Complete includes everything in Pro and adds Rubber Base, Polygel, salon structures and nail art, in personalized 1:1 classes. Each course has its own format.">La Completa incluye todo lo de Pro y agrega Rubber Base, Polygel, estructuras de salón y diseños, en clases personalizadas 1:1. Cada curso tiene su propio formato.</p>
     </div>
     <div class="cmp-cards reveal">
       <div class="cmp-card">
         <span class="cmp-name">Manicura Rusa Pro</span>
         <span class="cmp-price">$1,100</span>
-        <p data-en="Master the technique: e-file, bits, builder gel and under-cuticle application.">Domina la técnica: torno, fresas, builder gel y aplicación bajo cutícula.</p>
+        <p data-en="Master the technique: e-file, bits, builder gel and under-cuticle application. 3 classes of 5 h + practice day, in small groups.">Domina la técnica: torno, fresas, builder gel y aplicación bajo cutícula. 3 clases de 5 h + día de práctica, en grupos pequeños.</p>
         <p class="cmp-ideal" data-en="&lt;strong&gt;Ideal if&lt;/strong&gt; you want to specialize in Russian manicure with builder gel."><strong>Ideal si</strong> quieres especializarte en manicura rusa con builder gel.</p>
         <span class="cmp-here-dim" data-en="You are viewing this course">Estás viendo este curso</span>
       </div>
       <div class="cmp-card cmp-card-cur">
         <span class="cmp-badge" data-en="Recommended">Recomendado</span>
         <span class="cmp-name">Manicura Rusa Completa</span>
-        <span class="cmp-price">$1,550</span>
-        <p data-en="Everything in Pro + Rubber Base, Polygel, salon structures and nail art.">Todo lo de Pro + Rubber Base, Polygel, estructuras de salón y diseños.</p>
+        <span class="cmp-price"><span class="pe-on"><s class="cmp-old">$1,300</s> $1,050</span><span class="pe-off">$1,300</span></span>
+        <p data-en="Everything in Pro + Rubber Base, Polygel, salon structures and nail art. 3 intensive days of 4 h, 1:1.">Todo lo de Pro + Rubber Base, Polygel, estructuras de salón y diseños. 3 días intensivos de 4 h, 1:1.</p>
         <p class="cmp-ideal" data-en="&lt;strong&gt;Ideal if&lt;/strong&gt; you want to offer the full menu of salon services and charge more per client."><strong>Ideal si</strong> quieres ofrecer el menú completo de servicios de salón y cobrar más por clienta.</p>
-        <span class="cmp-save" data-en="Only $450 more than Pro">Solo $450 más que la Pro</span>
+        <span class="cmp-save pe-on" data-en="January 2027 promotion · regular price $1,300">Promoción temporal de enero 2027 · precio regular $1,300</span>
         <a class="cmp-go" href="/manicura-rusa-completa/" data-en="See the Complete course →">Ver la Completa →</a>
       </div>
     </div>
     <div class="cmp-table-wrap reveal">
       <table class="cmp-table">
-        <thead><tr><th scope="col" data-en="What you learn and get">Qué aprendes y recibes</th><th scope="col">Pro<small>$1,100</small></th><th scope="col" class="cmp-cur" data-en="Complete&lt;small&gt;$1,550&lt;/small&gt;">Completa<small>$1,550</small></th></tr></thead>
+        <thead><tr><th scope="col" data-en="What you learn and get">Qué aprendes y recibes</th><th scope="col">Pro<small>$1,100</small></th><th scope="col" class="cmp-cur" data-en="Complete&lt;small&gt;&lt;span class=&quot;pe-on&quot;&gt;&lt;s class=&quot;cmp-old&quot;&gt;$1,300&lt;/s&gt; $1,050&lt;/span&gt;&lt;span class=&quot;pe-off&quot;&gt;$1,300&lt;/span&gt;&lt;/small&gt;">Completa<small><span class="pe-on"><s class="cmp-old">$1,300</s> $1,050</span><span class="pe-off">$1,300</span></small></th></tr></thead>
         <tbody>
           <tr><th scope="row" data-en="Russian manicure with e-file and bits">Manicura rusa con torno y fresas</th><td><span class="cmp-y" aria-label="Incluido">✓</span></td><td class="cmp-cur"><span class="cmp-y" aria-label="Incluido">✓</span></td></tr>
           <tr><th scope="row" data-en="Builder Gel and leveling">Builder Gel y nivelación</th><td><span class="cmp-y" aria-label="Incluido">✓</span></td><td class="cmp-cur"><span class="cmp-y" aria-label="Incluido">✓</span></td></tr>
@@ -670,9 +680,10 @@ fbq('track','ViewContent',{content_name:'Manicura Rusa Pro',content_category:'Cu
           <tr class="cmp-new"><th scope="row" data-en="Polygel">Polygel</th><td><span class="cmp-n" aria-label="No incluido">—</span></td><td class="cmp-cur"><span class="cmp-y" aria-label="Incluido">✓</span></td></tr>
           <tr class="cmp-new"><th scope="row" data-en="Salon structures">Estructuras de salón</th><td><span class="cmp-n" aria-label="No incluido">—</span></td><td class="cmp-cur"><span class="cmp-y" aria-label="Incluido">✓</span></td></tr>
           <tr class="cmp-new"><th scope="row" data-en="Nail art">Diseños</th><td><span class="cmp-n" aria-label="No incluido">—</span></td><td class="cmp-cur"><span class="cmp-y" aria-label="Incluido">✓</span></td></tr>
-          <tr><th scope="row" data-en="3 classes + 1 practice day with your model (20 h)">3 clases + 1 día de práctica con tu modelo (20 h)</th><td><span class="cmp-y" aria-label="Incluido">✓</span></td><td class="cmp-cur"><span class="cmp-y" aria-label="Incluido">✓</span></td></tr>
-          <tr><th scope="row" data-en="Professional kit, manual and certificate">Kit profesional, manual y certificado</th><td><span class="cmp-y" aria-label="Incluido">✓</span></td><td class="cmp-cur"><span class="cmp-y" aria-label="Incluido">✓</span></td></tr>
-          <tr><th scope="row" data-en="Bonus: photography, editing and your website">Bonus: fotografía, edición y tu página web</th><td><span class="cmp-y" aria-label="Incluido">✓</span></td><td class="cmp-cur"><span class="cmp-y" aria-label="Incluido">✓</span></td></tr>
+          <tr><th scope="row" data-en="Format">Formato</th><td class="cmp-txt" data-en="3 classes of 5 h + 1 practice day (20 h) · groups of up to 4">3 clases de 5 h + 1 día de práctica (20 h) · grupos de máx. 4</td><td class="cmp-cur cmp-txt" data-en="3 intensive days of 4 h (12 h) + extra refinement class · 1:1">3 días intensivos de 4 h (12 h) + clase adicional de perfeccionamiento · 1:1</td></tr>
+          <tr><th scope="row" data-en="Professional kit and certificate of participation">Kit profesional y certificado de participación</th><td><span class="cmp-y" aria-label="Incluido">✓</span></td><td class="cmp-cur"><span class="cmp-y" aria-label="Incluido">✓</span></td></tr>
+          <tr><th scope="row" data-en="Follow-up">Seguimiento</th><td class="cmp-txt" data-en="Post-course support">Soporte post-curso</td><td class="cmp-cur cmp-txt" data-en="1 month of online follow-up">1 mes de seguimiento online</td></tr>
+          <tr class="cmp-new pe-on"><th scope="row" data-en="FREE GEL-X class bonus ($800 value) · January promo">Bono: clase de GEL-X gratis (valor $800) · promo de enero</th><td><span class="cmp-n" aria-label="No incluido">—</span></td><td class="cmp-cur"><span class="cmp-y" aria-label="Incluido">✓</span></td></tr>
         </tbody>
       </table>
       <p class="cmp-note" data-en="Highlighted rows: what only Complete includes.">Las filas resaltadas son lo que solo incluye la Completa.</p>
@@ -937,7 +948,7 @@ document.querySelectorAll('.nav-links a').forEach(function(a){a.addEventListener
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!lb.hidden)close();});
 })();
 </script>
-<script src="/lang.js?v=20"></script>
+<script src="/lang.js?v=21"></script>
 <script src="/reviews-live.js?v=1"></script>
 <script>
 document.addEventListener('click', function (e) {
