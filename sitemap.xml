@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://www.ilbeautyacademy.com/</loc>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
+    <loc>https://www.ilbeautyacademy.com/cursos/</loc>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
+    <loc>https://www.ilbeautyacademy.com/manicura-rusa-pro/</loc>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
+    <loc>https://www.ilbeautyacademy.com/manicura-rusa-completa/</loc>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
+    <loc>https://www.ilbeautyacademy.com/acrilico-basico/</loc>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
+    <loc>https://www.ilbeautyacademy.com/pedicura-en-seco/</loc>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
+    <loc>https://www.ilbeautyacademy.com/citas/</loc>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
+    <loc>https://www.ilbeautyacademy.com/manicura-rusa-antioch/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.ilbeautyacademy.com/manicura-rusa-antioch/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ilbeautyacademy.com/russian-manicure-antioch/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ilbeautyacademy.com/manicura-rusa-antioch/"/>
+  </url>
+  <url>
+    <loc>https://www.ilbeautyacademy.com/russian-manicure-antioch/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.ilbeautyacademy.com/manicura-rusa-antioch/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ilbeautyacademy.com/russian-manicure-antioch/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ilbeautyacademy.com/manicura-rusa-antioch/"/>
+  </url>
+  <url>
+    <loc>https://www.ilbeautyacademy.com/pedicura-antioch/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.ilbeautyacademy.com/pedicura-antioch/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ilbeautyacademy.com/pedicure-antioch/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ilbeautyacademy.com/pedicura-antioch/"/>
+  </url>
+  <url>
+    <loc>https://www.ilbeautyacademy.com/pedicure-antioch/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.ilbeautyacademy.com/pedicura-antioch/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ilbeautyacademy.com/pedicure-antioch/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ilbeautyacademy.com/pedicura-antioch/"/>
+  </url>
+</urlset>
