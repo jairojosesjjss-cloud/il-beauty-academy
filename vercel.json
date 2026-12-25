@@ -2,12 +2,27 @@
   "outputDirectory": ".",
   "redirects": [
     {
+      "source": "/promo-manicura-rusa",
+      "destination": "/manicura-rusa-completa/",
+      "permanent": false
+    },
+    {
+      "source": "/promo-manicura-rusa/",
+      "destination": "/manicura-rusa-completa/",
+      "permanent": false
+    },
+    {
+      "source": "/promo-manicura-rusa/:resto*",
+      "destination": "/manicura-rusa-completa/",
+      "permanent": false
+    },
+    {
       "source": "/api/_advent/:path*",
       "destination": "/navidad/",
       "permanent": false
     },
     {
-      "source": "/:pagina(acrilico-basico|citas|cursos|links|manicura-rusa-antioch|manicura-rusa-completa|manicura-rusa-pro|navidad|pedicura-antioch|promo-manicura-rusa|pedicura-en-seco|pedicure-antioch|russian-manicure-antioch)",
+      "source": "/:pagina(acrilico-basico|citas|cursos|links|manicura-rusa-antioch|manicura-rusa-completa|manicura-rusa-pro|navidad|pedicura-antioch|pedicura-en-seco|pedicure-antioch|russian-manicure-antioch)",
       "destination": "/:pagina/",
       "permanent": true
     },
