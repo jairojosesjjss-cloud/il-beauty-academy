@@ -596,6 +596,17 @@ if(Date.now()>=window.PROMO_END)document.documentElement.classList.add('promo-ov
   .lp-bono-poster{margin:0;}
   .lp-bono-poster img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid rgba(201,168,76,.45);box-shadow:0 20px 44px rgba(0,0,0,.45);}
 
+  /* Conoce nuestro salón de clases */
+  .salon-sec{background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .salon-grid{display:grid;grid-template-columns:repeat(2,minmax(0,300px));gap:1.6rem;justify-content:center;}
+  .salon-item{margin:0;}
+  .salon-item video{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;background:#000;border-radius:16px;border:1px solid var(--gold-line);box-shadow:0 18px 40px rgba(20,17,13,.14);}
+  .salon-item figcaption{margin-top:.75rem;text-align:center;font-size:.72rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-deep);}
+  @media (max-width:640px){
+    .salon-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;}
+    .salon-item video{border-radius:12px;}
+    .salon-item figcaption{font-size:.62rem;letter-spacing:.12em;}
+  }
   /* Así se vive una clase */
   .cr-sec{background:var(--paper);overflow:hidden;}
   .cr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,260px));gap:1.2rem;justify-content:center;}
@@ -931,6 +942,28 @@ fbq('track','ViewContent',{content_name:'Manicura Rusa Completa',content_categor
   </div>
 </section>
 
+<!-- CONOCE NUESTRO SALÓN DE CLASES: muestra del entorno de la academia -->
+<section id="salon" class="salon-sec">
+  <div class="wrap">
+    <div class="head center reveal">
+      <span class="eyebrow" data-en="Our academy">Nuestra academia</span>
+      <h2 class="display" data-en="Get to know our &lt;em&gt;classroom&lt;/em&gt;">Conoce nuestro <em>salón de clases</em></h2>
+      <div class="rule"></div>
+      <p class="bf-intro" data-en="Get to know the IL Beauty Academy space and get a feel for the atmosphere where our classes take place.">Conoce el espacio de IL Beauty Academy y date una idea del ambiente donde se realizan nuestras clases.</p>
+    </div>
+    <div class="salon-grid reveal">
+      <figure class="salon-item">
+        <video controls muted loop playsinline preload="none" poster="/img/tecnica-video-1.jpg" data-src="/media/tecnica-video-1.mp4" width="464" height="832" aria-label="Mesa de trabajo de la academia"></video>
+        <figcaption data-en="Our workspace">Nuestro espacio de trabajo</figcaption>
+      </figure>
+      <figure class="salon-item">
+        <video controls muted loop playsinline preload="none" poster="/img/tecnica-video-2.jpg" data-src="/media/tecnica-video-2.mp4" width="464" height="824" aria-label="Salón de clases con alumnas practicando"></video>
+        <figcaption data-en="Practice atmosphere">Ambiente de práctica</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
 <!-- RESULTADOS: trabajos reales de manicura rusa -->
 <section id="resultados" class="mr-results">
   <div class="wrap">
@@ -979,16 +1012,6 @@ fbq('track','ViewContent',{content_name:'Manicura Rusa Completa',content_categor
       <figure class="mr-res">
         <button type="button" class="mr-res-btn" data-full="/img/manicura-rusa/galeria/trabajo-08.jpg" aria-label="Uñas cortas en rojo clásico con acabado brillante" data-en-label="Short classic red nails with a glossy finish">
           <img loading="lazy" src="/img/manicura-rusa/galeria/trabajo-08.jpg" alt="Uñas cortas en rojo clásico con acabado brillante" width="900" height="1200"/>
-        </button>
-      </figure>
-      <figure class="mr-res">
-        <button type="button" class="mr-res-btn" data-full="/img/manicura-rusa/galeria/trabajo-09.jpg" aria-label="Uñas cortas en blanco lechoso con glitter rosa" data-en-label="Short milky white nails with pink glitter">
-          <img loading="lazy" src="/img/manicura-rusa/galeria/trabajo-09.jpg" alt="Uñas cortas en blanco lechoso con glitter rosa" width="900" height="1200"/>
-        </button>
-      </figure>
-      <figure class="mr-res">
-        <button type="button" class="mr-res-btn" data-full="/img/manicura-rusa/galeria/trabajo-10.jpg" aria-label="Uñas largas almendradas en rosa con brillo y foil" data-en-label="Long pink almond nails with shimmer and foil">
-          <img loading="lazy" src="/img/manicura-rusa/galeria/trabajo-10.jpg" alt="Uñas largas almendradas en rosa con brillo y foil" width="900" height="1200"/>
         </button>
       </figure>
       <figure class="mr-res">
@@ -1311,7 +1334,7 @@ document.querySelectorAll('.nav-links a').forEach(function(a){a.addEventListener
 /* Galería "Así se vive una clase": aparece solo cuando tiene fotos o videos */
 (function(){var s=document.getElementById('clase-real');if(s&&s.querySelector('.cr-item'))s.hidden=false;})();
 /* Videos: se cargan y reproducen solo cuando están a la vista */
-(function(){var vs=document.querySelectorAll('.mr-more-grid video, #clase-real:not([hidden]) .cr-grid video');if(!vs.length)return;
+(function(){var vs=document.querySelectorAll('.mr-more-grid video, .salon-grid video, #clase-real:not([hidden]) .cr-grid video');if(!vs.length)return;
   function start(v){if(!v.src){v.src=v.getAttribute('data-src');}var p=v.play();if(p&&p.catch)p.catch(function(){});}
   if(!('IntersectionObserver' in window)){[].forEach.call(vs,function(v){v.src=v.getAttribute('data-src');});return;}
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)start(e.target);else if(e.target.src)e.target.pause();});},{threshold:.35});
