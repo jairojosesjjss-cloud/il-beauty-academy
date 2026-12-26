@@ -578,18 +578,23 @@ if(Date.now()>=window.PROMO_END)document.documentElement.classList.add('promo-ov
   .lp-bono-sec .eyebrow{color:#e6c977;}
   .lp-bono-sec .display{color:#fff;}
   .lp-bono-sec .display em{color:#e6c977;}
-  .lp-bono-box{position:relative;max-width:640px;margin:0 auto;text-align:center;padding:2.8rem 2rem 2.4rem;border-radius:20px;
-    border:1px solid rgba(201,168,76,.55);background:radial-gradient(120% 90% at 50% 0%,rgba(201,168,76,.2),rgba(201,168,76,0) 60%),rgba(255,255,255,.02);}
-  .lp-bono-gift{display:inline-flex;align-items:center;justify-content:center;width:58px;height:58px;border-radius:50%;font-size:1.6rem;
-    background:linear-gradient(135deg,#e6c977,#C9A84C 55%,#a8862f);margin-bottom:1rem;box-shadow:0 10px 24px rgba(201,168,76,.25);}
-  .lp-bono-box .eyebrow{display:block;}
-  .lp-bono-box .display{margin-top:.5rem;font-size:clamp(2.2rem,5vw,3.2rem);}
-  .lp-bono-big{font-family:'Cormorant Garamond',serif;font-size:1.9rem;color:#fff;margin-top:.4rem;}
+  .lp-bono-box{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:3rem;align-items:center;max-width:1040px;margin:0 auto;
+    padding:2.6rem;border-radius:20px;border:1px solid rgba(201,168,76,.55);
+    background:radial-gradient(90% 90% at 0% 0%,rgba(201,168,76,.18),rgba(201,168,76,0) 60%),rgba(255,255,255,.02);}
+  .lp-bono-copy .eyebrow{display:block;}
+  .lp-bono-h{margin:.7rem 0 0;font-weight:400;line-height:1;}
+  .lp-bono-what{display:block;font-family:'Cormorant Garamond',serif;font-size:clamp(1.9rem,3.4vw,2.6rem);color:#fff;font-weight:500;}
+  .lp-bono-free{display:block;font-family:var(--font-reading,Arial);font-weight:800;font-size:clamp(3.6rem,8vw,5.6rem);letter-spacing:.04em;line-height:1.02;margin-top:.15rem;
+    background:linear-gradient(135deg,#f6e3a1,#e6c977 35%,#C9A84C 65%,#a8862f);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .lp-bono-big{font-family:'Cormorant Garamond',serif;font-size:1.9rem;color:#fff;margin-top:.35rem;}
   .lp-bono-big strong{color:#f1dc9c;font-weight:600;}
-  .lp-bono-box .rule{margin:1.2rem auto;}
-  .lp-bono-txt{color:#e9e3d6;line-height:1.75;max-width:46ch;margin:0 auto;}
-  .lp-bono-btn{margin:1.5rem auto 0;min-width:280px;}
-  .lp-bono-note{margin-top:.8rem;font-size:.82rem;color:#cfc4a8;}
+  .lp-bono-box .rule{margin:1.2rem 0;}
+  .lp-bono-txt{color:#e9e3d6;line-height:1.75;max-width:44ch;}
+  .lp-bono-cta{margin-top:1.6rem;padding-top:1.4rem;border-top:1px solid rgba(201,168,76,.25);}
+  .lp-bono-btn{margin:0;min-width:280px;}
+  .lp-bono-note{margin-top:.7rem;font-size:.82rem;color:#cfc4a8;}
+  .lp-bono-poster{margin:0;}
+  .lp-bono-poster img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid rgba(201,168,76,.45);box-shadow:0 20px 44px rgba(0,0,0,.45);}
 
   /* Así se vive una clase */
   .cr-sec{background:var(--paper);overflow:hidden;}
@@ -639,7 +644,9 @@ if(Date.now()>=window.PROMO_END)document.documentElement.classList.add('promo-ov
     .lp-now{font-size:3.1rem;}
     .lp-pay{grid-template-columns:1fr;gap:1.4rem;}
     .lp-pay-one{grid-template-columns:1fr;}
-    .lp-bono-box{padding:2.2rem 1.2rem 2rem;border-radius:16px;}
+    .lp-bono-box{grid-template-columns:minmax(0,1fr);gap:1.8rem;padding:2rem 1.1rem 1.4rem;border-radius:16px;text-align:center;}
+    .lp-bono-box .rule{margin:1.1rem auto;}
+    .lp-bono-txt{margin:0 auto;}
     .lp-bono-big{font-size:1.65rem;}
     .lp-bono-btn{min-width:0;width:100%;}
     .cr-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:.8rem;margin:0 -1.5rem;padding:0 1.5rem .4rem;justify-content:flex-start;}
@@ -834,18 +841,24 @@ fbq('track','ViewContent',{content_name:'Manicura Rusa Completa',content_categor
   </div>
 </section>
 
-<!-- BONO GEL-X: bloque independiente, junto al botón de inscripción -->
+<!-- BONO SOFT GEL: bloque independiente, junto al botón de inscripción -->
 <section id="bono" class="lp-bono-sec pe-on">
   <div class="wrap">
     <div class="lp-bono-box reveal">
-      <span class="lp-bono-gift" aria-hidden="true">🎁</span>
-      <span class="eyebrow" data-en="Exclusive January 2027 bonus">Bono exclusivo · Enero 2027</span>
-      <h2 class="display" data-en="FREE &lt;em&gt;Gel-X&lt;/em&gt; class">Clase de <em>Gel-X</em> gratis</h2>
-      <p class="lp-bono-big" data-en="Valued at &lt;strong&gt;$800&lt;/strong&gt;">Valorada en <strong>$800</strong></p>
-      <div class="rule"></div>
-      <p class="lp-bono-txt" data-en="Included when you enroll in Complete Russian Manicure during the January 2027 promotion. Taught by an international master educator, our guest from Colombia.">Incluida con tu inscripción en Manicura Rusa Completa durante la promoción de enero de 2027. Impartida por una máster educadora internacional invitada desde Colombia.</p>
-      <a class="lp-btn lp-btn-gold lp-bono-btn" href="https://wa.me/19253908288?text=Hola%2C%20estoy%20interesada%20en%20la%20promoci%C3%B3n%20de%20MANICURA%20RUSA%20de%20enero%20de%202027." target="_blank" rel="noopener" data-en="Reserve your spot with $200">Reserva tu cupo con $200</a>
-      <p class="lp-bono-note" data-en="$1,050 with a $200 deposit, or $945 if you pay in full.">$1,050 reservando con $200, o $945 pagando completo.</p>
+      <div class="lp-bono-copy">
+        <span class="eyebrow" data-en="Special January bonus">Bono especial de enero</span>
+        <h2 class="lp-bono-h" data-en="&lt;span class=&quot;lp-bono-what&quot;&gt;Soft Gel Class&lt;/span&gt;&lt;strong class=&quot;lp-bono-free&quot;&gt;FREE&lt;/strong&gt;"><span class="lp-bono-what">Clase de Soft Gel</span><strong class="lp-bono-free">GRATIS</strong></h2>
+        <p class="lp-bono-big" data-en="Valued at &lt;strong&gt;$800&lt;/strong&gt;">Valorada en <strong>$800</strong></p>
+        <div class="rule"></div>
+        <p class="lp-bono-txt" data-en="Get this class free when you enroll in the Complete Russian Manicure course during the January 2027 promotion.">Recibe esta clase de regalo al inscribirte en Manicura Rusa Completa durante la promoción de enero de 2027.</p>
+        <div class="lp-bono-cta">
+          <a class="lp-btn lp-btn-gold lp-bono-btn" href="https://wa.me/19253908288?text=Hola%2C%20estoy%20interesada%20en%20la%20promoci%C3%B3n%20de%20MANICURA%20RUSA%20de%20enero%20de%202027." target="_blank" rel="noopener" data-en="Reserve your spot with $200">Reserva tu cupo con $200</a>
+          <p class="lp-bono-note" data-en="Course: $1,050 with a $200 deposit, or $945 if you pay in full.">Curso: $1,050 reservando con $200, o $945 pagando completo.</p>
+        </div>
+      </div>
+      <figure class="lp-bono-poster">
+        <img loading="lazy" src="/img/bono-soft-gel-720.jpg" srcset="/img/bono-soft-gel-720.jpg 720w, /img/bono-soft-gel.jpg 1122w" sizes="(max-width:860px) 92vw, 460px" width="1122" height="1402" alt="Afiche del bono especial: clase de Soft Gel de regalo al inscribirte en Manicura Rusa Profesional, IL Beauty Academy, Antioch, California"/>
+      </figure>
     </div>
   </div>
 </section>
